@@ -87,6 +87,10 @@ pull request; the revert deploys like any other merge. In an emergency, `wrangle
   "Edit Cloudflare Workers" template, limited to this account and zone.
 - `main` is protected: changes arrive only through pull requests (admins included), with every CI
   check and the PR title check passing, squash merges only, and linear history.
+- GitHub blocks `pull_request_target` on public repositories by default. An Actions policy
+  (Settings → Actions → Policies) allows it for `vouch.yml` and `pr-labels.yml` only: they label
+  pull requests from forks, reading through the API and never checking out or running PR code.
+  Any other workflow that needs the event must be added to that policy, and must follow the same rule.
 
 ### Another host
 
