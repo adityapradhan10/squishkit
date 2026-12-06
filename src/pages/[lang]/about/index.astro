@@ -1,0 +1,25 @@
+---
+import { site } from '../../../config/site';
+import { core, fmt } from '../../../i18n';
+import { localePaths, type Locale } from '../../../i18n/locales';
+import Base from '../../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+const lang = Astro.params.lang as Locale;
+const a = core(lang).about;
+---
+<Base lang={lang} path="/about/" title={a.title}>
+  <div class="doc page">
+    <h1>{a.title}</h1>
+    <p class="lead">{fmt(lang)(a.lead, { name: site.name })}</p>
+    <p>{a.p1}</p>
+    <p>{a.p2}</p>
+    <h2 id="licenses">{a.licensesTitle}</h2>
+    <p>{a.licensesBody}</p>
+    <p><a href="/licenses/THIRD-PARTY.txt">{a.licensesLink}</a></p>
+    <h2 id="translations">{a.translationsTitle}</h2>
+    <p>{a.translationsBody}</p>
+  </div>
+</Base>

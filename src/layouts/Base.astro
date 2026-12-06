@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Sprite from '../components/Sprite.astro';
+import { site } from '../config/site';
+import { core } from '../i18n';
+import { localeMeta, locales, type Locale } from '../i18n/locales';
+import { hasMachineText } from '../lib/i18n-status';
+
+interface Props {
+  lang: Locale;
+  /** Page title without the site name (omit on the home page). */
+  title?: string;
+  description?: string;
+  /** Path after the locale prefix, starting and ending with "/" (e.g. "/json-format/"). */
+  path: string;
+  /** Translation files whose strings appear on this page (for the machine-translation notice). */
+  i18nFiles?: readonly string[];
+  /** 'tool' and 'tools' are dashboard pages (header, sidebar, main); the others are plain pages. */
+  page?: 'home' | 'tools' | 'tool' | 'page';
+  /** Set on tool pages (favorites, recents, the sidebar's current link). */
+  toolId?: string;
+}
+const { lang, title, description, path, i18nFiles = [], page = 'page', toolId } = Astro.props;
+const meta = localeMeta[lang];
+const dashboard = page === 'tool' || page === 'tools';
+const m = core(lang);
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${m.home.titleA}${m.home.titleMark}${m.home.titleB}`.replace(/[.。।]$/, '');
+const files = [`src/i18n/messages/${lang}.ts`, ...i18nFiles];
+// Dashboard pages have no footer; the sidebar carries the "machine-translated" link instead.
+const machineHref = hasMachineText(lang, files) ? (site.repoUrl ? `${site.repoUrl}/blob/main/${files[1] ?? files[0]}` : `/${lang}/about/#translations`) : undefined;
+const latin = lang === 'en' || lang === 'es';
+const pageStrings = {
+  lang,
+  tag: meta.intl,
+  nav: m.nav,
+  drop: m.drop,
+  close: m.common.close,
+  favorite: m.tool.favorite,
+  favorited: m.tool.favorited,
+};
+---
+<!doctype html>
+<html lang={meta.tag} dir={meta.dir} data-theme="light" data-lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? m.meta.description} />
+    <link rel="canonical" href={`${site.url}/${lang}${path}`} />
+    {locales.map((l) => <link rel="alternate" hreflang={localeMeta[l].tag} href={`${site.url}/${l}${path}`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
+    {/* Paint only once the sidebar and main area are parsed, so switching tools never shows a half page. */}
+    <link rel="expect" href="#main" blocking="render" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description ?? m.meta.description} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={meta.tag.replace('-', '_')} />
+    {latin && <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />}
+    <script is:inline>
+      (function () {
+        let t = null;
+        try { t = localStorage.getItem('sk-theme'); } catch { /* storage blocked */ }
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        // A page-switch animation is cosmetic: when the browser skips one (fast clicks), don't report it.
+        const quiet = (e) => {
+          const v = e.viewTransition;
+          if (v) for (const p of [v.ready, v.finished, v.updateCallbackDone]) p.catch(() => {});
+        };
+        addEventListener('pageswap', quiet);
+        addEventListener('pagereveal', quiet);
+      })();
+    </script>
+  </head>
+  <body data-page={page} data-tool={toolId}>
+    <a class="skip btn btn-act" href="#main">{m.common.skip}</a>
+    <Sprite />
+    <div id="sk-strings" hidden data-json={JSON.stringify(pageStrings)}></div>
+    <Header lang={lang} path={path} dashboard={dashboard} />
+    {dashboard ? (
+      <div class="shell">
+        <Sidebar lang={lang} toolId={toolId} machineHref={machineHref} />
+        <div class="shell-scrim" data-action="menu-close" aria-hidden="true"></div>
+        <div class="shell-main" data-main>
+          <main id="main"><slot /></main>
+        </div>
+      </div>
+    ) : (
+      <div class="shell-main">
+        <main id="main"><slot /></main>
+        <Footer lang={lang} path={path} i18nFiles={files} />
+      </div>
+    )}
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

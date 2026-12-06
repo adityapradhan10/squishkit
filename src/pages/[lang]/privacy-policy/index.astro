@@ -1,0 +1,21 @@
+---
+import { core } from '../../../i18n';
+import { localePaths, type Locale } from '../../../i18n/locales';
+import Base from '../../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+const lang = Astro.params.lang as Locale;
+const p = core(lang).privacyPage;
+---
+<Base lang={lang} path="/privacy-policy/" title={p.title}>
+  <div class="doc page">
+    <h1>{p.title}</h1>
+    <p class="lead">{p.lead}</p>
+    <p>{p.p1}</p>
+    <p>{p.p2}</p>
+    <p>{p.p3}</p>
+    <p>{p.p4}</p>
+  </div>
+</Base>

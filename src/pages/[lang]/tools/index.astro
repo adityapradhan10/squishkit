@@ -1,0 +1,30 @@
+---
+/**
+ * The dashboard's front page: the sidebar lists every tool, the main area invites a file. Opening
+ * a tool replaces only this main area (see Base.astro and Sidebar.astro).
+ */
+import Icon from '../../../components/Icon.astro';
+import { core, fmt } from '../../../i18n';
+import { localePaths, type Locale } from '../../../i18n/locales';
+import Base from '../../../layouts/Base.astro';
+import { tools } from '../../../lib/registry';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+const lang = Astro.params.lang as Locale;
+const m = core(lang);
+const lead = fmt(lang)(m.dashboard.lead, { count: tools.length });
+---
+<Base lang={lang} path="/tools/" page="tools" title={m.category.all} description={lead}>
+  <div class="doc dash">
+    <h1>{m.category.all}</h1>
+    <p class="lead">{lead}</p>
+    <label class="drop dash-drop">
+      <Icon name="upload" />
+      <strong>{m.dashboard.dropTitle}</strong>
+      <small>{m.dashboard.dropHint}</small>
+      <input class="sr-only" type="file" multiple data-pick />
+    </label>
+  </div>
+</Base>

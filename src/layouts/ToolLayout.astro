@@ -1,0 +1,55 @@
+---
+import Icon from '../components/Icon.astro';
+import { core } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import { getTool, toolHref, toolName, tools } from '../lib/registry';
+import type { ToolMetaMessages } from '../lib/tool';
+import Base from './Base.astro';
+
+interface Props {
+  id: string;
+  lang: Locale;
+  meta: ToolMetaMessages;
+}
+const { id, lang, meta } = Astro.props;
+const m = core(lang);
+const tool = getTool(id);
+const related = tool.related.map((r) => tools.find((t) => t.id === r)).filter((t) => t !== undefined);
+---
+<Base lang={lang} path={`/${id}/`} title={meta.title} description={meta.description} page="tool" toolId={id} i18nFiles={[`src/tools/${id}/i18n/${lang}.ts`]}>
+  <div class="tool">
+    <header class="tool-head">
+      <div class="tool-title">
+        <h1>{meta.title}</h1>
+        <button class="btn btn-sm btn-ghost fav" type="button" data-action="fav" aria-pressed="false"><Icon name="star" /><span data-label>{m.tool.favorite}</span></button>
+      </div>
+      <p class="tool-lead">{meta.description}</p>
+      {tool.status === 'beta' && <p class="beta-note">{m.tool.beta}</p>}
+    </header>
+
+    <slot />
+
+    <div class="tool-notes notes">
+      {related.length > 0 && (
+        <section class="callout" aria-labelledby="h-related">
+          <h2 id="h-related">{m.tool.related}</h2>
+          <ul class="send">
+            {related.map((t) => <li><a href={toolHref(lang, t.id)}><Icon name="arrow" class="flip-rtl" /><span>{toolName(t, lang).title}</span></a></li>)}
+          </ul>
+        </section>
+      )}
+      <section class="callout" aria-labelledby="h-kbd">
+        <h2 id="h-kbd">{m.tool.shortcuts}</h2>
+        <ul class="keys">
+          {tool.shell === 'file' && <li><span>{m.tool.kbdOpen}</span><kbd><span data-mod>Ctrl+</span>O</kbd></li>}
+          <li><span>{m.tool.kbdSearch}</span><kbd><span data-mod>Ctrl+</span>K</kbd></li>
+        </ul>
+      </section>
+      <section class="callout" aria-labelledby="h-how">
+        <h2 id="h-how">{m.tool.underTheHood}</h2>
+        <p>{meta.underTheHood}</p>
+        <p class="hand">{m.tool.noteTab}</p>
+      </section>
+    </div>
+  </div>
+</Base>

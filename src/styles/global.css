@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./site.css";
+
+/* Fonts, base element styles and the shared components. Values come from tokens.css. */
+
+@font-face { font-family: "Host Grotesk"; src: url("/fonts/host-grotesk.woff2") format("woff2"); font-weight: 300 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Noto Sans Devanagari"; src: url("/fonts/noto-sans-devanagari.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Noto Sans Arabic"; src: url("/fonts/noto-sans-arabic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Kalam"; src: url("/fonts/kalam.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Kalam"; src: url("/fonts/kalam-devanagari.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: var(--text-base); line-height: 1.5; background: var(--sk-paper); color: var(--sk-text); overflow-x: clip; min-block-size: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; }
+  h1, h2, h3, h4 { color: var(--sk-ink); text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--sk-pen); outline-offset: 2px; border-radius: var(--radius-sm); }
+  a { text-underline-offset: 3px; text-decoration-color: var(--sk-edge); }
+  a:hover { text-decoration-color: var(--sk-pen); }
+  ::selection { background: var(--sk-hl); color: inherit; }
+  [hidden] { display: none !important; }
+  code, kbd, pre, samp { font-family: var(--font-mono); }
+  /* Shortcuts read the same in every language (Ctrl+K, never K+Ctrl in Arabic). */
+  kbd { direction: ltr; unicode-bidi: isolate; }
+  /* Language names in other scripts (menus, footer) use system fonts, so an English page doesn't
+     download the Devanagari and Arabic web fonts (~290 kB) just to print "हिन्दी" and "العربية". */
+  html:not([lang="hi"]) [lang="hi"], html:not([lang="ar"]) [lang="ar"] { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+}
+
+@layer components {
+  .wrap { inline-size: min(var(--width-page), 100% - 2 * var(--space-4)); margin-inline: auto; }
+  .doc { inline-size: min(var(--width-doc), 100% - 2 * var(--space-4)); margin-inline: auto; }
+  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; inset-inline-start: var(--space-4); inset-block-start: calc(-1 * var(--space-16)); z-index: 100; }
+  .skip:focus { inset-block-start: var(--space-4); }
+  .icon { inline-size: var(--icon-size); block-size: var(--icon-size); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  [dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+
+  /* pen & highlighter */
+  .hand { font-family: var(--font-hand); color: var(--sk-pen); font-size: var(--text-xl); line-height: 1.2; }
+  .hl { background: linear-gradient(transparent 56%, var(--sk-hl) 56%, var(--sk-hl) 90%, transparent 90%); padding-inline: var(--hl-bleed); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .scribble { position: relative; white-space: nowrap; }
+  .scribble > svg { position: absolute; inset-inline-start: -3%; inset-block-end: -0.32em; inline-size: 106%; block-size: 0.42em; fill: none; stroke: var(--sk-pen); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .doodle { fill: none; stroke: var(--sk-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .doodle .pen { stroke: var(--sk-pen); }
+  .doodle .fill-paper { fill: var(--sk-paper); }
+  .doodle .dot { fill: var(--sk-ink); stroke: none; }
+  .doodle .hatch { stroke: var(--sk-pen); stroke-width: 1.6; opacity: 0.8; }
+
+  /* actions: small and tool-like */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1-5); block-size: var(--control-md); padding: 0 var(--space-3-5); border-radius: var(--radius-control); border: 0; background: var(--sk-wash); color: var(--sk-ink); box-shadow: inset 0 0 0 1px var(--sk-edge); font: inherit; font-size: var(--text-md); font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .btn:hover { background: color-mix(in oklab, var(--sk-wash), var(--sk-ink) 5%); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+  .btn-act { background: var(--sk-act); color: var(--sk-on-act); box-shadow: none; }
+  .btn-act:hover { background: var(--sk-act-hover); }
+  .btn-sm { block-size: var(--control-sm); padding: 0 var(--space-2-5); border-radius: var(--radius-control); font-size: var(--text-sm); }
+  .btn-ghost { background: transparent; box-shadow: none; color: var(--sk-muted); }
+  .btn-ghost:hover { background: color-mix(in oklab, var(--sk-paper), var(--sk-ink) 5%); color: var(--sk-ink); }
+  /* Square at any height (small, regular, or 2.5rem beside an input). */
+  .btn-icon { padding: 0; aspect-ratio: 1; flex: none; }
+  .btn kbd { font: inherit; font-size: var(--text-2xs); font-weight: 500; color: var(--sk-muted); }
+  .btn-act kbd { color: inherit; opacity: 0.8; }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn { transition: background-color 0.1s ease-in-out, scale 0.1s ease-out; }
+    .btn:active:not(:disabled) { scale: 0.97 0.94; }
+  }
+
+  .card { background: var(--sk-card); border-radius: var(--radius-card); box-shadow: var(--sk-shadow-card); }
+  .callout { background: color-mix(in oklab, var(--sk-paper), var(--sk-edge) 30%); border: 1px solid var(--sk-rule); border-radius: var(--radius-control); padding: var(--space-4) var(--space-4) var(--space-4); }
+  .lead { font-size: var(--text-lead); line-height: 1.4; font-weight: 500; color: var(--sk-muted); text-wrap: pretty; }
+
+  /* form controls (labels above, bordered choices) */
+  .field { display: grid; gap: var(--space-2); align-content: start; border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  .field-label { font-weight: 600; color: var(--sk-ink); font-size: var(--text-md); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-1) var(--space-4); padding: 0; }
+  .field-hint { font-size: var(--text-xs); color: var(--sk-muted); font-weight: 400; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--choice-min)), 1fr)); gap: var(--space-2); }
+  /* Columns are at least as wide as the longest unbreakable label (measured by Choices, --choice-min). */
+  .choices { --choice-min: 8.5rem; }
+  .choice { position: relative; display: flex; align-items: flex-start; gap: var(--space-2-5); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); box-shadow: inset 0 0 0 1px var(--sk-edge); cursor: pointer; font-size: var(--text-md); min-inline-size: 0; overflow-wrap: break-word; }
+  .choice[data-selected] { box-shadow: inset 0 0 0 2px var(--sk-pen); color: var(--sk-ink); font-weight: 600; }
+  .choice[data-focus-visible] { outline: 3px solid var(--sk-pen); outline-offset: 2px; }
+  .choice .radio { inline-size: var(--mark-size); block-size: var(--mark-size); border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--sk-muted); flex: none; margin-block-start: calc((1lh - var(--mark-size)) / 2); }
+  .choice[data-selected] .radio { box-shadow: inset 0 0 0 4.5px var(--sk-pen); }
+  .input { block-size: var(--control-lg); border-radius: var(--radius-control); border: 1px solid var(--sk-edge); background: var(--sk-paper); color: var(--sk-ink); padding: 0 var(--space-3); font: inherit; min-inline-size: 0; }
+  .input[data-invalid] { border-color: var(--sk-err); }
+  .select { position: relative; display: grid; min-inline-size: 0; }
+  .select > select { appearance: none; padding-inline-end: calc(var(--space-8) + var(--space-1)); cursor: pointer; text-overflow: ellipsis; }
+  .input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: pointer; }
+  /* The chevron starts 5.4px inside its 20px box, so a 6px inset puts it 11–12px from the edge, like the text. */
+  .select > .icon { position: absolute; inset-inline-end: var(--space-1-5); inset-block-start: 50%; translate: 0 -50%; pointer-events: none; color: var(--sk-muted); }
+  .textarea { inline-size: 100%; min-block-size: 14rem; border-radius: var(--radius-control); border: 1px solid var(--sk-edge); background: var(--sk-paper); color: var(--sk-ink); padding: var(--space-3); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.5; resize: vertical; tab-size: 2; }
+  .check { display: flex; gap: var(--space-2-5); align-items: flex-start; cursor: pointer; }
+  .check .box { inline-size: var(--mark-size); block-size: var(--mark-size); border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1.5px var(--sk-muted); flex: none; margin-block-start: calc((1lh - var(--mark-size)) / 2); display: grid; place-items: center; color: var(--sk-on-act); }
+  .check .box > .icon { inline-size: 0.8em; block-size: 0.8em; stroke-width: 2.6; }
+  .check[data-selected] .box { background: var(--sk-pen); box-shadow: none; }
+  .check[data-focus-visible] .box { outline: 3px solid var(--sk-pen); outline-offset: 2px; }
+  .slider-track { position: relative; block-size: 1.5rem; inline-size: 100%; }
+  .slider-track::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 50%; block-size: 4px; translate: 0 -50%; border-radius: var(--radius-xs); background: var(--sk-edge); }
+  .slider-fill { position: absolute; inset-inline-start: 0; inset-block-start: 50%; block-size: 4px; translate: 0 -50%; border-radius: var(--radius-xs); background: var(--sk-pen); }
+  .slider-thumb { inline-size: 1.1rem; block-size: 1.1rem; border-radius: 50%; background: var(--sk-paper); box-shadow: var(--sk-shadow-knob); inset-block-start: 50%; }
+  .slider-thumb[data-focus-visible] { outline: 3px solid var(--sk-pen); outline-offset: 3px; }
+
+  /* before/after compare */
+  .compare { position: relative; overflow: hidden; --split: 50%; border-radius: var(--radius-control); background: var(--sk-checker); }
+  .compare img { display: block; inline-size: 100%; block-size: auto; user-select: none; }
+  .compare .after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); }
+  [dir="rtl"] .compare .after { clip-path: inset(0 var(--split) 0 0); }
+  .compare input[type="range"] { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .compare .handle { position: absolute; inset-block: 0; inset-inline-start: var(--split); inline-size: 2px; translate: -1px 0; pointer-events: none; background: var(--sk-on-image); box-shadow: 0 0 0 1px var(--sk-on-image-edge); }
+  [dir="rtl"] .compare .handle { translate: 1px 0; }
+  .compare:has(input:focus-visible) { outline: 3px solid var(--sk-pen); outline-offset: 2px; }
+  .compare .tag { position: absolute; inset-block-start: var(--space-2); font-size: var(--text-2xs); font-weight: 600; background: var(--sk-tag-bg); color: var(--sk-tag-ink); padding: var(--space-0-5) var(--space-1-5); border-radius: var(--radius-sm); pointer-events: none; }
+  .compare .tag-before { inset-inline-start: var(--space-2); }
+  .compare .tag-after { inset-inline-end: var(--space-2); }
+
+  /* dialogs (palette + drop sheet) */
+  .sk-dialog { padding: 0; border: 0; background: transparent; color: inherit; max-inline-size: calc(100vw - 2 * var(--space-4)); max-block-size: calc(100dvh - 2 * var(--space-4)); }
+  .sk-dialog::backdrop { background: var(--sk-backdrop); }
+  .sk-dialog-box { background: var(--sk-card); color: var(--sk-text); border-radius: var(--radius-card); box-shadow: var(--sk-shadow-card), var(--sk-shadow-pop); overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}

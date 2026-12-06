@@ -1,0 +1,72 @@
+---
+/**
+ * The dashboard's sidebar: every tool, grouped by category, with a search box, the tools used
+ * before and the favorites. It is rendered on every dashboard page (the tools index and each
+ * tool), so switching tools only changes the main area. Every group starts collapsed; the small
+ * inline script below opens the current tool's group and restores, before the first paint, what
+ * the previous page in this tab showed (search, scroll, open groups), so the sidebar never jumps.
+ * Search and keyboard handling live in src/scripts/sidebar.ts.
+ */
+import { core } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import { toolHref, toolName, tools } from '../lib/registry';
+import { FAV, MAX_RECENT_SHOWN, RECENT, SIDE_STATE } from '../lib/storage';
+import { categories } from '../lib/tool';
+import restore from '../scripts/side-restore.js?raw';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Locale;
+  /** The tool on this page, if any. */
+  toolId?: string | undefined;
+  /** Where "machine-translated, help improve" links to, when this page shows machine-made text. */
+  machineHref?: string | undefined;
+}
+const { lang, toolId, machineHref } = Astro.props;
+const m = core(lang);
+const groups = categories
+  .map((c) => ({ c, list: tools.filter((t) => t.category === c).sort((a, b) => toolName(a, lang).title.localeCompare(toolName(b, lang).title, lang)) }))
+  .filter((g) => g.list.length > 0);
+---
+<nav class="side" id="tools" aria-label={m.nav.label} data-side data-keys={JSON.stringify({ state: SIDE_STATE, fav: FAV, recent: RECENT, max: MAX_RECENT_SHOWN })}>
+  <div class="side-search">
+    <label class="sr-only" for="side-q">{m.nav.search}</label>
+    <Icon name="search" />
+    <input id="side-q" class="side-input" type="search" placeholder={m.nav.placeholder} autocomplete="off" spellcheck="false" enterkeyhint="go" aria-keyshortcuts="Control+K Meta+K /" aria-controls="side-list" />
+    <span class="side-kbd" aria-hidden="true"><kbd>/</kbd></span>
+  </div>
+  <div class="side-scroll" id="side-list">
+    <section class="side-group side-mine" data-recent hidden aria-labelledby="side-recent-h">
+      <h2 class="side-h" id="side-recent-h"><Icon name="clock" /><span>{m.nav.recent}</span></h2>
+      <ul class="side-list"></ul>
+    </section>
+    <details class="side-group side-mine" data-favs data-cat="favorites" hidden>
+      <summary class="side-h">
+        <Icon name="star" />
+        <span>{m.nav.favorites}</span>
+        <span class="side-count" data-count></span>
+      </summary>
+      <ul class="side-list"></ul>
+    </details>
+    <hr class="side-sep" />
+    {groups.map(({ c, list }) => (
+      <details class="side-group" id={c} data-cat={c}>
+        <summary class="side-h">
+          <Icon name={c} />
+          <span>{m.categories[c].name}</span>
+          <span class="side-count">{list.length}</span>
+        </summary>
+        <ul class="side-list">
+          {list.map((t) => (
+            <li data-id={t.id}>
+              <a class="side-link" href={toolHref(lang, t.id)} aria-current={t.id === toolId ? 'page' : undefined} data-astro-prefetch>{toolName(t, lang).title}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+    <p class="side-empty" data-empty hidden>{m.nav.empty}</p>
+  </div>
+  {machineHref && <a class="side-foot" href={machineHref}><Icon name="globe" /><span>{m.footer.machine}</span></a>}
+</nav>
+<script is:inline set:html={restore} />

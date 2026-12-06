@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+import { core } from '../i18n';
+import { localeMeta, locales } from '../i18n/locales';
+const m = core('en');
+---
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name}</title>
+    <meta name="description" content={m.meta.description} />
+    <link rel="canonical" href={`${site.url}/`} />
+    {locales.map((l) => <link rel="alternate" hreflang={localeMeta[l].tag} href={`${site.url}/${l}/`} />)}
+    <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        const supported = ['en', 'hi', 'es', 'ar', 'zh'];
+        let pick = null;
+        try { pick = localStorage.getItem('sk-lang'); } catch { /* storage blocked */ }
+        if (supported.indexOf(pick) < 0) {
+          pick = null;
+          const langs = navigator.languages || [navigator.language];
+          for (let i = 0; i < langs.length && !pick; i++) {
+            const base = String(langs[i]).toLowerCase().split('-')[0];
+            if (supported.indexOf(base) >= 0) pick = base;
+          }
+        }
+        location.replace('/' + (pick || 'en') + '/');
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="doc page">
+      <h1>{site.name}</h1>
+      <ul class="lang-grid">
+        {locales.map((l) => (
+          <li><a class="card" href={`/${l}/`} lang={localeMeta[l].tag} hreflang={localeMeta[l].tag}>{localeMeta[l].name}</a></li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>

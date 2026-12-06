@@ -1,0 +1,7 @@
+---
+import { icons } from '../lib/icons';
+const symbols = Object.entries(icons)
+  .map(([k, d]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${d}</symbol>`)
+  .join('');
+---
+<svg aria-hidden="true" class="sprite" set:html={symbols} />

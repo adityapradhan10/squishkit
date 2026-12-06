@@ -1,0 +1,43 @@
+---
+import { site } from '../config/site';
+import { core } from '../i18n';
+import { localeMeta, locales, type Locale } from '../i18n/locales';
+import { hasMachineText } from '../lib/i18n-status';
+import { tools } from '../lib/registry';
+import { categories } from '../lib/tool';
+import Icon from './Icon.astro';
+interface Props { lang: Locale; path: string; i18nFiles: readonly string[] }
+const { lang, path, i18nFiles } = Astro.props;
+const m = core(lang);
+const used = categories.filter((c) => tools.some((t) => t.category === c));
+const machine = hasMachineText(lang, i18nFiles);
+const machineHref = site.repoUrl ? `${site.repoUrl}/blob/main/${i18nFiles[0] ?? ''}` : `/${lang}/about/#translations`;
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="id">
+      <a class="logo" href={`/${lang}/`}><span>{site.name}</span></a>
+      <span>{m.footer.license}</span>
+      {machine && <a class="mt" href={machineHref}><Icon name="globe" /><span>{m.footer.machine}</span></a>}
+    </div>
+    <div class="cols">
+      {used.length > 0 && (
+        <div>
+          <b>{m.category.all}</b>
+          {used.map((c) => <a href={`/${lang}/tools/#${c}`}>{m.categories[c].name}</a>)}
+        </div>
+      )}
+      <div>
+        <b>{site.name}</b>
+        <a href={`/${lang}/about/`}>{m.common.about}</a>
+        <a href={`/${lang}/privacy-policy/`}>{m.common.privacy}</a>
+        {site.repoUrl && <a href={site.repoUrl}>{m.common.source}</a>}
+        {site.repoUrl && <a href={`${site.repoUrl}/blob/main/docs/tools.md`}>{m.footer.contribute}</a>}
+      </div>
+      <div>
+        <b>{m.common.language}</b>
+        {locales.map((l) => <a href={`/${l}${path}`} lang={localeMeta[l].tag} hreflang={localeMeta[l].tag} data-lang={l}>{localeMeta[l].name}</a>)}
+      </div>
+    </div>
+  </div>
+</footer>

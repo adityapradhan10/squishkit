@@ -1,0 +1,6 @@
+---
+import type { IconName } from '../lib/icons';
+interface Props { name: IconName; class?: string }
+const { name, class: cls } = Astro.props;
+---
+<svg class:list={['icon', cls]} aria-hidden="true"><use href={`#i-${name}`} /></svg>

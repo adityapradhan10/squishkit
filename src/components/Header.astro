@@ -1,0 +1,43 @@
+---
+import { site } from '../config/site';
+import { core } from '../i18n';
+import { localeMeta, locales, type Locale } from '../i18n/locales';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Locale;
+  path: string;
+  /** Dashboard pages have the sidebar, opened by a menu button on narrow screens; other pages link to it. */
+  dashboard: boolean;
+}
+const { lang, path, dashboard } = Astro.props;
+const m = core(lang);
+const t = m.common;
+---
+<header class="bar">
+  <div class="bar-start">
+    {dashboard && <button class="btn btn-ghost btn-icon bar-menu" type="button" data-action="menu" aria-controls="tools" aria-expanded="false" aria-label={m.nav.open}><Icon name="menu" /></button>}
+    <a class="logo" href={`/${lang}/`}>
+      <svg class="doodle" viewBox="0 0 32 26" aria-hidden="true"><path class="fill-paper" d="M5 22C1 21 1 14 4 10 7 5 12 3 17 3c6 0 12 3 13 9 1 6-1 10-6 11-6 1-14 0-19-1z"/><circle class="dot" cx="13" cy="12" r="1.5"/><circle class="dot" cx="20" cy="11.5" r="1.5"/><path d="M13.5 16c1.5 2 4.5 2 6-.4"/></svg>
+      <span>{site.name}</span>
+    </a>
+  </div>
+  <div class="bar-end">
+    <nav class="nav" aria-label={t.home}>
+      <a href={`/${lang}/about/`}>{t.about}</a>
+      <a href={`/${lang}/privacy-policy/`}>{t.privacy}</a>
+      {site.repoUrl && <a href={site.repoUrl}>{t.source}</a>}
+    </nav>
+    <details class="langs" data-menu>
+      <summary class="btn btn-ghost"><Icon name="globe" /><span class="sr-only">{t.language}: </span><span class="hide-sm">{localeMeta[lang].name}</span></summary>
+      <div class="langs-menu card">
+        {locales.map((l) => (
+          <a href={`/${l}${path}`} lang={localeMeta[l].tag} hreflang={localeMeta[l].tag} aria-current={l === lang ? 'true' : undefined} data-lang={l}>{localeMeta[l].name}</a>
+        ))}
+      </div>
+    </details>
+    {!dashboard && <a class="btn btn-act btn-sm bar-open" href={`/${lang}/tools/`}><span>{t.openTools}</span></a>}
+    <button class="btn btn-ghost btn-icon" type="button" data-action="theme" aria-label={t.themeToggle} aria-pressed="false">
+      <Icon name="moon" class="theme-light" /><Icon name="sun" class="theme-dark" />
+    </button>
+  </div>
+</header>

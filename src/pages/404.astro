@@ -1,0 +1,12 @@
+---
+import { core } from '../i18n';
+import Base from '../layouts/Base.astro';
+const m = core('en').notFound;
+---
+<Base lang="en" path="/" title={m.title}>
+  <div class="doc page">
+    <h1>{m.title}</h1>
+    <p class="lead">{m.body}</p>
+    <p class="cta"><a class="btn btn-act" href="/">{m.home}</a><a class="btn" href="/en/tools/#search">{core('en').common.searchTools}</a></p>
+  </div>
+</Base>
