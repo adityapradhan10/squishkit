@@ -14,6 +14,7 @@
     "dev": "pnpm gen && astro dev",
     "build": "pnpm gen && astro build && tsx scripts/og.ts && tsx scripts/scan-dist.ts && tsx scripts/check-chunks.ts && tsx scripts/check-licenses.ts",
     "preview": "tsx scripts/serve.ts",
+    "smoke": "tsx scripts/smoke.ts",
     "check": "pnpm gen && astro check",
     "lint": "eslint . --max-warnings 0 && tsx scripts/check-css.ts",
     "format": "prettier --write .",
