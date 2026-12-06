@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Locale;
 const a = core(lang).about;
 ---
-<Base lang={lang} path="/about/" title={a.title}>
+<Base lang={lang} path="/about/" title={a.title} description={fmt(lang)(a.lead, { name: site.name })}>
   <div class="doc page">
     <h1>{a.title}</h1>
     <p class="lead">{fmt(lang)(a.lead, { name: site.name })}</p>

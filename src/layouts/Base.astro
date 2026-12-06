@@ -8,6 +8,7 @@ import { site } from '../config/site';
 import { core } from '../i18n';
 import { localeMeta, locales, type Locale } from '../i18n/locales';
 import { hasMachineText } from '../lib/i18n-status';
+import { absolute, alternates, jsonLd, OG_IMAGE, ogImagePath } from '../lib/seo';
 
 interface Props {
   lang: Locale;
@@ -22,12 +23,19 @@ interface Props {
   page?: 'home' | 'tools' | 'tool' | 'page';
   /** Set on tool pages (favorites, recents, the sidebar's current link). */
   toolId?: string;
+  /** Keep the page out of search results (the 404 page): no canonical, alternates or preview. */
+  noindex?: boolean;
+  /** schema.org structured data for this page. */
+  structured?: readonly object[];
 }
-const { lang, title, description, path, i18nFiles = [], page = 'page', toolId } = Astro.props;
+const { lang, title, description, path, i18nFiles = [], page = 'page', toolId, noindex = false, structured = [] } = Astro.props;
 const meta = localeMeta[lang];
 const dashboard = page === 'tool' || page === 'tools';
 const m = core(lang);
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${m.home.titleA}${m.home.titleMark}${m.home.titleB}`.replace(/[.。।]$/, '');
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${m.home.titleA}${m.home.titleMark}${m.home.titleB}`.replace(/[.。।]$/, '');
+const summary = description ?? m.meta.description;
+const url = absolute(`/${lang}${path}`);
+const image = absolute(ogImagePath(lang, path));
 const files = [`src/i18n/messages/${lang}.ts`, ...i18nFiles];
 // Dashboard pages have no footer; the sidebar carries the "machine-translated" link instead.
 const machineHref = hasMachineText(lang, files) ? (site.repoUrl ? `${site.repoUrl}/blob/main/${files[1] ?? files[0]}` : `/${lang}/about/#translations`) : undefined;
@@ -48,10 +56,9 @@ const pageStrings = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description ?? m.meta.description} />
-    <link rel="canonical" href={`${site.url}/${lang}${path}`} />
-    {locales.map((l) => <link rel="alternate" hreflang={localeMeta[l].tag} href={`${site.url}/${l}${path}`} />)}
-    <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
+    <meta name="description" content={summary} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {!noindex && alternates(path).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     {/* Paint only once the sidebar and main area are parsed, so switching tools never shows a half page. */}
     <link rel="expect" href="#main" blocking="render" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -59,10 +66,24 @@ const pageStrings = {
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description ?? m.meta.description} />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content={meta.tag.replace('-', '_')} />
+    {!noindex && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={url} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={summary} />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:locale" content={meta.og} />
+        {locales.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={localeMeta[l].og} />)}
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content={OG_IMAGE.type} />
+        <meta property="og:image:width" content={String(OG_IMAGE.width)} />
+        <meta property="og:image:height" content={String(OG_IMAGE.height)} />
+        <meta property="og:image:alt" content={fullTitle} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    {structured.map((d) => <script type="application/ld+json" set:html={jsonLd(d)} />)}
     {latin && <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />}
     <script is:inline>
       (function () {

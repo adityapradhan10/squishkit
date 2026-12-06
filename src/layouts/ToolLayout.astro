@@ -4,6 +4,7 @@ import { core } from '../i18n';
 import type { Locale } from '../i18n/locales';
 import { getTool, toolHref, toolName, tools } from '../lib/registry';
 import type { ToolMetaMessages } from '../lib/tool';
+import { toolStructuredData } from '../lib/seo';
 import Base from './Base.astro';
 
 interface Props {
@@ -14,9 +15,20 @@ interface Props {
 const { id, lang, meta } = Astro.props;
 const m = core(lang);
 const tool = getTool(id);
+const structured = toolStructuredData({
+  tool,
+  lang,
+  title: meta.title,
+  description: meta.description,
+  crumbs: [
+    { name: m.common.home, path: `/${lang}/` },
+    { name: m.category.all, path: `/${lang}/tools/` },
+    { name: meta.title, path: toolHref(lang, id) },
+  ],
+});
 const related = tool.related.map((r) => tools.find((t) => t.id === r)).filter((t) => t !== undefined);
 ---
-<Base lang={lang} path={`/${id}/`} title={meta.title} description={meta.description} page="tool" toolId={id} i18nFiles={[`src/tools/${id}/i18n/${lang}.ts`]}>
+<Base lang={lang} path={`/${id}/`} title={meta.title} description={meta.description} page="tool" toolId={id} structured={structured} i18nFiles={[`src/tools/${id}/i18n/${lang}.ts`]}>
   <div class="tool">
     <header class="tool-head">
       <div class="tool-title">

@@ -7,6 +7,7 @@ import { localeMeta, localePaths, type Locale } from '../../i18n/locales';
 import Base from '../../layouts/Base.astro';
 import { formatBytes, formatPercent } from '../../lib/format';
 import { getTool, toolHref, toolName, tools } from '../../lib/registry';
+import { siteStructuredData } from '../../lib/seo';
 import { categories } from '../../lib/tool';
 
 export function getStaticPaths() {
@@ -28,7 +29,7 @@ const groups = categories
 const say = fmt(lang);
 const list = new Intl.ListFormat(tag, { style: 'short', type: 'unit' });
 ---
-<Base lang={lang} path="/" page="home">
+<Base lang={lang} path="/" page="home" structured={siteStructuredData(lang, m.meta.description)}>
   <section class="wrap open" aria-labelledby="h1">
     <h1 id="h1">{h.titleA}<span class="hl">{h.titleMark}</span>{h.titleB}</h1>
     <p class="lead">{h.lead}</p>

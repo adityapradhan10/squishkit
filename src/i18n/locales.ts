@@ -15,14 +15,16 @@ export interface LocaleMeta {
    * and pages are rendered in Node, so an unpinned default would differ after hydration.
    */
   readonly intl: string;
+  /** Locale for Open Graph previews, in the form social networks accept (language_TERRITORY). */
+  readonly og: string;
 }
 
 export const localeMeta: Record<Locale, LocaleMeta> = {
-  en: { name: 'English', dir: 'ltr', tag: 'en', intl: 'en' },
-  hi: { name: 'हिन्दी', dir: 'ltr', tag: 'hi', intl: 'hi' },
-  es: { name: 'Español', dir: 'ltr', tag: 'es', intl: 'es' },
-  ar: { name: 'العربية', dir: 'rtl', tag: 'ar', intl: 'ar-u-nu-latn' },
-  zh: { name: '简体中文', dir: 'ltr', tag: 'zh-Hans', intl: 'zh-Hans' },
+  en: { name: 'English', dir: 'ltr', tag: 'en', intl: 'en', og: 'en_US' },
+  hi: { name: 'हिन्दी', dir: 'ltr', tag: 'hi', intl: 'hi', og: 'hi_IN' },
+  es: { name: 'Español', dir: 'ltr', tag: 'es', intl: 'es', og: 'es_ES' },
+  ar: { name: 'العربية', dir: 'rtl', tag: 'ar', intl: 'ar-u-nu-latn', og: 'ar_AR' },
+  zh: { name: '简体中文', dir: 'ltr', tag: 'zh-Hans', intl: 'zh-Hans', og: 'zh_CN' },
 };
 
 export function isLocale(value: string | undefined): value is Locale {

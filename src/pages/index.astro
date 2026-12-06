@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { site } from '../config/site';
 import { core } from '../i18n';
 import { localeMeta, locales } from '../i18n/locales';
+import { absolute, OG_IMAGE, ogImagePath } from '../lib/seo';
 const m = core('en');
 ---
 <!doctype html>
@@ -16,6 +17,17 @@ const m = core('en');
     {locales.map((l) => <link rel="alternate" hreflang={localeMeta[l].tag} href={`${site.url}/${l}/`} />)}
     <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${site.url}/`} />
+    <meta property="og:title" content={site.name} />
+    <meta property="og:description" content={m.meta.description} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={absolute(ogImagePath('en', '/'))} />
+    <meta property="og:image:type" content={OG_IMAGE.type} />
+    <meta property="og:image:width" content={String(OG_IMAGE.width)} />
+    <meta property="og:image:height" content={String(OG_IMAGE.height)} />
+    <meta property="og:image:alt" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       (function () {
         const supported = ['en', 'hi', 'es', 'ar', 'zh'];
