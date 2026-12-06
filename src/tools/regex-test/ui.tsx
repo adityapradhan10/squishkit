@@ -61,7 +61,8 @@ export default function RegexTest({ t, ui }: ToolIslandProps<Messages>) {
 }
 
 function Result({ t, ui, args: raw }: { t: Messages; ui: ShellStrings; args: Args }) {
-  const args = useMemo(() => (raw.pattern && raw.text ? raw : null), [raw.pattern, raw.flags, raw.text, raw.replacement]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Keyed on the fields, not the object, so an equal set of inputs doesn't rerun the worker.
+  const args = useMemo(() => (raw.pattern && raw.text ? raw : null), [raw.pattern, raw.flags, raw.text, raw.replacement]);
   const run = useCallback((a: Args, signal: AbortSignal) => worker.call('run', a, { signal }), []);
   const task = useWorkerTask(run, args);
   if (!raw.pattern) return <div className="panel empty">{t.noPattern}</div>;

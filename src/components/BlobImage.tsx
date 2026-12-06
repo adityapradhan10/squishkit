@@ -10,7 +10,7 @@ export function useObjectUrl(blob: Blob | null): string | null {
   useEffect(() => {
     if (!blob) return;
     const url = URL.createObjectURL(blob);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is an external resource tied to this effect's lifetime
+    // Setting state here is intended: the URL is an external resource tied to this effect's lifetime.
     setMade({ blob, url });
     return () => URL.revokeObjectURL(url);
   }, [blob]);

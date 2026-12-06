@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "scripts/*.ts",
+    "src/generated/**/*.{astro,ts,tsx}",
+    "src/tools/*/{manifest,ui}.{ts,tsx}",
+    "src/tools/*/i18n/*.ts",
+    "src/**/fixtures/make.ts",
+    ".claude/hooks/*.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx,astro}", "scripts/**/*.ts", "e2e/**/*.ts", ".claude/hooks/*.ts"],
+  "ignoreExportsUsedInFile": true,
+  "ignoreDependencies": ["tailwindcss"]
+}

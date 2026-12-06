@@ -1,0 +1,15 @@
+# gitleaks config: the default rules, plus allowlists for known false positives.
+# Keep each entry as narrow as possible: one rule, the files involved, one exact pattern.
+
+[extend]
+useDefault = true
+
+# The public sample token from jwt.io ({"sub":"1234567890","name":"John Doe","iat":1516239022}),
+# used as the JWT decoder's placeholder and in tests. It signs nothing real.
+[[allowlists]]
+description = "jwt.io sample token"
+targetRules = ["jwt"]
+condition = "AND"
+paths = ['''^src/(tools/jwt-decode/|lib/sniff\.test\.ts$)''']
+regexTarget = "match"
+regexes = ['''^eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ\.''']

@@ -72,7 +72,8 @@ describe('emitters', () => {
     const program = ts.createProgram(['gen.ts'], { strict: true, noEmit: true, target: ts.ScriptTarget.ES2022, types: [] }, host);
     const problems = ts.getPreEmitDiagnostics(program).map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n'));
     expect(problems).toEqual([]);
-  });
+    // A full TypeScript program with lib files: slow, and slower again under coverage (pnpm crap).
+  }, 30_000);
 
   it('Zod schema accepts the sample and rejects a wrong one', async () => {
     const js = ts.transpileModule(code('zod'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText.replace("from 'zod'", `from '${import.meta.resolve('zod')}'`);

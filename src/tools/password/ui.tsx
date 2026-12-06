@@ -18,7 +18,7 @@ export default function Password({ t, ui }: ToolIslandProps<Messages>) {
   const empty = pools(opts).length === 0;
   const generate = useCallback(
     (n: number) => (empty ? [] : Array.from({ length: n }, () => generatePassword(opts))),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Keyed on the option values, not `opts`, which is a new object every render.
     [empty, opts.length, use, avoidLookAlikes, exclude, requireEach],
   );
   const bits = passwordBits(opts);

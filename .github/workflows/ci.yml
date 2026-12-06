@@ -4,13 +4,16 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Run again by hand from the Actions tab, without a new commit.
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# A new push to a pull request replaces its running checks. Runs on main always finish.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Actions are pinned to full commit SHAs (a tag can be moved; a SHA can't). The comment is the
 # release the SHA was taken from; bump both together.
@@ -27,16 +30,50 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Each check runs even when an earlier one failed, so one run shows every problem.
+      # docs/guardrails.md explains each one.
       - name: Typecheck
         run: pnpm check
       - name: Lint (ESLint + logical-properties CSS check)
+        if: ${{ !cancelled() }}
         run: pnpm lint
       - name: Translations
+        if: ${{ !cancelled() }}
         run: pnpm i18n:check
       - name: README matches the registry
+        if: ${{ !cancelled() }}
         run: pnpm readme --check
-      - name: Unit tests
-        run: pnpm test
+      - name: Unit tests with coverage, then CRAP
+        if: ${{ !cancelled() }}
+        run: pnpm crap
+      - name: Unused files, exports and dependencies
+        if: ${{ !cancelled() }}
+        run: pnpm knip
+      - name: Duplicate code
+        if: ${{ !cancelled() }}
+        run: pnpm dupes
+
+  # Scans every commit of the tested branch for leaked secrets, not just the latest tree. HEAD only:
+  # fetch-depth 0 also fetches other branches, and one branch must not fail another's run.
+  secrets:
+    name: Secrets in history
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$tarball"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$tarball" | sha256sum --check
+          tar xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan history
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --no-banner --log-opts=HEAD'
 
   build:
     name: Production build and checks

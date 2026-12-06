@@ -1,5 +1,7 @@
 allowBuilds:
   esbuild: true
+  # Git hooks are installed by our own prepare script (lefthook install) instead.
+  lefthook: false
 
 # Refuse package versions published less than 3 days ago (in minutes). Most hijacked releases are
 # caught and pulled within hours, so a fresh compromise can't land here through an upgrade.

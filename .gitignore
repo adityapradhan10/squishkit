@@ -12,3 +12,4 @@ test-results/
 .env.*
 public/vendor/
 public/licenses/THIRD-PARTY.txt
+.claude/settings.local.json

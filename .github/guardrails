@@ -29,6 +29,19 @@ pnpm-workspace.yaml
 tsconfig.json
 vitest.config.ts
 playwright.config.ts
+knip.json
+.jscpd.json
+.gitleaks.toml
+
+# Code-quality guardrails and their baselines, which may only shrink
+scripts/guardrails/**
+eslint-suppressions.json
+.jscpd-baseline.json
+
+# Git hooks and the Claude Code hooks that keep agents from skipping them
+lefthook.yml
+.lefthook/**
+.claude/**
 
 # CI, repository automation and project rules
 .github/**

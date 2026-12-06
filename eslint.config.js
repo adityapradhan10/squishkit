@@ -30,6 +30,10 @@ const ownToolOnly = 'Never import one tool from another; move shared code to src
 
 export default tseslint.config(
   { ignores: ['dist/', '.astro/', 'src/generated/', 'coverage/', 'playwright-report/', 'test-results/', 'public/'] },
+  // No `eslint-disable` comments: an exception is a change to this file, which a person reviews.
+  // Existing violations are recorded in eslint-suppressions.json and may only shrink
+  // (docs/guardrails.md).
+  { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' } },
   js.configs.recommended,
   ...tseslint.configs.strict,
   ...astro.configs.recommended,
@@ -55,6 +59,7 @@ export default tseslint.config(
     plugins: { 'react-hooks': reactHooks },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      'react-hooks/exhaustive-deps': 'error',
       'no-restricted-syntax': [
         'error',
         {
@@ -62,6 +67,18 @@ export default tseslint.config(
           message: 'Use logical Tailwind utilities (ms-, me-, ps-, pe-, start-, end-, text-start…).',
         },
       ],
+    },
+  },
+  // Size caps: small functions are easy to test and to review. Message catalogs, tests and e2e
+  // flows are long by nature.
+  {
+    files: ['**/*.{ts,tsx,js,astro}'],
+    ignores: ['**/*.test.ts', '**/*.spec.ts', 'e2e/**', '**/i18n/**'],
+    rules: {
+      complexity: ['error', 10],
+      'max-depth': ['error', 3],
+      'max-params': ['error', 3],
+      'max-lines': ['error', { max: 250, skipBlankLines: true, skipComments: true }],
     },
   },
   // Conventions from CLAUDE.md that a reviewer shouldn't have to catch.

@@ -1,0 +1,430 @@
+{
+  "scripts/gen.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-depth": {
+      "count": 1
+    }
+  },
+  "scripts/i18n-check.ts": {
+    "complexity": {
+      "count": 2
+    },
+    "max-depth": {
+      "count": 4
+    }
+  },
+  "scripts/scan-dist.ts": {
+    "complexity": {
+      "count": 2
+    },
+    "max-depth": {
+      "count": 3
+    }
+  },
+  "scripts/serve.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/components/BlobImage.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/controls.tsx": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/lib/csv.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/lib/image/codecs.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/lib/image/jpeg.ts": {
+    "complexity": {
+      "count": 4
+    },
+    "max-depth": {
+      "count": 2
+    }
+  },
+  "src/lib/image/strip.ts": {
+    "complexity": {
+      "count": 4
+    },
+    "max-depth": {
+      "count": 4
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/lib/json-depth.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/lib/pdf/viewer.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/lib/sniff.ts": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/lib/text-patterns.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/lib/worker-rpc.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/scripts/dropsheet.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/scripts/side-restore.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/scripts/sidebar.ts": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/scripts/site.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/shells/FileShell.tsx": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/shells/GeneratorShell.tsx": {
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    }
+  },
+  "src/shells/calculator-state.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/shells/useToolInput.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/base64/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/caption-format/logic.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/case-convert/logic.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/cron/logic.ts": {
+    "complexity": {
+      "count": 2
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/cron/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/csv-json/logic.ts": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/tools/csv-json/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/csv-sql/logic.ts": {
+    "complexity": {
+      "count": 3
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/csv-sql/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/gitignore/logic.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/hash-generate/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/image-crop/logic.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 5
+    }
+  },
+  "src/tools/image-crop/ui.tsx": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/tools/image-metadata-view/logic.ts": {
+    "complexity": {
+      "count": 4
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/image-metadata-view/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/image-rotate/logic.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/image-rotate/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/image-strip-metadata/fixtures/make.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/image-strip-metadata/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/json-diff/logic.ts": {
+    "complexity": {
+      "count": 5
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "src/tools/json-diff/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/json-format/logic.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/json-to-types/logic.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/tools/json-yaml/logic.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/json-yaml/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/jwt-decode/logic.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/markdown-html/render.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/markdown-html/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/number-base/logic.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/number-base/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/password/ui.tsx": {
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    }
+  },
+  "src/tools/pdf-extract-text/extract.ts": {
+    "max-depth": {
+      "count": 1
+    }
+  },
+  "src/tools/pdf-extract-text/logic.ts": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/tools/pdf-split/logic.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "src/tools/qr-generate/logic.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/qr-generate/ui.tsx": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/tools/regex-test/logic.ts": {
+    "max-depth": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/regex-test/ui.tsx": {
+    "complexity": {
+      "count": 1
+    },
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    }
+  },
+  "src/tools/text-clean/logic.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/text-diff/logic.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-depth": {
+      "count": 8
+    },
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/timestamp/logic.ts": {
+    "complexity": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    }
+  },
+  "src/tools/unit-convert/logic.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/url-parse/logic.ts": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/url-parse/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/vat/logic.ts": {
+    "max-params": {
+      "count": 1
+    }
+  },
+  "src/tools/yaml-format/logic.ts": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/tools/yaml-format/ui.tsx": {
+    "complexity": {
+      "count": 1
+    }
+  }
+}

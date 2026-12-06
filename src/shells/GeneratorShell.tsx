@@ -44,7 +44,6 @@ export function GeneratorShell(props: GeneratorShellProps) {
   const values = useMemo(
     () => (isClient ? generate(Math.min(Math.max(1, Math.round(count)), maxCount)) : []),
     // `round` forces a fresh batch on "Generate".
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [isClient, generate, count, maxCount, round],
   );
   const run = useCallback(() => setRound((r) => r + 1), []);
