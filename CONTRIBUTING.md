@@ -77,6 +77,17 @@ The first line is a plain sentence of at most 72 characters ("Add a page counter
 without a `feat:` or `fix(ui):` prefix, and a blank line separates it from any body. The
 `commit-msg` hook checks this.
 
+### Branches, pull requests and releases
+
+- `main` is always what's live. Nobody pushes to it directly, maintainers included.
+- Work on a branch (in your fork, or here if you have write access), named for the change:
+  `fix-crop-ratio`, `tool/pdf-rotate`. Open a pull request against `main`.
+- Its title follows the commit rules above: it becomes the one commit on `main` (pull requests
+  are squash-merged) and a line in the release notes. The `PR title` check enforces this.
+- A maintainer merges once every check passes. Merging deploys: CI uploads the build it tested,
+  checks the live site, and publishes a release (`vYYYY.MM.DD`) with notes grouped by the pull
+  request's label (`bug`, `enhancement`, `new tool`, `translation`, ...).
+
 ## Translations
 
 English (`en`) is the source. Every other locale must have the same keys, which TypeScript and

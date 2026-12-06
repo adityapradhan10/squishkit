@@ -62,27 +62,58 @@ The site runs on Cloudflare Workers Static Assets, configured by `wrangler.jsonc
 on the custom domain only (no `*.workers.dev` copy, no preview URLs), unknown paths get `404.html`,
 and `/en` redirects to `/en/`. There is no Worker code, only files.
 
-1. Build from a clean checkout of the commit you mean to ship (uncommitted changes would ship too):
-   `pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm build`.
-   The build draws the share images with Chromium, and fails if any privacy, bundle-size or
-   license check fails, so a successful build is deployable. Build in CI (or locally) and upload
-   the result; a host's own build image usually has no Chromium.
-2. `wrangler deploy` (after `wrangler login`) uploads `dist/`. Cloudflare applies `dist/_headers`
-   and does not serve the file itself. On another host, configure the same headers by hand and
-   test them.
-3. After deploying, check one page's response headers (the CSP and HSTS lines) and open a tool
-   in a real browser with the network panel to confirm every request goes to the site's own
-   origin. `curl` is not enough: Cloudflare injects some scripts only for browsers.
+Deploys are automatic. Every commit on `main` (a squash-merged pull request) runs CI, and when
+every check passes, the `Deploy to production` job in `.github/workflows/ci.yml`:
+
+1. Uploads the exact `dist/` that the e2e and Lighthouse jobs tested, with `wrangler deploy`.
+   Cloudflare applies `dist/_headers` and does not serve the file itself.
+2. Runs `pnpm smoke` (`scripts/smoke.ts`) against the live site: the pages are byte-for-byte this
+   build, the CSP and HSTS headers are there, `http://` and `www.` redirect permanently to the
+   canonical address, and a real browser makes no request to another origin. That last check
+   catches scripts Cloudflare injects for browsers only, which `curl` and local tests never see.
+3. Publishes a GitHub release tagged `vYYYY.MM.DD` (`.2`, `.3` for later ones that day) with notes
+   generated from the pull requests merged since the last release, grouped by label
+   (`.github/release.yml`).
+
+Pull requests never deploy. To deploy `main` again without a new commit (for example after a
+dashboard change), run the CI workflow by hand from the Actions tab. To roll back, revert the
+pull request; the revert deploys like any other merge. In an emergency, `wrangler rollback` (after
+`wrangler login`) restores an earlier version in seconds; follow it with a revert on `main`.
+
+### Secrets and settings
+
+- The GitHub environment `production` holds the secret `CLOUDFLARE_API_TOKEN` and the variable
+  `CLOUDFLARE_ACCOUNT_ID`. Only the `main` branch may deploy to it. The token comes from the
+  "Edit Cloudflare Workers" template, limited to this account and zone.
+- `main` is protected: changes arrive only through pull requests (admins included), with every CI
+  check and the PR title check passing, squash merges only, and linear history.
+- GitHub blocks `pull_request_target` on public repositories by default. An Actions policy
+  (Settings → Actions → Policies) allows it for `vouch.yml` and `pr-labels.yml` only: they label
+  pull requests from forks, reading through the API and never checking out or running PR code.
+  Any other workflow that needs the event must be added to that policy, and must follow the same rule.
+
+### Another host
+
+Build from a clean checkout of the commit to ship (uncommitted changes would ship too):
+`pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm build`.
+The build draws the share images with Chromium and fails if any privacy, bundle-size or license
+check fails, so a successful build is deployable. Upload `dist/`, configure the same headers by
+hand, and run `pnpm smoke` once the domain points at it.
 
 ### Cloudflare dashboard settings
 
 These zone settings live in the dashboard, not in the repo. Each of the first four rewrites pages
 or adds a script, which the CSP blocks and the "no analytics" promise rules out:
 
-- Web Analytics (Real User Monitoring): **disabled** for the site. It is on by default and injects
-  `static.cloudflareinsights.com/beacon.min.js`.
-- Email Address Obfuscation, Rocket Loader, Bot Fight Mode: **off**.
+- Configuration Rule `No injected scripts`, for all incoming requests: Disable Real User
+  Monitoring (RUM), Disable Zaraz, Disable Apps, Email Obfuscation off, Rocket Loader off.
+  Web Analytics is on by default for the zone and injects
+  `static.cloudflareinsights.com/beacon.min.js`; the rule turns it off for every hostname, and
+  `pnpm smoke` fails if it ever comes back.
+- Bot Fight Mode: **off**.
 - Always Use HTTPS: **on**.
+- `www.`: a proxied DNS record plus a Redirect Rule sending it, path and query string included,
+  to the bare domain over HTTPS with a 301.
 - AI crawler policy: no blocks, and Bot Preference Sync off, so the served `robots.txt` is ours.
 - DNS keeps the null `MX`, `v=spf1 -all` and `DMARC p=reject` records, so nobody can send mail as
   the domain. Wrangler creates the record for the site itself.

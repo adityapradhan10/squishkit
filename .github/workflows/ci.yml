@@ -174,3 +174,61 @@ jobs:
           name: lighthouse-reports
           path: .lighthouseci/
           retention-days: 7
+
+  # Every commit on main (a squash-merged pull request) that passes every check above goes live:
+  # the exact dist/ the e2e and Lighthouse jobs tested is uploaded, the live site is checked, and a
+  # GitHub release with generated notes marks it. Pull requests never deploy. A run started by hand
+  # on main (workflow_dispatch) deploys again, e.g. after a Cloudflare dashboard change.
+  deploy:
+    name: Deploy to production
+    needs: [static, secrets, build, e2e, lighthouse]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The Cloudflare token is an environment secret, readable only by jobs on main (see docs/hosting.md).
+    environment: production
+    # One deploy at a time, in order; a newer one waits instead of cancelling one mid-upload.
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    permissions:
+      contents: write # the release and its tag
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: dist
+          path: dist/
+      # Wrangler runs only here, so it is not a dependency every install would download.
+      - name: Upload to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: pnpm dlx wrangler@4.169.1 deploy
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      # Live pages are this build, headers and redirects are right, and a real browser makes no
+      # request to another origin (catches scripts the host injects, which no local test can see).
+      - name: Check the live site
+        run: pnpm smoke
+      # Tag vYYYY.MM.DD (then .2, .3 ... for more releases that day). Notes list the pull requests
+      # merged since the last release, grouped by label as .github/release.yml says.
+      - name: Release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="v$(date -u +%Y.%m.%d)"
+          tag="$base"
+          n=1
+          while git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; do
+            n=$((n + 1))
+            tag="$base.$n"
+          done
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes
