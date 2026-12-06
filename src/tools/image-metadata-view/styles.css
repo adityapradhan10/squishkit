@@ -1,0 +1,19 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .meta-report { display: grid; gap: var(--space-4); padding: var(--space-5) var(--space-5) var(--space-2); }
+  .meta-report .kv-table th, .meta-report .kv-table td { padding-inline: var(--space-2); }
+  .meta-found h3, .meta-loc h3 { display: flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-base); font-weight: 700; margin: 0 0 var(--space-2); }
+  .meta-found p { margin: var(--space-2-5) 0 0; }
+  .meta-found a { color: var(--sk-pen); text-decoration: underline; text-underline-offset: 2px; }
+  .meta-loc { display: grid; gap: var(--space-1-5); justify-items: start; }
+  .meta-loc p { margin: 0; }
+  .meta-loc .mono { font-family: var(--font-mono); font-size: var(--text-lg); color: var(--sk-ink); }
+  .meta-thumb { margin: 0; display: grid; gap: var(--space-1-5); justify-items: start; }
+  .meta-thumb .blob-image { max-inline-size: 16rem; }
+  .meta-group { border-block-start: 1px solid var(--sk-rule); padding-block: var(--space-2-5); }
+  .meta-group summary { cursor: pointer; font-weight: 600; color: var(--sk-ink); }
+  .meta-group .kv-table { margin-block-start: var(--space-2); }
+  .meta-group .kv-table th { font-family: var(--font-mono); font-size: var(--text-xs); }
+}

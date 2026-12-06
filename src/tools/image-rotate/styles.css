@@ -1,0 +1,8 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .rot-stage { position: relative; overflow: hidden; margin: 0; inline-size: min(100%, 28rem); aspect-ratio: 4 / 3; border-radius: var(--radius-sm); background: var(--sk-checker); box-shadow: inset 0 0 0 1px var(--sk-edge); }
+  .rot-stage img { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; display: block; max-inline-size: none; block-size: auto; }
+  @media (prefers-reduced-motion: no-preference) { .rot-stage img { transition: transform 0.18s ease-out; } }
+}

@@ -1,0 +1,51 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: '删除照片元数据',
+  short: '清除照片中的 GPS 位置、相机信息和其他隐藏数据',
+  description:
+    '查看并删除 JPEG、PNG 和 WebP 文件中的隐藏数据：GPS 位置、相机和序列号、拍摄日期、编辑软件以及 AI 提示词。图片本身不会重新编码，画质完全不变。',
+  keywords: '删除 exif 元数据 gps 位置 隐私 清理 照片 xmp iptc 相机 序列号 日期 png 文本 提示词',
+  underTheHood: '文件在后台 Worker 中逐块重写：元数据块（EXIF、XMP、IPTC、注释、PNG 文本）被丢弃，图像数据原样复制。不解码，不损失画质。',
+  add: '添加照片',
+  drop: '把照片拖到这里',
+  keepOrientation: '保留旋转方向',
+  keepOrientationHint: '手机会把“旋转这张照片”写在元数据里。保留它，照片就不会倒过来；其他内容一概不保留。',
+  keepIcc: '保留颜色配置文件',
+  keepIccHint: '颜色配置文件让颜色显示正确，不包含任何个人信息。',
+  foundIn: '在 {name} 中发现',
+  gpsWarn: '这张照片包含了拍摄地点的精确位置。',
+  nothing: '没有发现隐藏数据，文件本来就是干净的。',
+  nothingShort: '未发现',
+  removedNote: '已删除：{list}',
+  keptIcc: '颜色配置文件',
+  keptOrientation: '旋转方向',
+  fields: {
+    gps: 'GPS 位置',
+    camera: '相机',
+    lens: '镜头',
+    serial: '序列号',
+    taken: '拍摄日期',
+    author: '作者',
+    software: '软件',
+    text: '文本字段',
+    removed: '已删除',
+    kept: '已保留',
+  },
+  blocks: {
+    exif: 'EXIF',
+    xmp: 'XMP',
+    iptc: 'IPTC',
+    comment: '注释',
+    text: '文本字段',
+    time: '编辑时间',
+    icc: '颜色配置文件',
+    trailer: '图片之后的数据',
+    other: '其他数据块',
+  },
+  errors: {
+    corrupt: '这个文件似乎已损坏或不完整，因此无法安全地清理。',
+    unsupported: '此处不支持这种格式。',
+  },
+} as const satisfies Messages;
