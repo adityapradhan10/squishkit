@@ -1,0 +1,31 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: '删除重复行',
+  short: '每行只保留一次，或找出重复的行',
+  description: '删除列表中的重复行，可选择忽略大小写或空格。也可以只保留重复出现的行或只出现一次的行，并对结果排序。',
+  keywords: '删除重复行 去重 唯一行 列表 排序 重复 邮箱',
+  underTheHood: '行可以按原样比较，也可以忽略大小写和首尾空格。排序遵循你的语言的字母顺序，并把“item 2”排在“item 10”前面。',
+  input: '行',
+  placeholder: '每行粘贴一项，或拖入 .txt 或 .csv 文件。',
+  mode: '显示',
+  modeUnique: '每行一次',
+  modeOnce: '只出现一次的行',
+  modeDupes: '只显示重复的行',
+  compare: '比较',
+  ignoreCase: '忽略大小写',
+  trim: '忽略首尾空格',
+  dropEmpty: '跳过空行',
+  showCounts: '显示每行出现的次数',
+  keep: '行重复时保留',
+  keepFirst: '第一个',
+  keepLast: '最后一个',
+  sort: '顺序',
+  sortNone: '与输入相同',
+  sortAsc: 'A → Z',
+  sortDesc: 'Z → A',
+  sortCount: '出现最多的在前',
+  summary: '{total} 行 → 保留 {kept}，删除 {removed}',
+  empty: '结果显示在这里。',
+} as const satisfies Messages;

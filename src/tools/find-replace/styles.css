@@ -1,0 +1,7 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .rule-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-4); }
+  .rule-checks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+}

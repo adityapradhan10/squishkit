@@ -1,0 +1,31 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Quitar líneas duplicadas',
+  short: 'Deja cada línea una vez o encuentra las que se repiten',
+  description: 'Quita las líneas duplicadas de una lista, ignorando mayúsculas o espacios si quieres. También puedes quedarte solo con las líneas que se repiten o con las que aparecen una vez, y ordenar el resultado.',
+  keywords: 'quitar líneas duplicadas eliminar duplicados líneas únicas lista ordenar líneas correos',
+  underTheHood: 'Las líneas se comparan tal cual, o ignorando mayúsculas y espacios en los extremos. El orden sigue el alfabeto de tu idioma y pone «item 2» antes que «item 10».',
+  input: 'Líneas',
+  placeholder: 'Pega un elemento por línea, o suelta un archivo .txt o .csv.',
+  mode: 'Mostrar',
+  modeUnique: 'Cada línea una vez',
+  modeOnce: 'Solo las líneas que aparecen una vez',
+  modeDupes: 'Solo las líneas que se repiten',
+  compare: 'Comparar',
+  ignoreCase: 'Ignorar mayúsculas y minúsculas',
+  trim: 'Ignorar espacios al principio y al final',
+  dropEmpty: 'Omitir líneas en blanco',
+  showCounts: 'Mostrar cuántas veces aparece cada línea',
+  keep: 'Si una línea se repite, conservar',
+  keepFirst: 'La primera',
+  keepLast: 'La última',
+  sort: 'Orden',
+  sortNone: 'Como en la entrada',
+  sortAsc: 'A → Z',
+  sortDesc: 'Z → A',
+  sortCount: 'Las más frecuentes primero',
+  summary: '{total, plural, one {# línea} other {# líneas}} → {kept} conservadas, {removed} quitadas',
+  empty: 'El resultado aparece aquí.',
+} as const satisfies Messages;

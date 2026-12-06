@@ -1,0 +1,13 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .diff { margin: 0; padding: var(--space-3) 0; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-block-size: 40rem; overflow: auto; }
+  .diff-line { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); padding-inline: var(--space-3) var(--space-5); }
+  .diff-line::before { content: attr(data-sign); color: var(--sk-muted); text-align: center; }
+  .diff-add { background: color-mix(in oklab, var(--sk-card), var(--sk-ok) 14%); }
+  .diff-del { background: color-mix(in oklab, var(--sk-card), var(--sk-err) 12%); }
+  .diff-inline { padding: var(--space-4) var(--space-5); }
+  ins.d { background: color-mix(in oklab, var(--sk-card), var(--sk-ok) 25%); text-decoration: none; border-radius: var(--radius-xs); }
+  del.d { background: color-mix(in oklab, var(--sk-card), var(--sk-err) 22%); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--sk-err), transparent 40%); border-radius: var(--radius-xs); }
+}

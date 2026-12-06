@@ -1,0 +1,41 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: '文本清理',
+  short: '修正空格、换行、弯引号和隐藏字符',
+  description: '清理复制来的文本：删除隐藏字符和多余空格，修正换行和空行，把弯引号改为直引号，去掉重音符号。',
+  keywords: '文本清理 去除多余空格 换行 空行 隐藏字符 零宽 弯引号 去重音 整理文本',
+  underTheHood: '每条规则都是一个小而明确的替换，边输入边执行。零宽连接符永远不会被删除，因为印地文、阿拉伯文和表情符号需要它们；只去掉拉丁、希腊和西里尔字母的重音。',
+  input: '文本',
+  placeholder: '粘贴要清理的文本，或拖入 .txt 文件。',
+  fix: '修正',
+  rules: {
+    lineEndings: 'Windows 和旧版 Mac 的换行符',
+    invisible: '隐藏字符（零宽空格、BOM、软连字符、方向标记）',
+    spaces: '不换行空格和其他特殊空格',
+    trimLines: '行首和行尾的空格',
+    collapseSpaces: '词之间重复的空格',
+    quotes: '弯引号、破折号和 … 改为普通 ASCII',
+    accents: '去掉重音（é → e）',
+    joinLines: '把断开的行合并成段落',
+  },
+  blankLines: '空行',
+  blankKeep: '保留',
+  blankCollapse: '最多连续一行',
+  blankRemove: '全部删除',
+  changes: '修改',
+  changed: {
+    lineEndings: '{count, plural, other {修改了 # 个换行符}}',
+    invisible: '{count, plural, other {删除了 # 个隐藏字符}}',
+    spaces: '{count, plural, other {替换了 # 个特殊空格}}',
+    trimLines: '{count, plural, other {修剪了 # 处行首或行尾空格}}',
+    collapseSpaces: '{count, plural, other {合并了 # 处重复空格}}',
+    quotes: '{count, plural, other {修改了 # 个引号或破折号}}',
+    accents: '{count, plural, other {去掉了 # 个重音}}',
+    joinLines: '{count, plural, other {合并了 # 个换行}}',
+    blankLines: '{count, plural, other {删除了 # 组空行}}',
+  },
+  nothing: '按这些设置没有需要修正的内容。',
+  empty: '清理后的文本显示在这里。',
+} as const satisfies Messages;

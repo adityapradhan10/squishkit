@@ -1,0 +1,33 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: '文本对比（diff）',
+  short: '查看两段文本之间的改动',
+  description: '粘贴文本的两个版本，查看每一处新增、删除和修改的行、词或字符。可将结果下载为补丁文件。',
+  keywords: 'diff 对比 比较 文本 差异 改动 补丁',
+  underTheHood: '差异由 jsdiff 使用 Myers 算法计算。修改过的行会逐词比较，准确标出改动之处。时间限制会在标签页卡住之前停止过大的比较。',
+  original: '原文',
+  changed: '修改后',
+  placeholderA: '粘贴原始文本，或拖入文件。',
+  placeholderB: '粘贴修改后的文本，或拖入第二个文件。',
+  exampleA: '会议记录\n我们周五发布。\n预算：1200\n负责人：Sam\n',
+  exampleB: '会议记录\n我们周一发布。\n预算：1200\n负责人：Sam 和 Priya\n两周后再复盘。\n',
+  differences: '差异',
+  compareBy: '比较方式',
+  lines: '按行',
+  words: '按词',
+  chars: '按字符',
+  ignoreWhitespace: '忽略行首和行尾的空格',
+  ignoreCase: '忽略大小写',
+  empty: '添加两段文本即可比较。',
+  identical: '两段文本完全相同。',
+  unitLines: '{sign}{count, plural, other {# 行}}',
+  unitWords: '{sign}{count, plural, other {# 个词}}',
+  unitChars: '{sign}{count, plural, other {# 个字符}}',
+  folded: '{count, plural, other {# 行未改动}}',
+  downloadPatch: '下载补丁',
+  srAdded: '新增：',
+  srRemoved: '删除：',
+  tooBig: '这两段文本差异太大，无法快速比较。试试按行比较，或分成更小的部分。',
+} as const satisfies Messages;

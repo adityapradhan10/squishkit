@@ -1,0 +1,9 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: 1px; background: var(--sk-rule); }
+  .stat { background: var(--sk-card); padding: var(--space-4) var(--space-5); display: grid; gap: var(--space-0-5); }
+  .stat b { font-size: var(--text-2xl); font-weight: 700; color: var(--sk-ink); font-variant-numeric: tabular-nums; }
+  .stat span { font-size: var(--text-sm); color: var(--sk-muted); }
+}

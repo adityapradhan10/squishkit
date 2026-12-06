@@ -1,0 +1,6 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .md-preview { display: block; inline-size: 100%; block-size: 32rem; border: 0; border-end-start-radius: inherit; border-end-end-radius: inherit; }
+}
