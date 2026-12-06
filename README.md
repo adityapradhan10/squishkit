@@ -125,7 +125,7 @@ pnpm dev            # local dev server
 pnpm check          # typecheck
 pnpm lint           # ESLint + CSS rules
 pnpm test           # unit tests
-pnpm build          # production build + privacy, bundle-size and license checks
+pnpm build          # production build, share images, and privacy, bundle-size and license checks
 pnpm e2e            # Playwright in Chromium, Firefox and WebKit (setup: CONTRIBUTING.md)
 pnpm new-tool <id> <category> [file|text|generator|calculator]
 ```

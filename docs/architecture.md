@@ -58,6 +58,7 @@ scripts/
   serve.ts                  # static server for dist/ with the real _headers + gzip (e2e, Lighthouse)
   icons.ts, hero-sample.ts  # regenerate PWA icons and the home before/after sample
   readme.ts                 # writes README.md from src/config/site.ts and the registry
+  og.ts                     # draws the share images into dist/og/ (headless Chromium)
   *.test.ts                 # tests for the scripts, and for docs/tools.md staying consistent
 e2e/                        # fixtures.ts (guard), guard self-tests, crawl, site, a11y, offline
 public/_headers             # CSP + security headers for the static host
@@ -104,7 +105,22 @@ gzip budgets: home 90 kB, other pages 90 kB, tool pages 150 kB of JS.
 Derived from the registry: the landing page summary, the sidebar and its search index
 (`/search/<lang>.json`, lazy-loaded), drop-a-file matcher, `hreflang` and every number shown
 anywhere, including the tool list in `README.md` (`pnpm readme`; CI fails if it is out of date).
-Not built yet: `sitemap.xml`.
+
+## Search and sharing
+`src/lib/seo.ts` is the single source for what search engines and social networks see:
+- Every page has a title, a description, a canonical URL, `hreflang` links to its other languages
+  (x-default: the root page for the language home, the English page otherwise) and Open Graph and
+  Twitter card tags. The 404 page is `noindex` and has none of these.
+- `sitemap.xml` (every page in every language, with its alternates) and `robots.txt` are built
+  from the registry, so a new tool is listed without any extra step.
+- Structured data (JSON-LD): `WebSite` on each language home; `WebApplication` (free, runs in any
+  browser) and a `BreadcrumbList` on each tool page. No ratings or reviews, since we have none.
+- Share images: `scripts/og.ts` runs after `astro build` and draws one 1200×630 PNG per page and
+  language into `dist/og/<lang>/<page>.png`, in the site's own fonts and colours. Chromium draws
+  them so Arabic, Devanagari and Chinese are shaped correctly. Long descriptions shrink to fit,
+  then fall back to their first sentence; the script reports any card it had to cut.
+- `e2e/seo.spec.ts` checks every built page has its image (a real 1200×630 PNG) and that the
+  sitemap lists exactly the indexable pages.
 
 ## Shells
 

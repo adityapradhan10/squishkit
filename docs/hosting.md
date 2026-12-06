@@ -12,8 +12,9 @@ limits below come from each host's official docs; check them again before relyin
 ## Expected output size
 - Pages: tools × 5 locales + a few static pages per locale.
   With every planned tool built (about 400, see `docs/tools.md`) that is roughly **2,100 HTML files**.
+- Share images: one PNG per HTML page (about 60 kB each), so another ~2,100 files and ~130 MB.
 - Assets: JS/CSS chunks (a few per tool), WASM binaries, fonts, OCR language data,
-  any ML models. Estimated **< 4,000 files** in total with every planned tool built.
+  any ML models. Estimated **< 6,500 files** in total with every planned tool built.
 - Largest planned single files: OCR language data (eng `tessdata_fast` ≈ 4 MB),
   onnxruntime-web WASM (~10–25 MB depending on build), background-removal model
   (must be chunked if > 25 MiB). DuckDB-wasm (~30+ MB) is avoided for this reason.
@@ -57,8 +58,10 @@ stay under 2,000 characters (Cloudflare's limit).
 
 ## Deploying
 
-1. `pnpm install --frozen-lockfile && pnpm build`. The build fails if any privacy, bundle-size or
-   license check fails, so a successful build is deployable.
+1. `pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm build`.
+   The build draws the share images with Chromium, and fails if any privacy, bundle-size or
+   license check fails, so a successful build is deployable. Build in CI (or locally) and upload
+   the result; a host's own build image usually has no Chromium.
 2. Upload `dist/` as static assets. `dist/_headers` is already in the Cloudflare/Netlify format;
    on another host, configure the same headers by hand and test them.
 3. After deploying, check one page's response headers (the CSP and HSTS lines) and open a tool

@@ -31,7 +31,8 @@ Before you push, run what CI runs:
 pnpm check && pnpm lint && pnpm i18n:check && pnpm test && pnpm build && pnpm e2e
 ```
 
-`pnpm e2e` runs every test in Chromium, Firefox and WebKit. Install them once with
+`pnpm build` draws each page's share image with Chromium, and `pnpm e2e` runs every test in
+Chromium, Firefox and WebKit. Install them once with
 `pnpm exec playwright install --with-deps chromium firefox webkit`; to run one engine, add
 `--project=chromium` (or `firefox`, `webkit`).
 
