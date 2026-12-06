@@ -192,6 +192,7 @@ export const es = {
     p2: 'El sitio envía una política de seguridad de contenido que bloquea las solicitudes a cualquier otro sitio, y las pruebas automáticas fallan si una página o herramienta lo intenta.',
     p3: 'Tu tema, idioma, favoritos y herramientas recientes se guardan en el almacenamiento local del navegador. Puedes borrarlos cuando quieras desde los ajustes del navegador.',
     p4: 'Los archivos que pasas de una herramienta a otra se guardan en el IndexedDB del navegador durante diez minutos como máximo y después se eliminan.',
+    p5: 'El sitio está alojado en Cloudflare. Como cualquier servicio de alojamiento web, Cloudflare registra cada solicitud (por ejemplo, la dirección de la página y tu dirección IP) para servir y proteger el sitio. Solo miramos totales generales, como el número de páginas vistas, y nunca vemos tus archivos ni lo que escribes.',
   },
   notFound: {
     title: 'Página no encontrada',

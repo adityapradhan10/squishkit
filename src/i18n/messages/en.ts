@@ -190,6 +190,7 @@ export const en = {
     p2: 'The site sends a Content Security Policy that blocks requests to any other site, and automated tests fail if any page or tool tries one.',
     p3: 'Your theme, language, favorites and recently used tools are saved in your browser’s local storage. You can clear them at any time in your browser settings.',
     p4: 'Files passed from one tool to another are kept in your browser’s IndexedDB for at most ten minutes, then deleted.',
+    p5: 'The site is hosted on Cloudflare. Like any web host, Cloudflare logs each request (such as the page address and your IP address) to deliver and protect the site. We only look at overall totals, such as the number of page views, and never see your files or what you type.',
   },
   notFound: {
     title: 'Page not found',
