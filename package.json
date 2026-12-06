@@ -11,7 +11,7 @@
   "scripts": {
     "gen": "tsx scripts/gen.ts && tsx scripts/vendor.ts",
     "dev": "pnpm gen && astro dev",
-    "build": "pnpm gen && astro build && tsx scripts/scan-dist.ts && tsx scripts/check-chunks.ts && tsx scripts/check-licenses.ts",
+    "build": "pnpm gen && astro build && tsx scripts/og.ts && tsx scripts/scan-dist.ts && tsx scripts/check-chunks.ts && tsx scripts/check-licenses.ts",
     "preview": "tsx scripts/serve.ts",
     "check": "pnpm gen && astro check",
     "lint": "eslint . && tsx scripts/check-css.ts",

@@ -50,6 +50,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The build draws the share images with headless Chromium (scripts/og.ts); --with-deps also
+      # installs the system fonts it needs for Chinese.
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
       # Build also runs scan-dist (no external references), check-chunks (budgets, isolation)
       # and check-licenses (shipped code only uses allowed licenses).
       - run: pnpm build
