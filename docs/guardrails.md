@@ -132,8 +132,9 @@ pushed. No list, nothing to check.
   to the agent.
 
 Hooks catch problems early; CI is the gate. It reruns every check above, plus the build, e2e and
-Lighthouse, so code that skipped a hook can't merge. Commit messages are checked only by the local
-hook.
+Lighthouse, so code that skipped a hook can't merge. Commit messages are checked by the local hook,
+and pull request titles by the `PR title` workflow with the same rules: a squash merge makes the
+title the commit's first line on `main`.
 
 ## When a check fails
 

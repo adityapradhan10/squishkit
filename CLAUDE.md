@@ -56,8 +56,10 @@ translatable · no network request carries user data.
 ## Workflow
 - New tools come from `docs/tools.md` in small batches. Stop after each batch and wait for the
   owner's go-ahead. Remove a tool's row there when it is built, and run `pnpm readme`.
-- Small focused commits. Never push, publish or deploy without asking. No `Co-Authored-By`
-  line for Claude (the commit-msg hook rejects it).
+- Small focused commits on a branch; every change reaches `main` through a squash-merged pull
+  request, and merging deploys to production (`docs/hosting.md`). Never push, open or merge a pull
+  request, publish or deploy without asking. No `Co-Authored-By` line for Claude (the commit-msg
+  hook rejects it).
 - Never skip or weaken a guardrail (git hooks, ESLint config, CRAP, knip, jscpd, gitleaks, their
   baselines). Fix the code instead. Baselines (`eslint-suppressions.json`,
   `scripts/guardrails/crap-baseline.json`, `.jscpd-baseline.json`) may only shrink.

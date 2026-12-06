@@ -43,7 +43,9 @@ lefthook.yml
 .lefthook/**
 .claude/**
 
-# CI, repository automation and project rules
+# CI, deployment, repository automation and project rules
+wrangler.jsonc
+scripts/smoke.ts
 .github/**
 CLAUDE.md
 SECURITY.md

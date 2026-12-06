@@ -1,6 +1,7 @@
 <!--
 Read CONTRIBUTING.md before opening a pull request. Solve one thing per pull request, and use a
-plain-language title (no "feat:" prefix), such as "Keep the crop ratio when rotating".
+plain-language title (no "feat:" prefix, at most 72 characters), such as "Keep the crop ratio
+when rotating". The title becomes the commit on main and a line in the release notes.
 -->
 
 ## What and why

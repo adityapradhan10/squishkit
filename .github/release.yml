@@ -1,0 +1,20 @@
+# Sections of the release notes the deploy job generates (gh release create --generate-notes).
+# A pull request goes in the first section whose label it has; label it before merging.
+changelog:
+  exclude:
+    labels: [duplicate, invalid, wontfix]
+  categories:
+    - title: New tools
+      labels: [new tool]
+    - title: Fixes
+      labels: [bug]
+    - title: Improvements
+      labels: [enhancement, accessibility]
+    - title: Privacy and security
+      labels: [privacy]
+    - title: Translations
+      labels: [translation]
+    - title: Documentation
+      labels: [documentation]
+    - title: Other changes
+      labels: ['*']
