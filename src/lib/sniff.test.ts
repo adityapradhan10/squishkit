@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { sniffBytes, sniffText } from './sniff';
+
+const bytes = (...parts: (number[] | string)[]) =>
+  new Uint8Array(parts.flatMap((p) => (typeof p === 'string' ? [...p].map((c) => c.charCodeAt(0)) : p)));
+
+function ftyp(major: string, ...compat: string[]) {
+  const size = 16 + compat.length * 4;
+  return bytes([0, 0, 0, size], 'ftyp', major, [0, 0, 0, 0], ...compat);
+}
+
+describe('sniffBytes', () => {
+  it.each([
+    ['image/jpeg', bytes([0xff, 0xd8, 0xff, 0xe0])],
+    ['image/png', bytes([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])],
+    ['image/gif', bytes('GIF89a')],
+    ['image/webp', bytes('RIFF', [1, 2, 3, 4], 'WEBPVP8 ')],
+    ['image/avif', ftyp('avif', 'mif1', 'miaf')],
+    ['image/avif', ftyp('mif1', 'avif')],
+    ['image/heic', ftyp('heic', 'mif1')],
+    ['image/bmp', bytes('BM', new Array(20).fill(0))],
+    ['application/pdf', bytes('%PDF-1.7\n')],
+    ['application/pdf', bytes('\n\n  junk %PDF-1.4')],
+    ['application/zip', bytes([0x50, 0x4b, 0x03, 0x04])],
+    ['image/svg+xml', bytes('<?xml version="1.0"?>\n<!-- c -->\n<svg xmlns="x">')],
+    ['image/svg+xml', bytes('<svg viewBox="0 0 1 1"></svg>')],
+  ] as const)('detects %s', (kind, b) => {
+    expect(sniffBytes(b)).toBe(kind);
+  });
+  it('ignores the file name and returns null for unknown data', () => {
+    expect(sniffBytes(bytes('hello world'))).toBeNull();
+    expect(sniffBytes(new Uint8Array())).toBeNull();
+    expect(sniffBytes(ftyp('isom', 'mp41'))).toBeNull();
+  });
+});
+
+describe('sniffText', () => {
+  it('spots JSON', () => {
+    expect(sniffText(' {"a":1} ')).toEqual(['json', 'text']);
+    expect(sniffText('[1,2')).toEqual(['text']);
+  });
+  it('spots a JWT', () => {
+    const jwt =
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
+    expect(sniffText(jwt)).toEqual(['jwt', 'text']);
+    expect(sniffText('a.b.c')).toEqual(['text']);
+  });
+  it('always offers plain text', () => {
+    expect(sniffText('नमस्ते दुनिया')).toEqual(['text']);
+  });
+});
