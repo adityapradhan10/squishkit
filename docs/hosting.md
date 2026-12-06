@@ -58,14 +58,34 @@ stay under 2,000 characters (Cloudflare's limit).
 
 ## Deploying
 
-1. `pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm build`.
+The site runs on Cloudflare Workers Static Assets, configured by `wrangler.jsonc`: `dist/` is served
+on the custom domain only (no `*.workers.dev` copy, no preview URLs), unknown paths get `404.html`,
+and `/en` redirects to `/en/`. There is no Worker code, only files.
+
+1. Build from a clean checkout of the commit you mean to ship (uncommitted changes would ship too):
+   `pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm build`.
    The build draws the share images with Chromium, and fails if any privacy, bundle-size or
    license check fails, so a successful build is deployable. Build in CI (or locally) and upload
    the result; a host's own build image usually has no Chromium.
-2. Upload `dist/` as static assets. `dist/_headers` is already in the Cloudflare/Netlify format;
-   on another host, configure the same headers by hand and test them.
+2. `wrangler deploy` (after `wrangler login`) uploads `dist/`. Cloudflare applies `dist/_headers`
+   and does not serve the file itself. On another host, configure the same headers by hand and
+   test them.
 3. After deploying, check one page's response headers (the CSP and HSTS lines) and open a tool
-   with the browser's network panel to confirm every request goes to the site's own origin.
+   in a real browser with the network panel to confirm every request goes to the site's own
+   origin. `curl` is not enough: Cloudflare injects some scripts only for browsers.
+
+### Cloudflare dashboard settings
+
+These zone settings live in the dashboard, not in the repo. Each of the first four rewrites pages
+or adds a script, which the CSP blocks and the "no analytics" promise rules out:
+
+- Web Analytics (Real User Monitoring): **disabled** for the site. It is on by default and injects
+  `static.cloudflareinsights.com/beacon.min.js`.
+- Email Address Obfuscation, Rocket Loader, Bot Fight Mode: **off**.
+- Always Use HTTPS: **on**.
+- AI crawler policy: no blocks, and Bot Preference Sync off, so the served `robots.txt` is ours.
+- DNS keeps the null `MX`, `v=spf1 -all` and `DMARC p=reject` records, so nobody can send mail as
+  the domain. Wrangler creates the record for the site itself.
 
 `pnpm preview` serves `dist/` locally with exactly these headers (it is what the e2e tests and
 Lighthouse use), so headers can be tested before deploying.
