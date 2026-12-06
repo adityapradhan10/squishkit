@@ -1,0 +1,33 @@
+[
+  { "name": "bug", "color": "d73a4a", "description": "Something is broken or behaves incorrectly." },
+  { "name": "enhancement", "color": "a2eeef", "description": "An improvement to an existing tool or page." },
+  { "name": "new tool", "color": "1d76db", "description": "A request or proposal for a tool we don't have yet." },
+  { "name": "translation", "color": "c5def5", "description": "A wrong, missing or awkward translation." },
+  { "name": "accessibility", "color": "f143ab", "description": "A barrier for people using a keyboard, screen reader or other assistive technology." },
+  { "name": "privacy", "color": "5319e7", "description": "A way data could leave the device. Report vulnerabilities privately instead (see SECURITY.md)." },
+  { "name": "documentation", "color": "0075ca", "description": "README, contributing guide or docs." },
+  { "name": "question", "color": "d876e3", "description": "Asks how something works rather than reporting a problem." },
+
+  { "name": "needs-triage", "color": "fbca04", "description": "Waiting for a maintainer to confirm and categorize it." },
+  { "name": "needs more info", "color": "671411", "description": "Waiting on the reporter. Closes 7 days after this label was added." },
+  { "name": "accepted", "color": "4f801a", "description": "Confirmed and open for anyone to work on." },
+  { "name": "duplicate", "color": "cfd3d7", "description": "Already reported; see the linked issue." },
+  { "name": "wontfix", "color": "ffffff", "description": "Out of scope or against the project's principles." },
+  { "name": "invalid", "color": "e4e669", "description": "Not a problem with this project." },
+
+  { "name": "good first issue", "color": "7057ff", "description": "Small and well defined; good for a first contribution." },
+  { "name": "help wanted", "color": "008672", "description": "Maintainers would welcome a pull request." },
+
+  { "name": "touches:guardrails", "color": "b60205", "description": "Changes the privacy fence, a build check, CI or dependencies (.github/guardrails). Read closely." },
+
+  { "name": "vouch:trusted", "color": "1f883d", "description": "Author has write access, is a bot, or is listed in .github/VOUCHED.td." },
+  { "name": "vouch:unvouched", "color": "fbca04", "description": "Author is not yet listed in .github/VOUCHED.td." },
+  { "name": "vouch:denounced", "color": "d1242f", "description": "Author is denounced in .github/VOUCHED.td." },
+
+  { "name": "size:XS", "color": "0e8a16", "description": "0-9 changed lines; tests, fixtures and the lockfile excluded." },
+  { "name": "size:S", "color": "5ebd3e", "description": "10-29 changed lines; tests, fixtures and the lockfile excluded." },
+  { "name": "size:M", "color": "fbca04", "description": "30-99 changed lines; tests, fixtures and the lockfile excluded." },
+  { "name": "size:L", "color": "fe7d37", "description": "100-499 changed lines; tests, fixtures and the lockfile excluded." },
+  { "name": "size:XL", "color": "d93f0b", "description": "500-999 changed lines; tests, fixtures and the lockfile excluded." },
+  { "name": "size:XXL", "color": "b60205", "description": "1,000+ changed lines; tests, fixtures and the lockfile excluded." }
+]

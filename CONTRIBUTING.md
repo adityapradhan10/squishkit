@@ -74,6 +74,33 @@ English (`en`) is the source. Every other locale must have the same keys, which 
 native speaker and have reviewed a file, add it to `src/i18n/review-status.json` in your pull
 request so its "machine-translated" notice goes away.
 
+## Issues and labels
+
+Open an issue with one of the forms (bug, new tool, improvement, translation, question); each one
+asks for what we need and adds its labels. Labels mean:
+
+| Label | Meaning |
+|---|---|
+| `bug`, `enhancement`, `new tool`, `translation`, `accessibility`, `privacy`, `documentation`, `question` | What kind of issue it is. |
+| `needs-triage` | New; a maintainer hasn't looked yet. |
+| `needs more info` | We asked you something. The issue closes 7 days after this label is added unless you reply. |
+| `accepted` | Confirmed; anyone may pick it up. Comment first so two people don't do the same work. |
+| `good first issue`, `help wanted` | Good places to start, and work we'd especially welcome. |
+| `duplicate`, `wontfix`, `invalid` | Why an issue was closed. |
+
+Pull requests are labelled automatically:
+
+- `size:XS` to `size:XXL` by changed lines (tests, fixtures and the lockfile don't count). Small
+  pull requests get reviewed sooner.
+- `touches:guardrails` when they change a file listed in [.github/guardrails](.github/guardrails):
+  the privacy fence, the build checks, CI or dependencies. These are read with extra care and
+  need a clear reason in the description.
+- `vouch:trusted`, `vouch:unvouched` or `vouch:denounced`, from [.github/VOUCHED.td](.github/VOUCHED.td).
+  Unvouched is normal for a first contribution; it only tells reviewers to read more closely.
+
+The labels themselves live in [.github/labels.json](.github/labels.json) and are synced to GitHub
+when that file changes on `main`.
+
 ## Reporting security issues
 
 Please don't open a public issue; see [SECURITY.md](SECURITY.md).

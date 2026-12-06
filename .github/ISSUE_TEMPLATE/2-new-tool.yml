@@ -1,0 +1,59 @@
+name: New tool
+description: Suggest a tool we don't have yet.
+labels: [new tool, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every tool runs entirely in the browser: no uploads, no server, no account. Many tools are
+        already planned in [docs/tools.md](../blob/main/docs/tools.md); if yours is there, say so and
+        tell us why it matters to you.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and docs/tools.md.
+          required: true
+        - label: As far as I know, this can work without sending files or text to a server.
+          required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Tool
+      placeholder: Split a video into clips
+    validations:
+      required: true
+
+  - type: textarea
+    id: job
+    attributes:
+      label: What it should do
+      description: What goes in, what comes out, and the options that matter.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why you need it
+      description: The situation you're in when you'd reach for it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: how
+    attributes:
+      label: How it could work (optional)
+      description: Browser APIs or open-source libraries you know of, with their licenses. GPL and AGPL code can't be used.
+
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options:
+        - No, just suggesting it
+        - Yes, with some guidance
+        - Yes, I can take it on

@@ -1,0 +1,95 @@
+name: Bug report
+description: A tool or page is broken, gives a wrong result, or behaves oddly.
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One problem per issue. **Never attach a private file.** If the problem needs a file, make a
+        small sample that shows it, or describe the file (type, size, where it came from).
+        Security problems go through private reporting instead (see the security policy).
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and didn't find this one.
+          required: true
+        - label: Nothing I attach here is private.
+          required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the tool or page, e.g. /en/image-compress/
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the tool
+        2. Add a 12 MB PNG
+        3. Press Compress
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Include the exact error message if one was shown.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome or Edge (desktop)
+        - Firefox (desktop)
+        - Safari (Mac)
+        - Safari (iPhone or iPad)
+        - Chrome (Android)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Browser version and operating system
+      placeholder: Firefox 152 on Windows 11
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Site language
+      options: [English, हिन्दी, Español, العربية, 简体中文]
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Errors from the browser console
+      description: Optional. Open the developer tools (F12), then Console, and paste any red lines.
+      render: text
+
+  - type: upload
+    id: attachments
+    attributes:
+      label: Screenshots, recordings or a sample file
+      description: Only things you are happy to make public.
+    validations:
+      required: false

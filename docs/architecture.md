@@ -293,6 +293,15 @@ hijacked) package version is never installed. Jobs:
 
 Reports are uploaded as artifacts when a job fails.
 
+Repository automation (each pinned to a commit SHA, with the narrowest token permissions):
+- `labels.yml`: syncs `.github/labels.json` to the repo's labels when it changes on `main`.
+- `pr-labels.yml`: `size:*` by changed lines, and `touches:guardrails` for files listed in
+  `.github/guardrails` (read from the default branch, so a PR can't edit its own list).
+- `vouch.yml`: `vouch:*` by author, from `.github/VOUCHED.td` and repo permissions.
+- `stale.yml`: closes issues 7 days after `needs more info` was added, unless the reporter replied.
+The two that run on pull requests use `pull_request_target` (to label PRs from forks) and only
+read through the API; they never check out or run code from the pull request.
+
 License check: a Vite plugin records the modules that end up in browser bundles (pages and
 workers) during the build; `check-licenses` checks exactly those packages against an allowlist
 (MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, Unlicense, CC0-1.0, BlueOak-1.0.0,

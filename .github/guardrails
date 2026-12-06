@@ -1,0 +1,38 @@
+# Files that keep the project's promises: changing one can let data leave the device, let an
+# unapproved license ship, or let a check pass that should fail. The PR labels workflow adds
+# `touches:guardrails` to any pull request that changes them. It reads this file from the default
+# branch, so a pull request can't remove its own files from the list.
+# One glob per line: `*` stays inside a folder, `**` crosses folders.
+
+# The privacy fence: the CSP, the network guard and the build scans
+public/_headers
+src/config/csp.ts
+src/config/csp.test.ts
+astro.config.ts
+e2e/fixtures.ts
+e2e/guard.spec.ts
+scripts/scan-dist.ts
+scripts/scan-dist.test.ts
+
+# Isolation, bundle and license checks
+eslint.config.js
+scripts/check-chunks.ts
+scripts/check-licenses.ts
+scripts/check-css.ts
+
+# Dependencies and supply chain
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+
+# Configs of the checks themselves: weaken one and a check passes that should fail
+tsconfig.json
+vitest.config.ts
+playwright.config.ts
+
+# CI, repository automation and project rules
+.github/**
+CLAUDE.md
+SECURITY.md
+LICENSE
+src/config/site.ts

@@ -1,0 +1,42 @@
+# Keeps the repository's labels matching .github/labels.json (adds missing ones, fixes colours and
+# descriptions). Labels that aren't in the file are left alone.
+name: Labels
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/labels.json, .github/workflows/labels.yml]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/labels.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/github-script@d746ffe35508b1917358783b479e04febd2b8f71 # v9.0.0
+        with:
+          script: |
+            const fs = require('node:fs');
+            const labels = JSON.parse(fs.readFileSync('.github/labels.json', 'utf8'));
+            const repo = { owner: context.repo.owner, repo: context.repo.repo };
+            for (const label of labels) {
+              try {
+                const { data: existing } = await github.rest.issues.getLabel({ ...repo, name: label.name });
+                if (existing.color !== label.color || (existing.description ?? '') !== label.description) {
+                  await github.rest.issues.updateLabel({ ...repo, ...label });
+                  core.info(`updated ${label.name}`);
+                }
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({ ...repo, ...label });
+                core.info(`created ${label.name}`);
+              }
+            }
