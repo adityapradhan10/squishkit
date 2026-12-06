@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+
+# Refuse package versions published less than 3 days ago (in minutes). Most hijacked releases are
+# caught and pulled within hours, so a fresh compromise can't land here through an upgrade.
+minimumReleaseAge: 4320

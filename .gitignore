@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+src/generated/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+*.log
+.DS_Store
+.env
+.env.*
+public/vendor/
+public/licenses/THIRD-PARTY.txt
