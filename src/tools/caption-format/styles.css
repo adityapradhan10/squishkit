@@ -1,0 +1,6 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .preview-cut { display: block; margin-block-start: var(--space-1-5); }
+}

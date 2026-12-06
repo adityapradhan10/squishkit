@@ -1,0 +1,30 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'CSV ⇄ JSON 转换器',
+  short: '将 CSV 转为 JSON、JSON 转为 CSV，自动展开并重建嵌套对象',
+  description: '将 CSV（或 TSV）转换为 JSON 对象列表，或将 JSON 转回 CSV。嵌套对象会变成 address.city 这样的列，也可以重建；邮编和 ID 保留开头的 0。',
+  keywords: 'csv 转 json json 转 csv 转换器 tsv excel 表格 嵌套 展开 对象数组 分号 分隔符 csv to json',
+  underTheHood: 'CSV 由 papaparse（MIT）读取和写入，因此能正确处理引号内的逗号、换行和双引号；分隔符根据前几行自动识别。只有明确是数字或 true/false 的文本才会转换：007、1,5 和很长的 ID 仍保持文本。公式保护会在以 = + - @ 开头的单元格前加一个撇号，否则表格软件会把它们当作公式执行。',
+  input: 'CSV 或 JSON',
+  placeholder: '粘贴 CSV 或 JSON，或拖入 .csv / .json 文件…',
+  direction: '转换',
+  auto: '自动识别',
+  toJson: 'CSV → JSON',
+  toCsv: 'JSON → CSV',
+  delimiter: 'CSV 分隔符',
+  delimiters: { auto: '自动识别', comma: '逗号（ , ）', semicolon: '分号（ ; ）', tab: '制表符', pipe: '竖线（ | ）' },
+  header: '第一行是列名',
+  types: '数字和 true/false 转为 JSON 值',
+  nested: '根据带点的列名重建嵌套对象',
+  safe: '防止表格公式注入',
+  empty: '粘贴 CSV 或 JSON 即可转换。',
+  tooSlow: '耗时过长或内存不足。请尝试更小的输入。',
+  badJson: '这不是有效的 JSON',
+  statsJson: '{rows, plural, other {# 行}} · {columns, plural, other {# 列}} · 分隔符：{delimiter}',
+  statsCsv: '{rows, plural, other {# 行}} · {columns, plural, other {# 列}}',
+  warnFields: '第 {row} 行有 {found, plural, other {# 个单元格}}，但第一行有 {expected} 个。',
+  warnQuotes: '第 {row} 行有一个未闭合的引号，后面的内容可能被读成了一个单元格。',
+  warnDelimiter: '没有找到分隔符，因此每行都成了一个单元格。如果不对，请在上方选择分隔符。',
+} as const satisfies Messages;

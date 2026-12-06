@@ -1,0 +1,14 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .qr-out { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  @media (width < 40rem) { .qr-out { grid-template-columns: minmax(0, 1fr); } }
+  .qr-preview { display: block; inline-size: 100%; max-inline-size: 20rem; block-size: auto; aspect-ratio: 1; border: 1px solid var(--sk-rule); border-radius: var(--radius-control);
+    background: var(--sk-checker); }
+  .qr-side { display: grid; gap: var(--space-3); align-content: start; }
+  .qr-side > p { margin: 0; }
+  .qr-payload summary { cursor: pointer; font-size: var(--text-md); color: var(--sk-muted); padding-block: var(--space-0-5); }
+  .qr-payload .code { margin-block-start: var(--space-2); border: 1px solid var(--sk-rule); border-radius: var(--radius-control); max-block-size: 14rem; overflow: auto; }
+  .logo-thumb { inline-size: var(--control-md); block-size: var(--control-md); object-fit: contain; border: 1px solid var(--sk-rule); border-radius: var(--radius-sm); background: var(--sk-card); }
+}

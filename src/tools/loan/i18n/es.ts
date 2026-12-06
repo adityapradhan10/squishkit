@@ -1,0 +1,42 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Calculadora de préstamos e hipotecas',
+  short: 'Cuota mensual, intereses totales y cuadro de amortización',
+  description: 'Calcula la cuota mensual y los intereses totales de un préstamo o hipoteca, mira cuánto ayudan los pagos extra y descarga el cuadro de amortización completo.',
+  keywords: 'calculadora de préstamos calculadora de hipotecas cuota mensual cuadro de amortización intereses préstamo coche',
+  underTheHood: 'Usa la fórmula estándar de tipo fijo con capitalización mensual: cuota = P × i ÷ (1 − (1 + i)^−n). Cada mes se redondea a céntimos y el último pago salda el saldo exacto.',
+  amount: 'Importe del préstamo',
+  rate: 'Tipo de interés (anual)',
+  rateHint: 'El tipo nominal anual (TIN), como en tu oferta.',
+  term: 'Plazo',
+  termIn: 'Plazo en',
+  years: 'Años',
+  months: 'Meses',
+  extra: 'Pago extra cada mes',
+  extraHint: 'Opcional. Va directo al saldo pendiente.',
+  currency: 'Moneda',
+  noCurrency: 'Sin moneda (números simples)',
+  payment: 'Cuota mensual',
+  totalInterest: 'Intereses totales',
+  totalPaid: 'Total pagado',
+  payments: 'Número de pagos',
+  paymentsValue: '{count} ({years} a {months} m)',
+  saved: 'Intereses ahorrados con los pagos extra',
+  note: 'Es una estimación: no incluye comisiones, seguros, tipos variables ni las reglas exactas de cómputo de días de tu banco.',
+  schedule: 'Cuadro por años',
+  downloadCsv: 'Descargar todos los meses (CSV)',
+  year: 'Año',
+  csv: {
+    n: 'Número de pago',
+    payment: 'Cuota',
+    interest: 'Intereses',
+    principal: 'Capital',
+    balance: 'Saldo',
+  },
+  errors: {
+    principal: 'Introduce un importe mayor que cero.',
+    term: 'El plazo debe ser de al menos un mes.',
+  },
+} as const satisfies Messages;

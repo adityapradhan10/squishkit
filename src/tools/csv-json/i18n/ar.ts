@@ -1,0 +1,30 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'محوّل CSV ⇄ JSON',
+  short: 'حوّل CSV إلى JSON وJSON إلى CSV، مع تسطيح الكائنات المتداخلة وإعادة بنائها',
+  description: 'حوّل CSV (أو TSV) إلى قائمة كائنات JSON، وJSON إلى CSV من جديد. تصبح الكائنات المتداخلة أعمدة مثل \u2066address.city\u2069 ويمكن إعادة بنائها؛ وتحتفظ الرموز البريدية والمعرّفات بالأصفار في بدايتها.',
+  keywords: 'تحويل csv إلى json تحويل json إلى csv محول tsv excel جدول بيانات متداخل تسطيح قائمة كائنات فاصلة منقوطة csv to json',
+  underTheHood: 'تقرأ مكتبة papaparse (MIT) ملف CSV وتكتبه، فتتعامل مع الفواصل وفواصل الأسطر داخل علامات الاقتباس ومع علامات الاقتباس المضاعفة؛ ويُكتشف الفاصل من الأسطر الأولى. لا يتحوّل إلا النص الذي هو رقم أو \u2066true/false\u2069 بوضوح: تبقى \u2066007\u2069 و\u20661,5\u2069 والمعرّفات الطويلة جدًا نصًا. تضيف حماية الصيغ فاصلة عليا قبل الخلايا التي تبدأ بـ \u2066= + - @\u2069، وإلا لنفّذتها جداول البيانات.',
+  input: 'CSV أو JSON',
+  placeholder: 'الصق CSV أو JSON، أو أفلت ملف \u2066.csv / .json\u2069…',
+  direction: 'تحويل',
+  auto: 'اكتشاف',
+  toJson: '\u2066CSV → JSON\u2069',
+  toCsv: '\u2066JSON → CSV\u2069',
+  delimiter: 'فاصل CSV',
+  delimiters: { auto: 'اكتشاف', comma: 'فاصلة ( \u2066,\u2069 )', semicolon: 'فاصلة منقوطة ( \u2066;\u2069 )', tab: 'مسافة جدولة', pipe: 'خط عمودي ( \u2066|\u2069 )' },
+  header: 'الصف الأول أسماء الأعمدة',
+  types: 'الأرقام و\u2066true/false\u2069 كقيم JSON',
+  nested: 'أعد بناء الكائنات المتداخلة من أسماء الأعمدة ذات النقاط',
+  safe: 'الحماية من صيغ جداول البيانات',
+  empty: 'الصق CSV أو JSON لتحويله.',
+  tooSlow: 'استغرق هذا وقتًا طويلًا أو نفدت الذاكرة. جرّب مدخلًا أصغر.',
+  badJson: 'هذا ليس JSON صالحًا',
+  statsJson: '{rows, plural, zero {# صف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}} · {columns, plural, zero {# عمود} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}} · الفاصل: {delimiter}',
+  statsCsv: '{rows, plural, zero {# صف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}} · {columns, plural, zero {# عمود} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}}',
+  warnFields: 'في الصف {row} {found, plural, zero {# خلية} one {خلية واحدة} two {خليتان} few {# خلايا} many {# خلية} other {# خلية}}، لكن في الصف الأول {expected}.',
+  warnQuotes: 'في الصف {row} علامة اقتباس لم تُغلق، لذلك ربما قُرئ الباقي كخلية واحدة.',
+  warnDelimiter: 'لم يُعثر على فاصل، فصار كل سطر خلية واحدة. اختر الفاصل في الأعلى إن كان هذا خطأ.',
+} as const satisfies Messages;

@@ -1,0 +1,42 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: '贷款、月供和房贷计算器',
+  short: '月供、总利息和还款计划表',
+  description: '计算贷款或房贷的月供和总利息，看看提前还款能省多少，并下载完整的还款计划表。',
+  keywords: '贷款计算器 月供计算器 房贷计算器 等额本息 还款计划 利息 车贷',
+  underTheHood: '使用按月复利的标准固定利率公式：月供 = P × i ÷ (1 − (1 + i)^−n)。每月四舍五入到分，最后一期刚好还清余额。',
+  amount: '贷款金额',
+  rate: '年利率',
+  rateHint: '贷款合同上的名义年利率。',
+  term: '期限',
+  termIn: '期限单位',
+  years: '年',
+  months: '月',
+  extra: '每月额外还款',
+  extraHint: '可选。直接冲减本金。',
+  currency: '货币',
+  noCurrency: '无货币（普通数字）',
+  payment: '月供',
+  totalInterest: '总利息',
+  totalPaid: '还款总额',
+  payments: '还款期数',
+  paymentsValue: '{count}（{years} 年 {months} 个月）',
+  saved: '额外还款节省的利息',
+  note: '仅为估算：不含手续费、保险、浮动利率以及贷款机构的计息天数规则。',
+  schedule: '按年还款表',
+  downloadCsv: '下载每月明细（CSV）',
+  year: '年份',
+  csv: {
+    n: '期数',
+    payment: '还款额',
+    interest: '利息',
+    principal: '本金',
+    balance: '剩余本金',
+  },
+  errors: {
+    principal: '请输入大于零的贷款金额。',
+    term: '期限至少为一个月。',
+  },
+} as const satisfies Messages;

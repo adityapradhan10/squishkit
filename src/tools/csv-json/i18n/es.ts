@@ -1,0 +1,30 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Conversor CSV ⇄ JSON',
+  short: 'Convierte CSV en JSON y JSON en CSV, aplanando y reconstruyendo objetos anidados',
+  description: 'Convierte CSV (o TSV) en una lista JSON de objetos y JSON de vuelta a CSV. Los objetos anidados se vuelven columnas como address.city y se pueden reconstruir; los códigos postales e ID conservan sus ceros a la izquierda.',
+  keywords: 'csv a json json a csv conversor tsv excel hoja de cálculo anidado aplanar lista de objetos punto y coma separador',
+  underTheHood: 'papaparse (MIT) lee y escribe el CSV, así que maneja comas entre comillas, saltos de línea dentro de comillas y comillas dobles; el separador se detecta en las primeras líneas. Solo el texto que es claramente un número o true/false se convierte: 007, 1,5 y los ID muy largos siguen siendo texto. La protección contra fórmulas antepone un apóstrofo a las celdas que empiezan por = + - @, que una hoja de cálculo ejecutaría.',
+  input: 'CSV o JSON',
+  placeholder: 'Pega CSV o JSON, o suelta un archivo .csv / .json…',
+  direction: 'Convertir',
+  auto: 'Detectar',
+  toJson: 'CSV → JSON',
+  toCsv: 'JSON → CSV',
+  delimiter: 'Separador CSV',
+  delimiters: { auto: 'Detectar', comma: 'Coma ( , )', semicolon: 'Punto y coma ( ; )', tab: 'Tabulador', pipe: 'Barra vertical ( | )' },
+  header: 'La primera fila tiene los nombres de columna',
+  types: 'Números y true/false como valores JSON',
+  nested: 'Reconstruir objetos anidados a partir de columnas con puntos',
+  safe: 'Proteger contra fórmulas de hojas de cálculo',
+  empty: 'Pega CSV o JSON para convertirlo.',
+  tooSlow: 'Tardó demasiado o se quedó sin memoria. Prueba con una entrada más pequeña.',
+  badJson: 'esto no es JSON válido',
+  statsJson: '{rows, plural, one {# fila} other {# filas}} · {columns, plural, one {# columna} other {# columnas}} · separador: {delimiter}',
+  statsCsv: '{rows, plural, one {# fila} other {# filas}} · {columns, plural, one {# columna} other {# columnas}}',
+  warnFields: 'La fila {row} tiene {found, plural, one {# celda} other {# celdas}}, pero la primera fila tiene {expected}.',
+  warnQuotes: 'La fila {row} tiene una comilla que nunca se cierra, así que el resto puede haberse leído como una sola celda.',
+  warnDelimiter: 'No se encontró separador, así que cada línea es una sola celda. Elige el separador arriba si no es correcto.',
+} as const satisfies Messages;

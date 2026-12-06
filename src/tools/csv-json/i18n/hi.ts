@@ -1,0 +1,30 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'CSV ⇄ JSON कनवर्टर',
+  short: 'CSV को JSON और JSON को CSV में बदलें, नेस्टेड ऑब्जेक्ट समतल करके और वापस बनाकर',
+  description: 'CSV (या TSV) को ऑब्जेक्ट की JSON सूची में और JSON को वापस CSV में बदलें। नेस्टेड ऑब्जेक्ट address.city जैसे कॉलम बनते हैं और फिर से बनाए जा सकते हैं; पिन कोड और ID की शुरुआती शून्य बनी रहती हैं।',
+  keywords: 'csv से json json से csv कनवर्टर tsv excel स्प्रेडशीट नेस्टेड flatten ऑब्जेक्ट सूची सेमीकोलन विभाजक csv to json',
+  underTheHood: 'papaparse (MIT) CSV पढ़ता और लिखता है, इसलिए उद्धरण चिह्नों के अंदर के कॉमा, लाइन ब्रेक और दोहरे उद्धरण चिह्न सही रहते हैं; विभाजक पहली पंक्तियों से पहचाना जाता है। केवल वही टेक्स्ट बदलता है जो साफ़ तौर पर संख्या या true/false हो: 007, 1,5 और बहुत लंबी ID टेक्स्ट ही रहती हैं। फ़ॉर्मूला सुरक्षा = + - @ से शुरू होने वाले सेल के आगे एपॉस्ट्रॉफ़ी लगाती है, वरना स्प्रेडशीट उन्हें चला देती।',
+  input: 'CSV या JSON',
+  placeholder: 'CSV या JSON चिपकाएँ, या .csv / .json फ़ाइल छोड़ें…',
+  direction: 'बदलें',
+  auto: 'पहचानें',
+  toJson: 'CSV → JSON',
+  toCsv: 'JSON → CSV',
+  delimiter: 'CSV विभाजक',
+  delimiters: { auto: 'पहचानें', comma: 'कॉमा ( , )', semicolon: 'सेमीकोलन ( ; )', tab: 'टैब', pipe: 'पाइप ( | )' },
+  header: 'पहली पंक्ति में कॉलम के नाम हैं',
+  types: 'संख्याएँ और true/false JSON मान के रूप में',
+  nested: 'बिंदु वाले कॉलम नामों से नेस्टेड ऑब्जेक्ट फिर से बनाएँ',
+  safe: 'स्प्रेडशीट फ़ॉर्मूलों से बचाव करें',
+  empty: 'बदलने के लिए CSV या JSON चिपकाएँ।',
+  tooSlow: 'इसमें बहुत समय लगा या मेमोरी कम पड़ गई। छोटा इनपुट आज़माएँ।',
+  badJson: 'यह मान्य JSON नहीं है',
+  statsJson: '{rows, plural, one {# पंक्ति} other {# पंक्तियाँ}} · {columns, plural, one {# कॉलम} other {# कॉलम}} · विभाजक: {delimiter}',
+  statsCsv: '{rows, plural, one {# पंक्ति} other {# पंक्तियाँ}} · {columns, plural, one {# कॉलम} other {# कॉलम}}',
+  warnFields: 'पंक्ति {row} में {found, plural, one {# सेल} other {# सेल}} हैं, पर पहली पंक्ति में {expected} हैं।',
+  warnQuotes: 'पंक्ति {row} में एक उद्धरण चिह्न कभी बंद नहीं होता, इसलिए बाकी हिस्सा शायद एक ही सेल बन गया।',
+  warnDelimiter: 'कोई विभाजक नहीं मिला, इसलिए हर पंक्ति एक सेल बन गई। अगर यह गलत है तो ऊपर विभाजक चुनें।',
+} as const satisfies Messages;

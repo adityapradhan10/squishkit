@@ -1,0 +1,7 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .swatch-big { block-size: 7rem; border-radius: var(--radius-card); border: 1px solid var(--sk-edge); background: var(--sk-checker); position: relative; overflow: hidden; }
+  .swatch-big > span { position: absolute; inset: 0; }
+}

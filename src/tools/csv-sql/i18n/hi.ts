@@ -1,0 +1,31 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'CSV से SQL कनवर्टर',
+  short: 'CSV फ़ाइल को PostgreSQL, MySQL, SQLite या SQL Server के लिए CREATE TABLE और INSERT स्टेटमेंट में बदलें',
+  description: 'CSV को SQL में बदलें: आपके डेटा से अनुमानित कॉलम प्रकारों के साथ CREATE TABLE, और बैच में INSERT स्टेटमेंट, PostgreSQL, MySQL, SQLite या SQL Server के लिए सही उद्धरण के साथ।',
+  keywords: 'csv से sql insert स्टेटमेंट create table csv इम्पोर्ट postgres mysql sqlite sql server csv से sql बनाएँ excel से sql csv to sql',
+  underTheHood: 'papaparse (MIT) CSV पढ़ता है। हर कॉलम को वह सबसे छोटा प्रकार मिलता है जिसमें उसके सभी मान आ जाएँ: पूर्णांक, बड़ा पूर्णांक, सटीक दशमलव, true/false, तारीख या तारीख-समय, वरना टेक्स्ट; 007 टेक्स्ट ही रहता है। मान अंक-दर-अंक कॉपी होते हैं, कभी राउंड नहीं होते। नाम हमेशा उद्धरण में रहते हैं, इसलिए स्पेस और कोई भी भाषा चलती है, और स्ट्रिंग में उद्धरण चिह्न (MySQL में बैकस्लैश भी) एस्केप होते हैं। हमारे टेस्ट आउटपुट को असली PostgreSQL और SQLite में चलाते हैं; MySQL और SQL Server का आउटपुट उनके दस्तावेज़ों के अनुसार है, पर हमारे टेस्ट उसे नहीं चलाते।',
+  input: 'CSV',
+  placeholder: 'CSV चिपकाएँ, या .csv फ़ाइल छोड़ें…',
+  dialect: 'डेटाबेस',
+  dialects: { postgres: 'PostgreSQL', mysql: 'MySQL / MariaDB', sqlite: 'SQLite', sqlserver: 'SQL Server' },
+  table: 'टेबल का नाम',
+  tableHint: 'स्कीमा के लिए schema.table लिखें।',
+  delimiter: 'CSV विभाजक',
+  delimiters: { auto: 'पहचानें', comma: 'कॉमा ( , )', semicolon: 'सेमीकोलन ( ; )', tab: 'टैब', pipe: 'पाइप ( | )' },
+  batch: 'हर INSERT में पंक्तियाँ',
+  batchRows: '{count, plural, one {# पंक्ति} other {# पंक्तियाँ}}',
+  header: 'पहली पंक्ति में कॉलम के नाम हैं',
+  create: 'CREATE TABLE शामिल करें',
+  types: 'कॉलम प्रकार का अनुमान लगाएँ (वरना सब टेक्स्ट)',
+  emptyNull: 'खाली सेल NULL के रूप में',
+  transaction: 'ट्रांज़ैक्शन में लपेटें',
+  empty: 'SQL बनाने के लिए CSV चिपकाएँ।',
+  tooSlow: 'इसमें बहुत समय लगा या मेमोरी कम पड़ गई। छोटा इनपुट आज़माएँ।',
+  stats: '{rows, plural, one {# पंक्ति} other {# पंक्तियाँ}} · {columns, plural, one {# कॉलम} other {# कॉलम}} · विभाजक: {delimiter}',
+  warnFields: 'पंक्ति {row} में {found, plural, one {# सेल} other {# सेल}} हैं, पर पहली पंक्ति में {expected} हैं।',
+  warnQuotes: 'पंक्ति {row} में एक उद्धरण चिह्न कभी बंद नहीं होता, इसलिए बाकी हिस्सा शायद एक ही सेल बन गया।',
+  warnDelimiter: 'कोई विभाजक नहीं मिला, इसलिए हर पंक्ति एक सेल बन गई। अगर यह गलत है तो ऊपर विभाजक चुनें।',
+} as const satisfies Messages;

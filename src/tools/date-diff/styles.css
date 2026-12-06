@@ -1,0 +1,8 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .field-row { display: flex; align-items: end; gap: var(--space-2); }
+  .field-row > .field { flex: 1; min-inline-size: 0; }
+  .field-row > .btn { block-size: var(--control-lg); }
+}

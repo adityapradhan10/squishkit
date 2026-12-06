@@ -1,0 +1,12 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  /* From [swap] To; stacks on narrow screens with the swap button between. */
+  .convert-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--space-2); }
+  .convert-row > .btn { block-size: var(--control-lg); }
+  @media (width < 34rem) {
+    .convert-row { grid-template-columns: minmax(0, 1fr); }
+    .convert-row > .btn { justify-self: start; }
+  }
+}

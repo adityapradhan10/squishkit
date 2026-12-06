@@ -1,0 +1,31 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Conversor de CSV a SQL',
+  short: 'Convierte un CSV en sentencias CREATE TABLE e INSERT para PostgreSQL, MySQL, SQLite o SQL Server',
+  description: 'Convierte CSV en SQL: un CREATE TABLE con tipos de columna deducidos de tus datos y sentencias INSERT por lotes, con las comillas correctas para PostgreSQL, MySQL, SQLite o SQL Server.',
+  keywords: 'csv a sql sentencias insert create table importar csv en postgres mysql sqlite sql server generar sql desde csv excel a sql',
+  underTheHood: 'papaparse (MIT) lee el CSV. Cada columna recibe el tipo más estrecho en el que caben todos sus valores: entero, entero grande, decimal exacto, true/false, fecha o fecha y hora; si no, texto. 007 sigue siendo texto. Los valores se copian dígito a dígito, sin redondear. Los nombres siempre van entre comillas, así que funcionan los espacios y cualquier idioma, y en las cadenas se escapan las comillas (y las barras invertidas en MySQL). Nuestras pruebas ejecutan el resultado en PostgreSQL y SQLite reales; el de MySQL y SQL Server sigue su documentación, pero nuestras pruebas no lo ejecutan.',
+  input: 'CSV',
+  placeholder: 'Pega CSV o suelta un archivo .csv…',
+  dialect: 'Base de datos',
+  dialects: { postgres: 'PostgreSQL', mysql: 'MySQL / MariaDB', sqlite: 'SQLite', sqlserver: 'SQL Server' },
+  table: 'Nombre de la tabla',
+  tableHint: 'Usa esquema.tabla para indicar un esquema.',
+  delimiter: 'Separador CSV',
+  delimiters: { auto: 'Detectar', comma: 'Coma ( , )', semicolon: 'Punto y coma ( ; )', tab: 'Tabulador', pipe: 'Barra vertical ( | )' },
+  batch: 'Filas por INSERT',
+  batchRows: '{count, plural, one {# fila} other {# filas}}',
+  header: 'La primera fila tiene los nombres de columna',
+  create: 'Incluir CREATE TABLE',
+  types: 'Deducir tipos de columna (si no, todo texto)',
+  emptyNull: 'Celdas vacías como NULL',
+  transaction: 'Envolver en una transacción',
+  empty: 'Pega CSV para convertirlo en SQL.',
+  tooSlow: 'Tardó demasiado o se quedó sin memoria. Prueba con una entrada más pequeña.',
+  stats: '{rows, plural, one {# fila} other {# filas}} · {columns, plural, one {# columna} other {# columnas}} · separador: {delimiter}',
+  warnFields: 'La fila {row} tiene {found, plural, one {# celda} other {# celdas}}, pero la primera fila tiene {expected}.',
+  warnQuotes: 'La fila {row} tiene una comilla que nunca se cierra, así que el resto puede haberse leído como una sola celda.',
+  warnDelimiter: 'No se encontró separador, así que cada línea es una sola celda. Elige el separador arriba si no es correcto.',
+} as const satisfies Messages;

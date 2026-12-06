@@ -1,0 +1,31 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'محوّل CSV إلى SQL',
+  short: 'حوّل ملف CSV إلى عبارات \u2066CREATE TABLE\u2069 و\u2066INSERT\u2069 لـ PostgreSQL أو MySQL أو SQLite أو SQL Server',
+  description: 'حوّل CSV إلى SQL: عبارة \u2066CREATE TABLE\u2069 بأنواع أعمدة مستنتجة من بياناتك، وعبارات \u2066INSERT\u2069 على دفعات، بعلامات اقتباس صحيحة لـ PostgreSQL أو MySQL أو SQLite أو SQL Server.',
+  keywords: 'تحويل csv إلى sql عبارات insert create table استيراد csv إلى postgres mysql sqlite sql server إنشاء sql من csv excel إلى sql csv to sql',
+  underTheHood: 'تقرأ مكتبة papaparse (MIT) ملف CSV. يأخذ كل عمود أضيق نوع تتسع له جميع قيمه: عدد صحيح، أو عدد صحيح كبير، أو عدد عشري دقيق، أو \u2066true/false\u2069، أو تاريخ، أو تاريخ ووقت، وإلا فنص؛ وتبقى \u2066007\u2069 نصًا. تُنسخ القيم رقمًا رقمًا ولا تُقرَّب أبدًا. توضع الأسماء دائمًا بين علامات اقتباس فتعمل المسافات وأي لغة، وتُهرَّب علامات الاقتباس في النصوص (والشرطات المائلة العكسية في MySQL). تشغّل اختباراتنا الناتج في PostgreSQL وSQLite حقيقيين؛ أما ناتج MySQL وSQL Server فيتبع توثيقهما لكن اختباراتنا لا تشغّله.',
+  input: 'CSV',
+  placeholder: 'الصق CSV، أو أفلت ملف \u2066.csv\u2069…',
+  dialect: 'قاعدة البيانات',
+  dialects: { postgres: 'PostgreSQL', mysql: '\u2066MySQL / MariaDB\u2069', sqlite: 'SQLite', sqlserver: 'SQL Server' },
+  table: 'اسم الجدول',
+  tableHint: 'اكتب \u2066schema.table\u2069 لتحديد مخطط.',
+  delimiter: 'فاصل CSV',
+  delimiters: { auto: 'اكتشاف', comma: 'فاصلة ( \u2066,\u2069 )', semicolon: 'فاصلة منقوطة ( \u2066;\u2069 )', tab: 'مسافة جدولة', pipe: 'خط عمودي ( \u2066|\u2069 )' },
+  batch: 'صفوف لكل \u2066INSERT\u2069',
+  batchRows: '{count, plural, zero {# صف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}',
+  header: 'الصف الأول أسماء الأعمدة',
+  create: 'تضمين \u2066CREATE TABLE\u2069',
+  types: 'استنتاج أنواع الأعمدة (وإلا فكلها نص)',
+  emptyNull: 'الخلايا الفارغة كقيمة NULL',
+  transaction: 'التغليف في معاملة',
+  empty: 'الصق CSV لتحويله إلى SQL.',
+  tooSlow: 'استغرق هذا وقتًا طويلًا أو نفدت الذاكرة. جرّب مدخلًا أصغر.',
+  stats: '{rows, plural, zero {# صف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}} · {columns, plural, zero {# عمود} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}} · الفاصل: {delimiter}',
+  warnFields: 'في الصف {row} {found, plural, zero {# خلية} one {خلية واحدة} two {خليتان} few {# خلايا} many {# خلية} other {# خلية}}، لكن في الصف الأول {expected}.',
+  warnQuotes: 'في الصف {row} علامة اقتباس لم تُغلق، لذلك ربما قُرئ الباقي كخلية واحدة.',
+  warnDelimiter: 'لم يُعثر على فاصل، فصار كل سطر خلية واحدة. اختر الفاصل في الأعلى إن كان هذا خطأ.',
+} as const satisfies Messages;

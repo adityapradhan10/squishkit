@@ -1,0 +1,31 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'CSV 转 SQL',
+  short: '将 CSV 文件转换为适用于 PostgreSQL、MySQL、SQLite 或 SQL Server 的 CREATE TABLE 和 INSERT 语句',
+  description: '将 CSV 转换为 SQL：根据数据推断列类型的 CREATE TABLE，以及分批的 INSERT 语句，并按 PostgreSQL、MySQL、SQLite 或 SQL Server 的规则正确加引号。',
+  keywords: 'csv 转 sql insert 语句 create table 导入 csv postgres mysql sqlite sql server 生成 sql excel 转 sql csv to sql',
+  underTheHood: 'CSV 由 papaparse（MIT）读取。每一列取能容纳全部值的最窄类型：整数、大整数、精确小数、true/false、日期或日期时间，否则为文本；007 仍是文本。数值逐位复制，绝不四舍五入。名称总是加引号，因此空格和任何语言都可以；字符串中的引号会被转义（MySQL 还会转义反斜杠）。我们的测试会在真实的 PostgreSQL 和 SQLite 中执行输出；MySQL 和 SQL Server 的输出依据其文档编写，但我们的测试没有执行它。',
+  input: 'CSV',
+  placeholder: '粘贴 CSV，或拖入 .csv 文件…',
+  dialect: '数据库',
+  dialects: { postgres: 'PostgreSQL', mysql: 'MySQL / MariaDB', sqlite: 'SQLite', sqlserver: 'SQL Server' },
+  table: '表名',
+  tableHint: '指定模式请写成 schema.table。',
+  delimiter: 'CSV 分隔符',
+  delimiters: { auto: '自动识别', comma: '逗号（ , ）', semicolon: '分号（ ; ）', tab: '制表符', pipe: '竖线（ | ）' },
+  batch: '每条 INSERT 的行数',
+  batchRows: '{count, plural, other {# 行}}',
+  header: '第一行是列名',
+  create: '包含 CREATE TABLE',
+  types: '推断列类型（否则全部为文本）',
+  emptyNull: '空单元格作为 NULL',
+  transaction: '包裹在事务中',
+  empty: '粘贴 CSV 即可生成 SQL。',
+  tooSlow: '耗时过长或内存不足。请尝试更小的输入。',
+  stats: '{rows, plural, other {# 行}} · {columns, plural, other {# 列}} · 分隔符：{delimiter}',
+  warnFields: '第 {row} 行有 {found, plural, other {# 个单元格}}，但第一行有 {expected} 个。',
+  warnQuotes: '第 {row} 行有一个未闭合的引号，后面的内容可能被读成了一个单元格。',
+  warnDelimiter: '没有找到分隔符，因此每行都成了一个单元格。如果不对，请在上方选择分隔符。',
+} as const satisfies Messages;
