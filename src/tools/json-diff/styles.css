@@ -1,0 +1,15 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .jd-list { list-style: none; margin: 0; padding: var(--space-2) 0; max-block-size: 40rem; overflow: auto; font-size: var(--text-sm); }
+  .jd-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--space-0-5) 0; padding: var(--space-1-5) var(--space-5) var(--space-1-5) var(--space-3); }
+  .jd-row + .jd-row { border-block-start: 1px solid var(--sk-rule); }
+  .jd-sign { grid-row: span 2; text-align: center; font-family: var(--font-mono); font-weight: 600; color: var(--sk-muted); }
+  .jd-added .jd-sign { color: var(--sk-ok); }
+  .jd-removed .jd-sign { color: var(--sk-err); }
+  .jd-path { font-family: var(--font-mono); color: var(--sk-ink); overflow-wrap: anywhere; justify-self: start; }
+  .jd-vals { font-family: var(--font-mono); font-size: var(--text-xs); overflow-wrap: anywhere; justify-self: start; text-align: start; }
+  .jd-vals ins { background: color-mix(in oklab, var(--sk-card), var(--sk-ok) 22%); text-decoration: none; border-radius: var(--radius-xs); padding-inline: var(--space-0-5); }
+  .jd-vals del { background: color-mix(in oklab, var(--sk-card), var(--sk-err) 18%); border-radius: var(--radius-xs); padding-inline: var(--space-0-5); }
+}

@@ -1,0 +1,42 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'منسّق JSON ومدقّقه',
+  short: 'تنسيق وتصغير وترتيب المفاتيح وإيجاد الأخطاء',
+  description: 'نسّق JSON أو صغّره، ورتّب مفاتيحه، واعرف بالضبط أين يكمن الخطأ. تبقى الأرقام كما كُتبت تمامًا.',
+  keywords: 'json تنسيق منسق تجميل تصغير تحقق مدقق ترتيب المفاتيح',
+  underTheHood:
+    'يُحلَّل النص باستخدام jsonc-parser إلى شجرة نحوية، ثم يُكتب من الأحرف الأصلية نفسها، فلا تتغير الأرقام الكبيرة ولا رموز الهروب أبدًا. لا يُنفَّذ أي شيء.',
+  input: 'JSON',
+  placeholder: 'الصق JSON هنا، أو أفلت ملف ‎.json، أو جرّب مثالًا.',
+  mode: 'الإخراج',
+  pretty: 'منسّق',
+  minify: 'تصغير',
+  indent: 'المسافة البادئة',
+  spaces2: 'مسافتان',
+  spaces4: '4 مسافات',
+  tabs: 'علامات جدولة',
+  sortKeys: 'رتّب المفاتيح أبجديًا',
+  valid: 'JSON صالح',
+  empty: 'سيظهر JSON المنسّق هنا.',
+  errors: {
+    InvalidSymbol: 'حرف غير متوقع',
+    InvalidNumberFormat: 'رقم غير صالح',
+    PropertyNameExpected: 'يُتوقع اسم خاصية بين علامتي تنصيص مزدوجتين',
+    ValueExpected: 'يُتوقع قيمة',
+    ColonExpected: 'يُتوقع نقطتان (:)',
+    CommaExpected: 'تُتوقع فاصلة (,)',
+    CloseBraceExpected: 'يُتوقع قوس إغلاق معقوص (})',
+    CloseBracketExpected: 'يُتوقع قوس إغلاق مربع (])',
+    EndOfFileExpected: 'نص غير متوقع بعد نهاية JSON',
+    InvalidCommentToken: 'التعليقات غير مسموح بها في JSON',
+    UnexpectedEndOfComment: 'تعليق غير مكتمل',
+    UnexpectedEndOfString: 'نص غير مكتمل (تنقصه علامة التنصيص الختامية)',
+    UnexpectedEndOfNumber: 'رقم غير مكتمل',
+    InvalidUnicode: 'رمز هروب ‎\\u غير صالح',
+    InvalidEscapeCharacter: 'حرف هروب غير صالح',
+    InvalidCharacter: 'يجب تهريب أحرف التحكم داخل النصوص',
+    TooDeep: 'متداخل لأكثر من 500 مستوى؛ تتوقف هذه الأداة عند ذلك',
+  },
+} as const satisfies Messages;

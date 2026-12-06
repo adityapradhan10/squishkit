@@ -1,0 +1,6 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .decoded-img { display: block; max-inline-size: 100%; max-block-size: 24rem; margin: var(--space-4) auto; image-rendering: auto; }
+}

@@ -1,0 +1,31 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: '哈希生成与校验和核对',
+  short: '计算文本或任意文件的 MD5、SHA-1、SHA-256、SHA-512、SHA-3、BLAKE3、CRC32 和 xxHash',
+  description: '计算文本或任意大小文件的 MD5、SHA-1、SHA-2、SHA-3、BLAKE2、BLAKE3、RIPEMD-160、CRC32 或 xxHash，并用发布者提供的校验和核对下载的文件。',
+  keywords: '哈希生成 md5 sha1 sha256 sha512 sha3 blake3 crc32 xxhash 校验和 文件校验 sha256sum md5sum keccak ripemd 完整性',
+  underTheHood: '使用编译为 WebAssembly 的 hash-wasm（MIT），在后台线程中运行。文件每次读取 4 MB，所有选中的算法共用同一遍读取，因此再大的文件也无需整个放进内存。文本按 UTF-8 计算。',
+  input: '文本',
+  placeholder: '输入或粘贴文本，或把任意文件拖到这里…',
+  fileHint: '要计算文件的哈希，把它拖到页面任意位置，或使用“选择文件”。任何类型和大小的文件都可以。',
+  algorithms: '算法',
+  format: '输出',
+  formats: { hex: 'hex（小写）', upper: 'HEX（大写）', base64: 'Base64' },
+  compare: '与预期哈希比对（可选）',
+  compareHint: '粘贴下载页面上的校验和。支持 hex、Base64 或 .sha256 文件中的一行。',
+  results: '哈希值',
+  match: '一致：这就是你粘贴的 {algos}。',
+  noMatch: '不一致。粘贴的哈希与上面任何一个都不同。',
+  noMatchLike: '不一致。这个长度的哈希通常是 {algos}。请确认已选中该算法，并且文件选对了。',
+  notAHash: '这看起来不像哈希。请粘贴 hex 或 Base64。',
+  weakNote: 'MD5 和 SHA-1 在安全上已被攻破，CRC32 和 xxHash 本来就不是为安全设计的。它们适合发现意外损坏；凡是可能被攻击者篡改的内容，请使用 SHA-256 或更新的算法。',
+  removeFile: '改为计算文本',
+  empty: '输入文本或拖入文件即可查看哈希。',
+  pickOne: '请至少选择一种算法。',
+  hashing: '正在计算',
+  hashingProgress: '正在计算… {percent}%',
+  cancelled: '已停止。',
+  again: '重新计算',
+} as const satisfies Messages;

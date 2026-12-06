@@ -1,0 +1,46 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Explicador de expresiones cron',
+  short: 'Lee una programación cron en palabras y mira sus próximas ejecuciones en cualquier zona horaria',
+  description: 'Pega una expresión cron para ver qué significa en palabras, revisar cada campo y listar sus diez próximas ejecuciones en tu zona horaria o en cualquier otra.',
+  keywords: 'expresión cron explicador crontab generador programación cron próximas ejecuciones sintaxis cron cada 5 minutos',
+  underTheHood: 'Cada campo se revisa aquí primero, así que un error se señala con precisión. Las horas salen de croner (MIT) y la frase de cronstrue (MIT), ambos en tu navegador. El día del mes y el día de la semana se combinan con O, como en el Vixie cron de la mayoría de sistemas Linux; otros programadores (Quartz, AWS, Kubernetes) difieren en detalles.',
+  expression: 'Expresión cron',
+  expressionHint: 'Cinco campos: minuto, hora, día del mes, mes, día de la semana. Añade un sexto al principio para los segundos. También sirven @daily, @hourly y similares.',
+  presetsLabel: 'Ejemplos',
+  presets: {
+    everyMinute: 'Cada minuto',
+    every5: 'Cada 5 minutos',
+    hourly: 'Cada hora',
+    daily: 'Cada día a medianoche',
+    weekdays9: 'Días laborables a las 9:00',
+    weekly: 'Lunes a las 9:00',
+    monthly: 'Día 1 de cada mes',
+    yearly: 'Cada 1 de enero',
+  },
+  zone: 'Zona horaria',
+  meaning: 'Qué significa',
+  fields: { second: 'Segundo', minute: 'Minuto', hour: 'Hora', dayOfMonth: 'Día del mes', month: 'Mes', dayOfWeek: 'Día de la semana' },
+  allowed: {
+    second: '0–59',
+    minute: '0–59',
+    hour: '0–23',
+    dayOfMonth: '1–31, L (último día), 15W (día laborable más cercano)',
+    month: '1–12 o JAN–DEC',
+    dayOfWeek: '0–7 o SUN–SAT (0 y 7 son domingo), 5L (último viernes), 1#2 (segundo lunes)',
+  },
+  nextRuns: 'Próximas ejecuciones ({zone})',
+  never: 'Esta programación nunca se ejecuta (por ejemplo, 30 de febrero).',
+  noDescription: 'La expresión es válida, pero no se puede poner en palabras. Las horas de abajo siguen siendo correctas.',
+  englishOnly: 'La frase de arriba está en inglés: la biblioteca que la escribe aún no tiene hindi.',
+  fixFirst: 'Corrige la expresión para ver qué significa.',
+  note: 'Las horas se calculan en la zona horaria que elijas. Una tarea cron se ejecuta en la zona de su servidor, así que elige esa para ver cuándo se ejecutará de verdad.',
+  errors: {
+    empty: 'Escribe una expresión cron o elige un ejemplo.',
+    reboot: '@reboot se ejecuta una vez al arrancar la máquina, así que no hay programación que mostrar.',
+    count: 'Una expresión cron tiene 5 campos (o 6 con segundos); esta tiene {count, plural, one {# campo} other {# campos}}.',
+    field: '{field} «{value}» no es válido. Permitido: {allowed}.',
+  },
+} as const satisfies Messages;

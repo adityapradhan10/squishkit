@@ -1,0 +1,9 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .gi-chips { display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
+  .gi-chip[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--sk-pen); background: color-mix(in oklab, var(--sk-card), var(--sk-pen) 12%); }
+  .gi-list { display: grid; gap: var(--space-0-5); max-block-size: 16rem; overflow-y: auto; padding: var(--space-2) var(--space-3); border: 1px solid var(--sk-edge); border-radius: var(--radius-control); background: var(--sk-paper); }
+  .gi-list .field-hint { margin-inline-start: var(--space-1-5); }
+}

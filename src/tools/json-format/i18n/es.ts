@@ -1,0 +1,42 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Formateador y validador de JSON',
+  short: 'Formatea, minifica, ordena claves y encuentra errores',
+  description: 'Formatea o minifica JSON, ordena sus claves y ve exactamente dónde no es válido. Los números se conservan tal como están escritos.',
+  keywords: 'json formatear formateador embellecer minificar validar validador ordenar claves',
+  underTheHood:
+    'El texto se analiza con jsonc-parser en un árbol sintáctico y se vuelve a escribir a partir de los caracteres originales, así que los números grandes y los escapes nunca cambian. No se evalúa nada.',
+  input: 'JSON',
+  placeholder: 'Pega JSON aquí, suelta un archivo .json o prueba un ejemplo.',
+  mode: 'Salida',
+  pretty: 'Formateado',
+  minify: 'Minificar',
+  indent: 'Sangría',
+  spaces2: '2 espacios',
+  spaces4: '4 espacios',
+  tabs: 'Tabulaciones',
+  sortKeys: 'Ordenar claves A–Z',
+  valid: 'JSON válido',
+  empty: 'Aquí aparecerá el JSON formateado.',
+  errors: {
+    InvalidSymbol: 'Carácter inesperado',
+    InvalidNumberFormat: 'Número no válido',
+    PropertyNameExpected: 'Se esperaba un nombre de propiedad entre comillas dobles',
+    ValueExpected: 'Se esperaba un valor',
+    ColonExpected: 'Se esperaban dos puntos (:)',
+    CommaExpected: 'Se esperaba una coma (,)',
+    CloseBraceExpected: 'Se esperaba una llave de cierre (})',
+    CloseBracketExpected: 'Se esperaba un corchete de cierre (])',
+    EndOfFileExpected: 'Hay texto inesperado después del final del JSON',
+    InvalidCommentToken: 'JSON no admite comentarios',
+    UnexpectedEndOfComment: 'Comentario sin terminar',
+    UnexpectedEndOfString: 'Cadena sin terminar (falta la comilla de cierre)',
+    UnexpectedEndOfNumber: 'Número sin terminar',
+    InvalidUnicode: 'Escape \\u no válido',
+    InvalidEscapeCharacter: 'Carácter de escape no válido',
+    InvalidCharacter: 'Los caracteres de control deben escaparse dentro de las cadenas',
+    TooDeep: 'Anidado a más de 500 niveles; esta herramienta se detiene ahí',
+  },
+} as const satisfies Messages;

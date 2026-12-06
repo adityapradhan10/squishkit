@@ -1,0 +1,10 @@
+{
+  "name": "SquishKit sample",
+  "count": 3,
+  "items": [
+    { "id": 1, "label": "नमस्ते", "price": 9.5 },
+    { "id": 2, "label": "مرحبا", "price": 0 },
+    { "id": 3, "label": "你好", "price": null, "tags": [] }
+  ],
+  "nested": { "ok": true, "empty": {} }
+}

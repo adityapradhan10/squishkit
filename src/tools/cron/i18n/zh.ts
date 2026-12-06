@@ -1,0 +1,46 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Cron 表达式解释器',
+  short: '用通俗的话读懂 cron 计划，并查看它在任意时区的下次运行时间',
+  description: '粘贴一个 cron 表达式，看看它用通俗的话是什么意思，逐个检查字段，并列出它在你的时区或任意时区接下来的十次运行时间。',
+  keywords: 'cron 表达式 解释 crontab 生成 定时任务 下次运行时间 cron 语法 每 5 分钟',
+  underTheHood: '每个字段都先在这里检查，因此错误能被准确指出。运行时间来自 croner（MIT），句子来自 cronstrue（MIT），两者都在你的浏览器里运行。“每月几号”和“星期几”按“或”组合，与大多数 Linux 系统上的 Vixie cron 相同；其他调度器（Quartz、AWS、Kubernetes）在细节上有所不同。',
+  expression: 'Cron 表达式',
+  expressionHint: '五个字段：分钟、小时、每月几号、月份、星期几。要精确到秒，在最前面加第六个字段。也支持 @daily、@hourly 等写法。',
+  presetsLabel: '示例',
+  presets: {
+    everyMinute: '每分钟',
+    every5: '每 5 分钟',
+    hourly: '每小时',
+    daily: '每天午夜',
+    weekdays9: '工作日 9:00',
+    weekly: '每周一 9:00',
+    monthly: '每月 1 日',
+    yearly: '每年 1 月 1 日',
+  },
+  zone: '时区',
+  meaning: '含义',
+  fields: { second: '秒', minute: '分钟', hour: '小时', dayOfMonth: '每月几号', month: '月份', dayOfWeek: '星期几' },
+  allowed: {
+    second: '0–59',
+    minute: '0–59',
+    hour: '0–23',
+    dayOfMonth: '1–31、L（最后一天）、15W（最近的工作日）',
+    month: '1–12 或 JAN–DEC',
+    dayOfWeek: '0–7 或 SUN–SAT（0 和 7 都是周日）、5L（最后一个周五）、1#2（第二个周一）',
+  },
+  nextRuns: '接下来的运行时间（{zone}）',
+  never: '这个计划永远不会运行（例如 2 月 30 日）。',
+  noDescription: '表达式有效，但无法转成文字。下面的运行时间仍然正确。',
+  englishOnly: '上面的句子是英文：生成它的库还不支持印地语。',
+  fixFirst: '修正表达式后即可查看含义。',
+  note: '时间按你选择的时区计算。cron 任务在其服务器的时区运行，选那个时区才能看到它实际运行的时间。',
+  errors: {
+    empty: '输入一个 cron 表达式，或选一个示例。',
+    reboot: '@reboot 只在机器启动时运行一次，所以没有计划可显示。',
+    count: 'cron 表达式有 5 个字段（带秒为 6 个）；这个有 {count} 个。',
+    field: '{field}“{value}”无效。允许：{allowed}。',
+  },
+} as const satisfies Messages;

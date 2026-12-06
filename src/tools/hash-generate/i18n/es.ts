@@ -1,0 +1,31 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Generador de hash y verificador de sumas',
+  short: 'MD5, SHA-1, SHA-256, SHA-512, SHA-3, BLAKE3, CRC32 y xxHash de texto o de cualquier archivo',
+  description: 'Obtén el MD5, SHA-1, SHA-2, SHA-3, BLAKE2, BLAKE3, RIPEMD-160, CRC32 o xxHash de un texto o de un archivo de cualquier tamaño, y comprueba una descarga con la suma de verificación que dio su editor.',
+  keywords: 'generador de hash md5 sha1 sha256 sha512 sha3 blake3 crc32 xxhash suma de verificación checksum verificar archivo sha256sum md5sum keccak ripemd integridad',
+  underTheHood: 'Usa hash-wasm (MIT), compilado a WebAssembly, en un hilo en segundo plano. Los archivos se leen de 4 MB en 4 MB y todos los algoritmos elegidos reciben la misma pasada, así que ni los archivos muy grandes tienen que caber en memoria. El texto se calcula como UTF-8.',
+  input: 'Texto',
+  placeholder: 'Escribe o pega texto, o suelta aquí cualquier archivo…',
+  fileHint: 'Para calcular el hash de un archivo, suéltalo en cualquier parte de la página o usa «Elegir un archivo». Sirve cualquier tipo y tamaño.',
+  algorithms: 'Algoritmos',
+  format: 'Salida',
+  formats: { hex: 'hex (minúsculas)', upper: 'HEX (mayúsculas)', base64: 'Base64' },
+  compare: 'Comparar con un hash esperado (opcional)',
+  compareHint: 'Pega la suma de la página de descarga. Sirven hex, Base64 o una línea de un archivo .sha256.',
+  results: 'Hashes',
+  match: 'Coincide: es el {algos} que pegaste.',
+  noMatch: 'No coincide. El hash pegado no es ninguno de los de arriba.',
+  noMatchLike: 'No coincide. Un hash de esa longitud suele ser {algos}. Comprueba que esté seleccionado y que el archivo sea el correcto.',
+  notAHash: 'Eso no parece un hash. Pega hex o Base64.',
+  weakNote: 'MD5 y SHA-1 están rotos para la seguridad, y CRC32 y xxHash nunca se pensaron para ella. Sirven para detectar daños accidentales; usa SHA-256 o posterior para todo lo que un atacante pueda manipular.',
+  removeFile: 'Calcular texto en su lugar',
+  empty: 'Escribe un texto o suelta un archivo para ver sus hashes.',
+  pickOne: 'Elige al menos un algoritmo.',
+  hashing: 'Calculando',
+  hashingProgress: 'Calculando… {percent} %',
+  cancelled: 'Detenido.',
+  again: 'Calcular de nuevo',
+} as const satisfies Messages;

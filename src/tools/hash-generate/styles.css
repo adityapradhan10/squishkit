@@ -1,0 +1,8 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .ok-msg { font-size: var(--text-sm); font-weight: 600; color: var(--sk-ok); }
+  .hash-progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .hash-progress progress { inline-size: 8rem; accent-color: var(--sk-pen); }
+}

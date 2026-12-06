@@ -1,0 +1,42 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'JSON फ़ॉर्मैटर और वैलिडेटर',
+  short: 'सुंदर फ़ॉर्मैट, मिनिफ़ाई, कुंजियाँ क्रम में और ग़लतियाँ खोजें',
+  description: 'JSON को फ़ॉर्मैट या मिनिफ़ाई करें, उसकी कुंजियाँ क्रम में लगाएँ और ठीक-ठीक देखें कि वह कहाँ ग़लत है। संख्याएँ बिल्कुल वैसी ही रहती हैं जैसी लिखी गई थीं।',
+  keywords: 'json फ़ॉर्मैट फ़ॉर्मैटर सुंदर मिनिफ़ाई जाँच वैलिडेट कुंजी क्रम',
+  underTheHood:
+    'टेक्स्ट को jsonc-parser से सिंटैक्स ट्री में बदला जाता है और मूल अक्षरों से ही दोबारा लिखा जाता है, इसलिए बड़ी संख्याएँ और एस्केप कभी नहीं बदलते। कुछ भी चलाया (evaluate) नहीं जाता।',
+  input: 'JSON',
+  placeholder: 'JSON यहाँ पेस्ट करें, .json फ़ाइल छोड़ें, या एक उदाहरण आज़माएँ।',
+  mode: 'आउटपुट',
+  pretty: 'फ़ॉर्मैट किया हुआ',
+  minify: 'मिनिफ़ाई',
+  indent: 'इंडेंट',
+  spaces2: '2 स्पेस',
+  spaces4: '4 स्पेस',
+  tabs: 'टैब',
+  sortKeys: 'कुंजियाँ A–Z क्रम में',
+  valid: 'मान्य JSON',
+  empty: 'फ़ॉर्मैट किया गया JSON यहाँ दिखेगा।',
+  errors: {
+    InvalidSymbol: 'अनपेक्षित अक्षर',
+    InvalidNumberFormat: 'अमान्य संख्या',
+    PropertyNameExpected: 'दोहरे उद्धरण चिह्नों में प्रॉपर्टी का नाम चाहिए',
+    ValueExpected: 'एक मान चाहिए',
+    ColonExpected: 'कोलन (:) चाहिए',
+    CommaExpected: 'कॉमा (,) चाहिए',
+    CloseBraceExpected: 'बंद करने वाला ब्रेस (}) चाहिए',
+    CloseBracketExpected: 'बंद करने वाला ब्रैकेट (]) चाहिए',
+    EndOfFileExpected: 'JSON ख़त्म होने के बाद अनपेक्षित टेक्स्ट',
+    InvalidCommentToken: 'JSON में टिप्पणियों की अनुमति नहीं है',
+    UnexpectedEndOfComment: 'अधूरी टिप्पणी',
+    UnexpectedEndOfString: 'अधूरी स्ट्रिंग (बंद करने वाला उद्धरण चिह्न नहीं है)',
+    UnexpectedEndOfNumber: 'अधूरी संख्या',
+    InvalidUnicode: 'अमान्य \\u एस्केप',
+    InvalidEscapeCharacter: 'अमान्य एस्केप अक्षर',
+    InvalidCharacter: 'स्ट्रिंग के अंदर कंट्रोल अक्षरों को एस्केप करना ज़रूरी है',
+    TooDeep: '500 से ज़्यादा स्तरों तक नेस्टेड है; यह टूल वहीं रुक जाता है',
+  },
+} as const satisfies Messages;

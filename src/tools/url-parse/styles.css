@@ -1,0 +1,12 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .url-parts .mono, .qp .mono { font-family: var(--font-mono); font-size: var(--text-sm); }
+  .qp-list { list-style: none; margin: 0; padding: var(--space-3) var(--space-5) 0; display: grid; gap: var(--space-2-5); }
+  .qp { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; gap: var(--space-2); align-items: center; }
+  .qp .btn { block-size: var(--control-lg); }
+  .qp-note { grid-column: 1 / -1; margin-block-start: calc(-1 * var(--space-1)); }
+  .qp.is-tracking .input { border-style: dashed; }
+  @media (width < 34rem) { .qp { grid-template-columns: minmax(0, 1fr) auto; } .qp .input:nth-child(2) { grid-column: 1; grid-row: 2; } .qp .btn { grid-row: 1 / span 2; grid-column: 2; } }
+}

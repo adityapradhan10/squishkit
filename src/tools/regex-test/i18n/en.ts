@@ -1,0 +1,45 @@
+import type { Widen } from '../../../i18n/types';
+
+const en = {
+  title: 'Regex tester',
+  short: 'Test a regular expression: matches highlighted, groups listed, replace preview',
+  description: 'Try a JavaScript regular expression on your text: see every match highlighted, each capture group listed, what the flags do, and a preview of a replace.',
+  keywords: 'regex tester regular expression test online regexp javascript match groups named groups replace flags debug regex',
+  underTheHood: 'Uses your browser’s own JavaScript regex engine, so results are exactly what your code will get. It runs in a background thread and is stopped after 3 seconds, so a runaway pattern can’t freeze the page. Positions count UTF-16 code units, like JavaScript string indexes.',
+  input: 'Test text',
+  placeholder: 'Type or paste the text to search…',
+  pattern: 'Pattern',
+  patternHint: 'Without the slashes, e.g. {example}',
+  flags: 'Flags',
+  flagNames: {
+    g: 'global: find every match',
+    i: 'ignore case',
+    m: 'multiline: ^ and $ match at each line',
+    s: 'dot matches new lines too',
+    u: 'Unicode: {classes} classes, full characters',
+    v: 'Unicode sets: like u, plus set operations',
+    y: 'sticky: match only at the current position',
+  },
+  replaceToo: 'Also try a replace',
+  replacement: 'Replace with',
+  replacementHint: '$1, $2… insert groups; $<name> a named group; $& the whole match.',
+  results: 'Matches',
+  noPattern: 'Type a pattern to start.',
+  empty: 'Add some test text to see what the pattern matches.',
+  timeout: 'This pattern took longer than 3 seconds and was stopped. Patterns with nested repeats like (a+)+ can take forever on some text; try a simpler one.',
+  badPattern: 'This pattern isn’t valid:',
+  count: '{count, plural, =0 {No matches} one {# match} other {# matches}}',
+  countCapped: 'More than {count} matches; the first {count} are shown',
+  highlightCut: 'Highlighting covers the first {count} characters.',
+  match: 'Match',
+  position: 'Position',
+  group: 'Group {n}',
+  range: '{start}–{end}',
+  emptyMatch: '(empty)',
+  noGroup: 'not matched',
+  tableCut: 'The table lists the first {count} matches.',
+  replaced: 'After replace',
+} as const;
+
+export type Messages = Widen<typeof en>;
+export default en;
