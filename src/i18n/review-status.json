@@ -1,0 +1,9 @@
+{
+  "$comment": "Translation files a native speaker has reviewed, per locale. Every non-English file NOT listed here is treated as machine-translated, and pages that use it show a 'help improve' link.",
+  "reviewed": {
+    "hi": [],
+    "es": [],
+    "ar": [],
+    "zh": []
+  }
+}
