@@ -1,0 +1,42 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Organizar páginas de PDF',
+  short: 'Reordena, gira, elimina y añade páginas en blanco a un PDF',
+  description: 'Ve todas las páginas de un PDF y reorganízalas: muévelas, gíralas, quita las que no necesites, añade páginas en blanco o invierte el orden. Las páginas se copian tal cual, así que el texto sigue nítido y seleccionable.',
+  keywords: 'organizar pdf reordenar páginas pdf girar pdf eliminar páginas pdf quitar páginas reorganizar pdf insertar página en blanco invertir orden pdf',
+  underTheHood:
+    'pdf.js (Apache-2.0) dibuja las miniaturas; pdf-lib (MIT) crea el nuevo PDF en un worker en segundo plano copiando las páginas y fijando su rotación, así que nada se vuelve a renderizar. Una página en blanco toma el tamaño de la página anterior. Los marcadores, campos de formulario y el título del documento no se conservan.',
+  add: 'Añadir un PDF',
+  drop: 'Suelta un PDF aquí',
+  run: 'Guardar PDF',
+  loading: 'Cargando páginas…',
+  count: '{count, plural, one {# página} other {# páginas}}',
+  page: 'Página {n}',
+  blank: 'Página en blanco',
+  position: '{n}.',
+  turned: '{deg}°',
+  rotateAllLeft: 'Girar todas a la izquierda',
+  rotateAllRight: 'Girar todas a la derecha',
+  reverse: 'Invertir orden',
+  blankFirst: 'Página en blanco al inicio',
+  reset: 'Restablecer',
+  rotateLeft: 'Girar {page} a la izquierda',
+  rotateRight: 'Girar {page} a la derecha',
+  delete: 'Eliminar {page}',
+  earlier: 'Mover {page} antes',
+  later: 'Mover {page} después',
+  blankAfter: 'Añadir una página en blanco tras {page}',
+  moved: '{page} movida',
+  deleted: '{page} eliminada',
+  blankAdded: 'Página en blanco añadida',
+  rotatedAll: 'Todas las páginas giradas',
+  reversed: 'Orden invertido',
+  wasReset: 'De vuelta al orden original',
+  errors: {
+    noPages: 'No queda ninguna página. Vuelve a añadir alguna o pulsa Restablecer.',
+    encrypted: 'Este PDF necesita contraseña para abrirse. Quita la contraseña primero y vuelve a intentarlo.',
+    corrupt: 'No se pudo leer este archivo. Puede estar dañado o no ser realmente un PDF.',
+  },
+} as const satisfies Messages;

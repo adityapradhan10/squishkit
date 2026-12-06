@@ -1,0 +1,42 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: '整理 PDF 页面',
+  short: '调整 PDF 页面顺序、旋转、删除页面并插入空白页',
+  description: '查看 PDF 的每一页并重新整理：移动页面、旋转、删除不需要的页面、添加空白页或倒序排列。页面按原样复制，文字保持清晰且可选中。',
+  keywords: '整理pdf pdf页面排序 旋转pdf 删除pdf页面 重新排列pdf 插入空白页 pdf倒序',
+  underTheHood:
+    'pdf.js（Apache-2.0）绘制缩略图；pdf-lib（MIT）在后台 worker 中复制页面并设置旋转角度来生成新 PDF，不会重新渲染任何内容。空白页采用前一页的尺寸。书签、表单字段和文档标题不会保留。',
+  add: '添加 PDF',
+  drop: '把 PDF 拖到这里',
+  run: '保存 PDF',
+  loading: '正在加载页面…',
+  count: '{count, plural, other {# 页}}',
+  page: '第 {n} 页',
+  blank: '空白页',
+  position: '{n}.',
+  turned: '{deg}°',
+  rotateAllLeft: '全部向左旋转',
+  rotateAllRight: '全部向右旋转',
+  reverse: '倒序',
+  blankFirst: '在开头加空白页',
+  reset: '重置',
+  rotateLeft: '将{page}向左旋转',
+  rotateRight: '将{page}向右旋转',
+  delete: '删除{page}',
+  earlier: '将{page}前移',
+  later: '将{page}后移',
+  blankAfter: '在{page}后添加空白页',
+  moved: '已移动{page}',
+  deleted: '已删除{page}',
+  blankAdded: '已添加空白页',
+  rotatedAll: '已旋转所有页面',
+  reversed: '已倒序',
+  wasReset: '已恢复原始顺序',
+  errors: {
+    noPages: '已经没有页面了。请加回一些页面或点击“重置”。',
+    encrypted: '这个 PDF 需要密码才能打开。请先移除密码再试。',
+    corrupt: '无法读取此文件。它可能已损坏，或并不是真正的 PDF。',
+  },
+} as const satisfies Messages;
