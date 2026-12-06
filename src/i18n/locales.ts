@@ -1,7 +1,6 @@
 /** Supported locales. `en` is the source language; every other locale must satisfy its shape. */
 export const locales = ['en', 'hi', 'es', 'ar', 'zh'] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = 'en';
 
 export interface LocaleMeta {
   /** Name of the language in that language. */
@@ -26,10 +25,6 @@ export const localeMeta: Record<Locale, LocaleMeta> = {
   ar: { name: 'العربية', dir: 'rtl', tag: 'ar', intl: 'ar-u-nu-latn', og: 'ar_AR' },
   zh: { name: '简体中文', dir: 'ltr', tag: 'zh-Hans', intl: 'zh-Hans', og: 'zh_CN' },
 };
-
-export function isLocale(value: string | undefined): value is Locale {
-  return value !== undefined && (locales as readonly string[]).includes(value);
-}
 
 /** `getStaticPaths` helper: one entry per locale. */
 export function localePaths() {

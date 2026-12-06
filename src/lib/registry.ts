@@ -5,7 +5,7 @@
 import { registry } from '../generated/registry';
 import type { Locale } from '../i18n/locales';
 import { shellStrings, type ShellStrings } from './shell-strings';
-import { acceptsKind, type Category, type Kind, type ToolManifest, type ToolMetaMessages } from './tool';
+import { acceptsKind, type Kind, type ToolManifest, type ToolMetaMessages } from './tool';
 
 export interface RegistryEntry extends ToolManifest {
   readonly names: Readonly<Record<string, Pick<ToolMetaMessages, 'title' | 'short' | 'keywords'>>>;
@@ -13,17 +13,10 @@ export interface RegistryEntry extends ToolManifest {
 
 export const tools: readonly RegistryEntry[] = registry;
 
-/** Only `ready` tools count in public numbers. */
-export const readyCount = tools.filter((t) => t.status === 'ready').length;
-
 export function getTool(id: string): RegistryEntry {
   const tool = tools.find((t) => t.id === id);
   if (!tool) throw new Error(`Unknown tool "${id}"`);
   return tool;
-}
-
-export function toolsIn(category: Category): RegistryEntry[] {
-  return tools.filter((t) => t.category === category || t.secondary?.includes(category));
 }
 
 export function toolName(tool: RegistryEntry, lang: Locale) {

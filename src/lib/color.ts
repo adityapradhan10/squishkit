@@ -8,7 +8,6 @@ import {
   converter,
   differenceCiede2000,
   displayable,
-  formatCss,
   formatHex,
   formatHex8,
   modeHsl,
@@ -26,7 +25,6 @@ import {
   useMode,
   wcagContrast,
   type Color,
-  type Oklch,
   type Rgb,
 } from 'culori/fn';
 
@@ -43,7 +41,7 @@ useMode(modeOklab);
 useMode(modeOklch);
 useMode(modeP3);
 
-export type { Color, Oklch, Rgb };
+export type { Color, Rgb };
 export const toRgb = converter('rgb');
 export const toOklch = converter('oklch');
 const toHsl = converter('hsl');
@@ -120,4 +118,3 @@ export function flatten(fg: Color, bg: Color): Rgb {
 /** WCAG 2.x contrast ratio (1–21) of text over a background (alpha is composited first). */
 export const contrast = (fg: Color, bg: Color) => wcagContrast(flatten(fg, bg), inGamut({ ...bg, alpha: 1 }));
 
-export const css = (c: Color) => formatCss(c);

@@ -23,10 +23,3 @@ export async function copyText(text: string): Promise<boolean> {
     return false;
   }
 }
-
-/** Replaces the extension, keeping the base name (handles names without one). */
-export function withExtension(name: string, ext: string) {
-  const dot = name.lastIndexOf('.');
-  const base = dot > 0 ? name.slice(0, dot) : name;
-  return `${base}.${ext}`;
-}

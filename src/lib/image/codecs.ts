@@ -7,7 +7,7 @@ import type { FileKind } from '../tool';
 import { overPixelLimit } from './dimensions';
 import { formatMime, ImageError, MAX_PIXELS, type OutputFormat } from './formats';
 
-export { formatExt, formatMime, formatOf, ImageError, MAX_PIXELS, type OutputFormat } from './formats';
+export { formatOf, ImageError, MAX_PIXELS, type OutputFormat } from './formats';
 
 /**
  * Decodes to RGBA pixels. Uses the browser's decoder first (fast, applies EXIF orientation, converts
