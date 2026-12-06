@@ -282,7 +282,9 @@ Tests:
 `pnpm-workspace.yaml` sets `minimumReleaseAge` (3 days), so a freshly published (possibly
 hijacked) package version is never installed. Jobs:
 1. **static**: `pnpm check` (gen + `astro check`), `pnpm lint` (ESLint, including the
-   tool-isolation rules, + `check-css`), `pnpm i18n:check`, `pnpm readme --check`, `pnpm test`.
+   tool-isolation rules and size caps, + `check-css`), `pnpm i18n:check`, `pnpm readme --check`,
+   `pnpm crap` (unit tests with coverage, then the CRAP check), `pnpm knip`, `pnpm dupes`. Each step
+   runs even when an earlier one failed. See [guardrails.md](guardrails.md).
 2. **build**: `pnpm build` = gen + vendor → `astro build` → `scan-dist` → `check-chunks` →
    `check-licenses`; uploads `dist/`.
 3. **e2e** (Chromium, Firefox and WebKit, 3 shards each, on the built `dist/`): tool flows, crawl of every page × locale with an
@@ -290,6 +292,10 @@ hijacked) package version is never installed. Jobs:
    all under the guard fixture.
 4. **lighthouse** (on the built `dist/`, `lighthouserc.json`, 5 URLs incl. RTL and Hindi pages):
    performance, accessibility, best practices and SEO each ≥ 95.
+5. **secrets**: a pinned, checksum-checked gitleaks scans every commit of the tested branch.
+
+CI also runs by hand from the Actions tab (`workflow_dispatch`). Git hooks (lefthook) and Claude
+Code hooks run the same checks earlier; see [guardrails.md](guardrails.md).
 
 Reports are uploaded as artifacts when a job fails.
 

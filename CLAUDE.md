@@ -1,8 +1,9 @@
 # CLAUDE.md — working rules for this repo
 
 Browser-only, MIT-licensed toolbox for images, PDFs, text, code, data and everyday tasks.
-Read `docs/architecture.md` before structural changes and `docs/tools.md` (planned tools) before
-adding tools. `CONTRIBUTING.md` is the public version of these rules.
+Read `docs/architecture.md` before structural changes, `docs/tools.md` (planned tools) before
+adding tools, and `docs/guardrails.md` when a check fails. `CONTRIBUTING.md` is the public version
+of these rules.
 
 ## Non-negotiables
 1. **Files never leave the device.** No backend, accounts, uploads, analytics or cloud AI.
@@ -55,6 +56,11 @@ translatable · no network request carries user data.
 ## Workflow
 - New tools come from `docs/tools.md` in small batches. Stop after each batch and wait for the
   owner's go-ahead. Remove a tool's row there when it is built, and run `pnpm readme`.
-- Small focused commits. Never push, publish or deploy without asking.
+- Small focused commits. Never push, publish or deploy without asking. No `Co-Authored-By`
+  line for Claude (the commit-msg hook rejects it).
+- Never skip or weaken a guardrail (git hooks, ESLint config, CRAP, knip, jscpd, gitleaks, their
+  baselines). Fix the code instead. Baselines (`eslint-suppressions.json`,
+  `scripts/guardrails/crap-baseline.json`, `.jscpd-baseline.json`) may only shrink.
+  See `docs/guardrails.md`.
 - Before saying something works: typecheck, lint, unit tests, production build, e2e, and look
   at it in a real browser. Report unfinished/untested/uncertain items plainly.

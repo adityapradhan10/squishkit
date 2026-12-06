@@ -25,11 +25,15 @@ pnpm install
 pnpm dev
 ```
 
-Before you push, run what CI runs:
+`pnpm install` also installs the git hooks (lefthook). They run the fast checks on each commit
+and the rest before each push; please don't skip them. To run what CI runs by hand:
 
 ```sh
-pnpm check && pnpm lint && pnpm i18n:check && pnpm test && pnpm build && pnpm e2e
+pnpm check && pnpm lint && pnpm i18n:check && pnpm crap && pnpm knip && pnpm dupes && pnpm build && pnpm e2e
 ```
+
+[docs/guardrails.md](docs/guardrails.md) explains each check, its limits (function size,
+complexity, test coverage, duplicate code) and what to do when one fails.
 
 `pnpm build` draws each page's share image with Chromium, and `pnpm e2e` runs every test in
 Chromium, Firefox and WebKit. Install them once with
@@ -66,6 +70,12 @@ Chromium, Firefox and WebKit. Install them once with
 - Storage (localStorage, IndexedDB) is optional: wrap it in `try`/`catch`.
 - No `eval` or `new Function`; the CSP doesn't allow them.
 - Small, focused commits with a message that says what changed and why.
+
+### Commits
+
+The first line is a plain sentence of at most 72 characters ("Add a page counter to PDF merge"),
+without a `feat:` or `fix(ui):` prefix, and a blank line separates it from any body. The
+`commit-msg` hook checks this.
 
 ## Translations
 
