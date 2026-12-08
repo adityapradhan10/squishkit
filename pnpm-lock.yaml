@@ -35,6 +35,9 @@ importers:
       '@leeoniya/ufuzzy':
         specifier: 1.0.19
         version: 1.0.19
+      '@mediabunny/flac-encoder':
+        specifier: 1.66.5
+        version: 1.66.5(mediabunny@1.66.5)
       '@mediabunny/mp3-encoder':
         specifier: 1.66.5
         version: 1.66.5(mediabunny@1.66.5)
@@ -1020,6 +1023,11 @@ packages:
   '@lhci/utils@0.16.1':
     resolution: {integrity: sha512-+hiBITsPkxtMnHJLuL7K6I3DPzanfsfPoBobj24ThdcB/eqgkuqjyXU6PmujObPofx1fWNxMJFq2LdHabzgDAA==}
     engines: {node: '>=22.19.0'}
+
+  '@mediabunny/flac-encoder@1.66.5':
+    resolution: {integrity: sha512-sqj9iTslEs7PNj6JekAR8s8mm3npAO96qhLvoTK0EOX5FQxXHVhtEauHFEDXD8l/glJooyUnZDe7pCEcOpA1iA==}
+    peerDependencies:
+      mediabunny: ^1.0.0
 
   '@mediabunny/mp3-encoder@1.66.5':
     resolution: {integrity: sha512-9WkQXc31cXhIrhViUZ259xW3IuGrgZ72mka9ilKYE2SnE5k0RYr8dg+HNSiZvkX7U/f5f/WvPwi/hoOnVpRpKw==}
@@ -5745,6 +5753,10 @@ snapshots:
       - utf-8-validate
       - webpack
       - yauzl
+
+  '@mediabunny/flac-encoder@1.66.5(mediabunny@1.66.5)':
+    dependencies:
+      mediabunny: 1.66.5
 
   '@mediabunny/mp3-encoder@1.66.5(mediabunny@1.66.5)':
     dependencies:

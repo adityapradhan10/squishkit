@@ -30,6 +30,7 @@ const MARKERS: Record<string, { re: RegExp; allowed: string[] }> = {
   'qrcode-generator': { re: /code length overflow/, allowed: ['qr-generate'] },
   'mediabunny (worker only)': { re: /No "moov" box found/, allowed: [] },
   'LAME MP3 encoder (worker only, own file)': { re: /MP3 encoder worker failed to load or crashed/, allowed: [] },
+  'libFLAC encoder (worker only)': { re: /FLAC encoder worker failed to load or crashed/, allowed: [] },
 };
 
 /** Copyleft code that must ship as a file of its own (docs/risks.md §1a): no other marker may match its file. */
