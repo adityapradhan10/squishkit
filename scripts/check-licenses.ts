@@ -16,7 +16,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ALLOWED = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', '0BSD', 'BlueOak-1.0.0', 'CC0-1.0', 'Zlib', 'Unlicense', 'Python-2.0']);
-const MPL_OK = new Set<string>([]);
+/** MPL-2.0 packages shipped unmodified (file-level copyleft; docs/risks.md §1). */
+const MPL_OK = new Set<string>(['mediabunny']);
 /** Copyleft packages that are build/test tooling only (never shipped), with the reason. */
 const TOOLING_OK: Record<string, string> = {
   '@img/sharp-libvips-linux-x64': 'Native image library used by Astro’s build-time image service; never shipped.',
