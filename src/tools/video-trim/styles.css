@@ -3,8 +3,6 @@
 
 @layer components {
   .trim-stage { display: grid; gap: var(--space-4); min-inline-size: 0; }
-  .trim-video { padding: var(--space-3); border-radius: var(--radius-control); background: var(--sk-wash); box-shadow: inset 0 0 0 1px var(--sk-edge); line-height: 0; }
-  .trim-video video { display: block; inline-size: 100%; block-size: auto; max-block-size: calc(100dvh - var(--bar) - 18rem); object-fit: contain; border-radius: var(--radius-xs); background: var(--sk-ink); }
   /* Inset by about half a thumb, so a thumb at either end stays inside the column. */
   .trim-range .slider-track { inline-size: auto; margin-inline: var(--space-2-5); }
   .trim-time { font-variant-numeric: tabular-nums; }

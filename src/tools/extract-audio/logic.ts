@@ -1,5 +1,4 @@
 /** Pure helpers for the audio extractor. Everything that touches Mediabunny is in media.ts. */
-import { formatNumber } from '../../lib/format';
 import type { FileKind } from '../../lib/tool';
 import { WorkerError } from '../../lib/worker-rpc';
 
@@ -137,11 +136,6 @@ export function kindFor(target: Target, track: TrackInfo): Kind | null {
   return target === 'copy' ? track.copy : ENCODE[target].kind;
 }
 
-/** "128 kbps", written the way the language writes it. */
-export function formatBitrate(kbps: number, tag: string): string {
-  return formatNumber(kbps, tag, { style: 'unit', unit: 'kilobit-per-second', unitDisplay: 'short' });
-}
-
 /** Changes whenever a run would give a different file, so an older result is marked out of date. */
 export function runKeyOf(target: Target, track: number, bitrate: Bitrate): string {
   return JSON.stringify([target, track, isLossy(target) ? bitrate : null]);
@@ -150,26 +144,6 @@ export function runKeyOf(target: Target, track: number, bitrate: Bitrate): strin
 /** The track a pick means: the one with that number, or the first when it isn't in this file. */
 export function pickTrack(tracks: readonly TrackInfo[], number: number): TrackInfo | undefined {
   return tracks.find((t) => t.number === number) ?? tracks[0];
-}
-
-const CODEC_NAMES: Readonly<Record<string, string>> = {
-  aac: 'AAC',
-  mp3: 'MP3',
-  opus: 'Opus',
-  vorbis: 'Vorbis',
-  flac: 'FLAC',
-  ac3: 'AC-3',
-  eac3: 'E-AC-3',
-  dts: 'DTS',
-  truehd: 'TrueHD',
-  ulaw: 'μ-law',
-  alaw: 'A-law',
-};
-
-/** A codec as people write it ("aac" → "AAC", "pcm-s16" → "PCM"); null when the file doesn't say which. */
-export function codecLabel(codec: string | null): string | null {
-  if (!codec) return null;
-  return CODEC_NAMES[codec] ?? (codec.startsWith('pcm') ? 'PCM' : codec);
 }
 
 /** The name of a language from its code ("eng" or "en" → "English"); the code itself when Intl doesn't know it. */

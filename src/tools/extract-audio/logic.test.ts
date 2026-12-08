@@ -5,11 +5,9 @@ import { WorkerError } from '../../lib/worker-rpc';
 import manifest from './manifest';
 import {
   choose,
-  codecLabel,
   copyKind,
   effectiveTarget,
   extractErrorCode,
-  formatBitrate,
   isLossy,
   kindFor,
   languageLabel,
@@ -109,22 +107,11 @@ describe('outputName and kindFor', () => {
 });
 
 describe('labels', () => {
-  it('writes codecs as people do', () => {
-    expect(codecLabel('aac')).toBe('AAC');
-    expect(codecLabel('eac3')).toBe('E-AC-3');
-    expect(codecLabel('pcm-s24be')).toBe('PCM');
-    expect(codecLabel('weird')).toBe('weird');
-    expect(codecLabel(null)).toBeNull();
-  });
   it('writes languages in the reader’s language, from two- or three-letter codes', () => {
     expect(languageLabel('eng', 'en')).toBe('English');
     expect(languageLabel('es', 'en')).toBe('Spanish');
     expect(languageLabel('spa', 'es')).toBe('español');
     expect(languageLabel('!!', 'en')).toBe('!!');
-  });
-  it('writes bitrates with Intl', () => {
-    expect(formatBitrate(192, 'en')).toBe('192 kb/s');
-    expect(formatBitrate(320, 'ar')).toContain('كيلوبت');
   });
 });
 

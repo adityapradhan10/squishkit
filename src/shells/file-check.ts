@@ -9,3 +9,8 @@ export function fileProblem(size: number, kind: FileKind | null, limits: { maxFi
   if (size === 0) return 'errEmpty';
   return kind && limits.accept.includes(kind) ? null : 'errType';
 }
+
+/** Whether the action button has something to run: any file when `all` run again, otherwise one not run yet, or failed. */
+export function hasWork(items: readonly { readonly status: string }[], all: boolean): boolean {
+  return items.some((i) => all || i.status === 'idle' || i.status === 'failed');
+}

@@ -1,15 +1,16 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useState } from 'react';
 import { useObjectUrl } from '../../components/BlobImage';
 import { formatMessage } from '../../i18n/format';
 import { formatNumber } from '../../lib/format';
 import { forFile } from '../../lib/for-file';
+import { codecLabel } from '../../lib/media-labels';
 import type { ToolIslandProps } from '../../lib/registry';
 import { formatTimecode } from '../../lib/timecode';
+import { useFileProbe } from '../../lib/use-file-probe';
 import { createClient } from '../../lib/worker-rpc';
 import { FileShell, type InputFile } from '../../shells/FileShell';
 import type { Messages } from './i18n/en';
 import {
-  codecLabel,
   DEFAULT_BITRATE,
   choose,
   extractErrorCode,
@@ -39,20 +40,6 @@ interface Loaded {
   readonly error?: ExtractErrorCode;
 }
 
-/** Reads the picked video's audio tracks once per file. */
-function useProbe(input: InputFile, onLoad: (l: Loaded) => void) {
-  const report = useEffectEvent(onLoad);
-  const { id, file } = input;
-  useEffect(() => {
-    const ctrl = new AbortController();
-    const read = prober.call('probe', { key: id, file }, { signal: ctrl.signal });
-    read.then((probe) => report({ id, probe })).catch((err: unknown) => {
-      if (!ctrl.signal.aborted) report({ id, error: extractErrorCode(err) ?? 'unreadable' });
-    });
-    return () => ctrl.abort();
-  }, [id, file]);
-}
-
 function Facts(p: { t: Messages; tag: string; track: TrackInfo }) {
   const { t, tag, track } = p;
   const rows: [string, string][] = [
@@ -75,7 +62,10 @@ function Facts(p: { t: Messages; tag: string; track: TrackInfo }) {
 }
 
 function Stage(p: { input: InputFile; t: Messages; tag: string; loaded: Loaded | null; picked: number; error: string | null; onLoad: (l: Loaded) => void }) {
-  useProbe(p.input, p.onLoad);
+  useFileProbe(p.input, (args, opts) => prober.call('probe', args, opts), {
+    done: (id, _file, probe) => p.onLoad({ id, probe }),
+    failed: (id, _file, err) => p.onLoad({ id, error: extractErrorCode(err) ?? 'unreadable' }),
+  });
   if (p.error) return <p className="err-msg" role="alert">{p.error}</p>;
   const tracks = p.loaded?.probe?.tracks;
   if (!tracks) return <p className="field-hint" aria-live="polite">{p.t.loading}</p>;
