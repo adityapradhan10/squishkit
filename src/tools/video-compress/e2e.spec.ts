@@ -129,10 +129,15 @@ test('video-compress: a turned (phone) video stays upright', async ({ page }) =>
   expect(out.size).toBeLessThan(readFileSync(fixture('turned.mp4')).length);
 });
 
-test('video-compress: says so when the result isn’t smaller, and offers no larger file', async ({ page }) => {
+test('video-compress: says so when the result isn’t smaller, and offers no larger file', async ({ page, browserName }) => {
   await open(page, fixture('tiny.webm'));
   await expect(page.locator('.vc-outcome')).toContainText('may not be smaller');
   await runTool(page, 120_000);
+  // WebKit's VP9 frames are so small that it does shrink even this file; then the result must really be smaller.
+  if (browserName === 'webkit' && (await row(page, 'tiny.webm').getByRole('button', { name: 'Download' }).count())) {
+    expect((await download(page, 'tiny.webm')).size).toBeLessThan(readFileSync(fixture('tiny.webm')).length);
+    return;
+  }
   await expect(row(page, 'tiny.webm').getByRole('alert')).toContainText('no smaller than your video');
   await expect(page.getByRole('button', { name: 'Download' })).toHaveCount(0);
 });

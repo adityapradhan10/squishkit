@@ -8,7 +8,7 @@
  *   wide.mp4        640×500, 10 fps, H.264 + AAC (mono)    wide.webm    the same, VP8 + Opus
  *   clip.mov        160×120, H.264 + 16-bit PCM            clip.mkv     160×120, H.264 + Opus
  *   turned.mp4      162×120 with a 90° rotation flag (shown as 120×162), no sound
- *   tiny.webm       two black 160×120 VP8 frames: too little for any encoder to make smaller
+ *   tiny.webm       two black 160×120 VP8 frames: next to nothing to make smaller
  *   audio-only.mp4  AAC only, no video                     corrupt.mp4  a real MP4 header followed by junk
  */
 import { execFileSync } from 'node:child_process';
