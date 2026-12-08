@@ -26,7 +26,7 @@ import { sniffFile } from '../lib/sniff';
 import { overPixelLimit } from '../lib/image/dimensions';
 import type { FileKind, Kind } from '../lib/tool';
 import type { ShellStrings } from '../lib/shell-strings';
-import { fileProblem } from './file-check';
+import { fileProblem, hasWork } from './file-check';
 import { useToolInput } from './useToolInput';
 
 export interface InputFile {
@@ -77,6 +77,8 @@ export interface FileShellProps {
   stage?: (files: readonly InputFile[]) => ReactNode;
   /** Changing it re-runs every file ('each' + auto) or marks the results out of date. */
   runKey?: string;
+  /** False while the current files or settings can't be run (the tool says why); the action button is then off. */
+  canStart?: (files: readonly InputFile[]) => boolean;
   runEach?: (input: InputFile, ctx: RunCtx) => Promise<OutputFile[]>;
   runAll?: (inputs: readonly InputFile[], ctx: RunCtx) => Promise<OutputFile[]>;
   /** Turns a thrown error into a user-facing message. */
@@ -218,7 +220,9 @@ export function FileShell(props: FileShellProps) {
   };
 
   // The action button: in 'each' mode it queues the files that need (re)running.
+  const blocked = props.canStart?.(items) === false;
   const runNow = () => {
+    if (blocked) return;
     if (mode === 'all') return void runAllNow();
     const redo = stale;
     setStale(false);
@@ -309,7 +313,7 @@ export function FileShell(props: FileShellProps) {
     size: formatBytes(props.maxFileBytes, ui.tag),
   });
   const doneCount = mode === 'each' ? done.length : allState.status === 'done' ? items.length : 0;
-  const canRun = items.length > 0 && !busy && (mode === 'all' || stale || items.some((i) => i.status === 'idle' || i.status === 'failed'));
+  const canRun = !busy && !blocked && hasWork(items, mode === 'all' || stale);
   const many = props.multiple !== false;
 
   // ---- main column ----

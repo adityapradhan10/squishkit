@@ -1,8 +1,10 @@
-import { useEffect, useEffectEvent, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { VideoPlayer } from '../../components/VideoPlayer';
 import { formatMessage } from '../../i18n/format';
 import { forFile } from '../../lib/for-file';
 import type { ToolIslandProps } from '../../lib/registry';
 import { formatTimecode } from '../../lib/timecode';
+import { useFileProbe } from '../../lib/use-file-probe';
 import { useWorkerTask } from '../../lib/use-worker-task';
 import { createClient } from '../../lib/worker-rpc';
 import { FileShell, type InputFile } from '../../shells/FileShell';
@@ -11,7 +13,7 @@ import { effectiveMode, exactOf, keyframeQuery, MIME, outputName, runKeyOf, trim
 import manifest from './manifest';
 import type { Probe } from './media';
 import { TrimPanel } from './panel';
-import { ClipSlider, Player, PlayheadButtons, seek, type Clip } from './stage';
+import { ClipSlider, PlayheadButtons, seek, type Clip } from './stage';
 import type { api } from './worker';
 import './styles.css';
 
@@ -25,30 +27,17 @@ const findKeyframe = (args: { key: string; file: Blob; at: number }, signal: Abo
 /** What reading the picked file gave: its details, or why it can't be trimmed. */
 type Loaded = { id: string; file: Blob } & ({ probe: Probe; error?: never } | { error: TrimErrorCode; probe?: never });
 
-/** Reads the picked video's details once per file. */
-function useProbe(input: InputFile, onLoad: (l: Loaded) => void) {
-  const report = useEffectEvent(onLoad);
-  const { id, file } = input;
-  useEffect(() => {
-    const ctrl = new AbortController();
-    prober.call('probe', { key: id, file }, { signal: ctrl.signal }).then(
-      (probe) => report({ id, file, probe }),
-      (err: unknown) => {
-        if (!ctrl.signal.aborted) report({ id, file, error: trimErrorCode(err) ?? 'unreadable' });
-      },
-    );
-    return () => ctrl.abort();
-  }, [id, file]);
-}
-
 function Stage(p: { input: InputFile; t: Messages; tag: string; clip: Clip | null; error: string | null; onLoad: (l: Loaded) => void; onRange: (s: number, e: number, at: number) => void; onVideo: (v: HTMLVideoElement | null) => void; video: HTMLVideoElement | null }) {
-  useProbe(p.input, p.onLoad);
+  useFileProbe(p.input, (args, opts) => prober.call('probe', args, opts), {
+    done: (id, file, probe) => p.onLoad({ id, file, probe }),
+    failed: (id, file, err) => p.onLoad({ id, file, error: trimErrorCode(err) ?? 'unreadable' }),
+  });
   if (p.error) return <p className="err-msg" role="alert">{p.error}</p>;
   if (!p.clip) return <p className="field-hint" aria-live="polite">{p.t.loading}</p>;
   const clip = p.clip;
   return (
     <div className="trim-stage">
-      <Player file={p.input.file} label={p.input.file.name} noPreview={p.t.noPreview} onVideo={p.onVideo} />
+      <VideoPlayer file={p.input.file} label={p.input.file.name} noPreview={p.t.noPreview} onVideo={p.onVideo} />
       <ClipSlider clip={clip} t={p.t} tag={p.tag} onChange={p.onRange} />
       <PlayheadButtons t={p.t} video={p.video} onStart={(s) => p.onRange(s, clip.end, s)} onEnd={(e) => p.onRange(clip.start, e, e)} />
     </div>
@@ -135,7 +124,7 @@ export default function VideoTrim({ t, ui, targets }: ToolIslandProps<Messages>)
         const code = trimErrorCode(err);
         return code && formatMessage(ui.tag, t.errors[code], { duration: fmt(clip?.duration ?? 0) });
       }}
-      preview={(_input, output) => <Player file={output.blob} label={t.resultLabel} noPreview={t.noPreview} onVideo={() => {}} />}
+      preview={(_input, output) => <VideoPlayer file={output.blob} label={t.resultLabel} noPreview={t.noPreview} />}
     />
   );
 }

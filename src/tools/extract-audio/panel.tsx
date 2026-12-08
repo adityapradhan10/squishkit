@@ -2,8 +2,9 @@
 import { Choices, type Choice } from '../../components/controls';
 import { formatMessage } from '../../i18n/format';
 import { formatList } from '../../lib/format';
+import { codecLabel, formatBitrate } from '../../lib/media-labels';
 import { formatTimecode } from '../../lib/timecode';
-import { BITRATES, codecLabel, EXT, formatBitrate, isLossy, offReason, supportFor, type Bitrate, type Encoders, type Target, type TrackInfo } from './logic';
+import { BITRATES, EXT, isLossy, offReason, supportFor, type Bitrate, type Encoders, type Target, type TrackInfo } from './logic';
 import type { Messages } from './i18n/en';
 
 /** The LAME source version the MP3 encoder is built from (unmodified). */

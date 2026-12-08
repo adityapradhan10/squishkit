@@ -1,7 +1,5 @@
 /** The work area: the video in the browser's own player, the clip as a two-thumb slider, and buttons to cut at the playhead. */
-import { useState } from 'react';
 import { Button, I18nProvider, Label, Slider, SliderThumb, SliderTrack } from 'react-aria-components';
-import { useObjectUrl } from '../../components/BlobImage';
 import type { Messages } from './i18n/en';
 import { fromSlider, sliderStep } from './logic';
 
@@ -10,18 +8,6 @@ export interface Clip {
   readonly duration: number;
   readonly start: number;
   readonly end: number;
-}
-
-/** The browser's own player. `onVideo` receives the element (a callback ref), for seeking and reading the playhead. */
-export function Player({ file, label, noPreview, onVideo }: { file: Blob; label: string; noPreview: string; onVideo: (el: HTMLVideoElement | null) => void }) {
-  const url = useObjectUrl(file);
-  const [broken, setBroken] = useState(false);
-  if (broken) return <p className="field-hint trim-nopreview">{noPreview}</p>;
-  return (
-    <div className="trim-video">
-      {url && <video ref={onVideo} src={url} controls playsInline preload="metadata" aria-label={label} onError={() => setBroken(true)} />}
-    </div>
-  );
 }
 
 export function ClipSlider(p: { clip: Clip; t: Messages; tag: string; onChange: (start: number, end: number, seek: number) => void }) {
