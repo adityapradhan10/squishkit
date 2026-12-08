@@ -28,6 +28,7 @@ const MARKERS: Record<string, { re: RegExp; allowed: string[] }> = {
   turndown: { re: /bulletListMarker/, allowed: ['markdown-html'] },
   'exifr (worker only)': { re: /Unknown file format/, allowed: [] },
   'qrcode-generator': { re: /code length overflow/, allowed: ['qr-generate'] },
+  'mediabunny (worker only)': { re: /No "moov" box found/, allowed: [] },
 };
 
 const STATIC = /\b(?:from|import)\s*(["'`])([^"'`\s]+\.m?js)\1/g;
