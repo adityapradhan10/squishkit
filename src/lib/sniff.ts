@@ -1,3 +1,4 @@
+import { frameKind } from './audio-sniff';
 import type { FileKind, TextKind } from './tool';
 
 /** How many leading bytes `sniffBytes` needs. */
@@ -7,12 +8,14 @@ const ascii = (b: Uint8Array, at: number, len: number) => String.fromCharCode(..
 const startsWith = (b: Uint8Array, sig: readonly number[], at = 0) => sig.every((v, i) => b[at + i] === v);
 
 const HEIF_BRANDS = new Set(['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs']);
-/** ISO media brands that are not video: still images (HEIF) and audio-only files (M4A and friends). */
-const NOT_VIDEO_BRANDS = new Set(['mif1', 'msf1', 'M4A ', 'M4B ', 'M4P ', 'F4A ', 'F4B ']);
+/** ISO media files that name themselves audio: M4A, audiobooks and friends. Others (voice recorders) use a video brand. */
+const AUDIO_BRANDS = new Set(['M4A ', 'M4B ', 'M4P ', 'F4A ', 'F4B ']);
+/** Still images (HEIF) of a kind we don't know. */
+const STILL_BRANDS = new Set(['mif1', 'msf1']);
 const OLD_QT_BOXES = new Set(['moov', 'mdat', 'wide']);
 const EBML = [0x1a, 0x45, 0xdf, 0xa3];
 
-/** An ISO base media file (it starts with an ftyp box): AVIF, HEIC, MP4 or QuickTime. */
+/** An ISO base media file (it starts with an ftyp box): AVIF, HEIC, MP4, M4A or QuickTime. */
 function isoKind(b: Uint8Array): FileKind | null {
   const size = b.length >= 4 ? new DataView(b.buffer, b.byteOffset, b.length).getUint32(0) : 0;
   const major = ascii(b, 8, 4);
@@ -21,7 +24,8 @@ function isoKind(b: Uint8Array): FileKind | null {
   if (brands.some((x) => x === 'avif' || x === 'avis')) return 'image/avif';
   if (brands.some((x) => HEIF_BRANDS.has(x))) return 'image/heic';
   if (major === 'qt  ') return 'video/quicktime';
-  return NOT_VIDEO_BRANDS.has(major) ? null : 'video/mp4';
+  if (AUDIO_BRANDS.has(major)) return 'audio/mp4';
+  return STILL_BRANDS.has(major) ? null : 'video/mp4';
 }
 
 /** A Matroska file: its EBML header names the flavour (WebM is a subset of Matroska). */
@@ -29,6 +33,25 @@ function ebmlKind(b: Uint8Array): FileKind | null {
   const head = ascii(b, 0, 64);
   if (head.includes('webm')) return 'video/webm';
   return head.includes('matroska') ? 'video/x-matroska' : null;
+}
+
+/** An audio file that starts with a signature. An ID3 tag nearly always means MP3 (a few FLAC and AAC files have one too). */
+function audioKind(b: Uint8Array): FileKind | null {
+  const start = ascii(b, 0, 4);
+  if (start === 'fLaC') return 'audio/flac';
+  if (start === 'OggS') return 'audio/ogg';
+  if (['RIFF', 'RIFX', 'RF64'].includes(start) && ascii(b, 8, 4) === 'WAVE') return 'audio/wav';
+  return start.startsWith('ID3') ? 'audio/mpeg' : null;
+}
+
+const SVG = /^\uFEFF?\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*|<!DOCTYPE[^>]*>\s*)*<svg[\s>]/i;
+
+/** Types found by looking further than a signature at the start. */
+function kindInside(b: Uint8Array): FileKind | null {
+  const head = new TextDecoder('utf-8', { fatal: false }).decode(b.subarray(0, SNIFF_BYTES));
+  // PDF readers accept the header anywhere in the first 1 KB.
+  if (head.includes('%PDF-')) return 'application/pdf';
+  return SVG.test(head) ? 'image/svg+xml' : frameKind(b);
 }
 
 /**
@@ -46,11 +69,7 @@ export function sniffBytes(b: Uint8Array): FileKind | null {
   if (startsWith(b, EBML)) return ebmlKind(b);
   if (ascii(b, 0, 2) === 'BM' && b.length >= 14) return 'image/bmp';
   if (startsWith(b, [0x50, 0x4b, 0x03, 0x04]) || startsWith(b, [0x50, 0x4b, 0x05, 0x06])) return 'application/zip';
-  const head = new TextDecoder('utf-8', { fatal: false }).decode(b.subarray(0, SNIFF_BYTES));
-  // PDF readers accept the header anywhere in the first 1 KB.
-  if (head.includes('%PDF-')) return 'application/pdf';
-  if (/^\uFEFF?\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*|<!DOCTYPE[^>]*>\s*)*<svg[\s>]/i.test(head)) return 'image/svg+xml';
-  return null;
+  return audioKind(b) ?? kindInside(b);
 }
 
 const ASF = [0x30, 0x26, 0xb2, 0x75, 0x8e, 0x66, 0xcf, 0x11];
@@ -83,6 +102,7 @@ export const kindExt: Record<FileKind, string> = {
   'audio/mp4': 'm4a',
   'audio/ogg': 'ogg',
   'audio/flac': 'flac',
+  'audio/aac': 'aac',
   'audio/x-matroska': 'mka',
 };
 

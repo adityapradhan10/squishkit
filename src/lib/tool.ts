@@ -46,6 +46,7 @@ export type FileKind =
   | 'audio/mp4'
   | 'audio/ogg'
   | 'audio/flac'
+  | 'audio/aac'
   | 'audio/x-matroska';
 export type TextKind = 'text' | 'json' | 'jwt';
 /** `*` in `accepts`: any file at all, known type or not (hashing, encryption, archiving). */

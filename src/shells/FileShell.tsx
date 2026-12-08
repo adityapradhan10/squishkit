@@ -25,7 +25,7 @@ import type { SendTarget } from '../lib/registry';
 import { overPixelLimit } from '../lib/image/dimensions';
 import type { FileKind, Kind } from '../lib/tool';
 import type { ShellStrings } from '../lib/shell-strings';
-import { checkFile, hasWork } from './file-check';
+import { checkFile, hasWork, pickerTypes } from './file-check';
 import { useToolInput } from './useToolInput';
 
 export interface InputFile {
@@ -305,7 +305,7 @@ export function FileShell(props: FileShellProps) {
     }
   };
 
-  const acceptAttr = useMemo(() => props.accept.join(','), [props.accept]);
+  const acceptAttr = useMemo(() => pickerTypes(props.accept), [props.accept]);
   const limits = formatMessage(ui.tag, ui.file.limits, {
     types: formatList(props.acceptLabels, ui.tag),
     size: formatBytes(props.maxFileBytes, ui.tag),
