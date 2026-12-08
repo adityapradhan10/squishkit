@@ -1,13 +1,23 @@
+import { oldVideoFormat, readHead, sniffBytes } from '../lib/sniff';
 import type { FileKind } from '../lib/tool';
 
 /** Why a picked file can't be added, as the key of its message in the shell strings. */
-export type FileProblem = 'errSize' | 'errEmpty' | 'errType';
+export type FileProblem = 'errSize' | 'errEmpty' | 'errType' | 'errOldVideo';
 
 /** Checks a picked file against a file tool's limits. `kind` is its sniffed type (null: unknown). */
 export function fileProblem(size: number, kind: FileKind | null, limits: { maxFileBytes: number; accept: readonly FileKind[] }): FileProblem | null {
   if (size > limits.maxFileBytes) return 'errSize';
   if (size === 0) return 'errEmpty';
   return kind && limits.accept.includes(kind) ? null : 'errType';
+}
+
+/** Reads a picked file's type and checks it. `format` names an old video format (AVI, WMV, FLV) browsers can't open, which gets its own message. */
+export async function checkFile(file: Blob, limits: { maxFileBytes: number; accept: readonly FileKind[] }): Promise<{ kind: FileKind | null; problem: FileProblem | null; format: string }> {
+  const head = await readHead(file);
+  const kind = sniffBytes(head);
+  const problem = fileProblem(file.size, kind, limits);
+  const format = oldVideoFormat(head) ?? '';
+  return { kind, problem: problem === 'errType' && format ? 'errOldVideo' : problem, format };
 }
 
 /** Whether the action button has something to run: any file when `all` run again, otherwise one not run yet, or failed. */

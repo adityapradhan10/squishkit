@@ -53,6 +53,15 @@ export function sniffBytes(b: Uint8Array): FileKind | null {
   return null;
 }
 
+const ASF = [0x30, 0x26, 0xb2, 0x75, 0x8e, 0x66, 0xcf, 0x11];
+
+/** The name of an old video format that browsers can't open and no tool accepts; null for anything else. */
+export function oldVideoFormat(b: Uint8Array): string | null {
+  if (ascii(b, 0, 4) === 'RIFF' && ascii(b, 8, 4) === 'AVI ') return 'AVI';
+  if (ascii(b, 0, 4) === 'FLV\x01') return 'FLV';
+  return startsWith(b, ASF) ? 'WMV' : null;
+}
+
 /** A file extension for each kind we can detect. */
 export const kindExt: Record<FileKind, string> = {
   'image/jpeg': 'jpg',
@@ -77,9 +86,13 @@ export const kindExt: Record<FileKind, string> = {
   'audio/x-matroska': 'mka',
 };
 
+/** A file's first bytes, as many as the checks above need. */
+export async function readHead(file: Blob): Promise<Uint8Array> {
+  return new Uint8Array(await file.slice(0, SNIFF_BYTES).arrayBuffer());
+}
+
 export async function sniffFile(file: Blob): Promise<FileKind | null> {
-  const buf = await file.slice(0, SNIFF_BYTES).arrayBuffer();
-  return sniffBytes(new Uint8Array(buf));
+  return sniffBytes(await readHead(file));
 }
 
 const JWT = /^[A-Za-z0-9_-]{2,}\.[A-Za-z0-9_-]{2,}\.[A-Za-z0-9_-]*$/;

@@ -116,6 +116,7 @@ export const es = {
     removeAll: 'Quitar todo',
     progress: '{done} de {total}',
     errType: '«{name}» no es un tipo de archivo que esta herramienta pueda abrir.',
+    errOldVideo: '«{name}» es un vídeo en el antiguo formato {format}. Los navegadores no pueden abrirlo, así que esta herramienta tampoco.',
     errEmpty: '«{name}» está vacío (0 bytes).',
     errSize: '«{name}» ocupa más de {size}.',
     errRead: 'No se pudo leer «{name}». Puede que el archivo esté dañado.',
