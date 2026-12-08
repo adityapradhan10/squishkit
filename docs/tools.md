@@ -1,6 +1,6 @@
 # Planned tools
 
-The roadmap: tools that are **planned but not built yet**, 352 in all. Tools that already exist
+The roadmap: tools that are **planned but not built yet**, 351 in all. Tools that already exist
 live in `src/tools/<id>/` and are listed on the site; they are not repeated here. Public counts
 always come from the generated registry, never from this file.
 
@@ -296,7 +296,7 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | wave-blob | Wave & Blob SVG Generator | own | S |  |
 | mesh-gradient | Mesh Gradient Generator | own WebGL → PNG/CSS | M |  |
 
-## Media (35)
+## Media (34)
 
 | id | Tool | Approach · library (license) | D | Notes |
 |---|---|---|---|---|
@@ -307,7 +307,6 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | video-crop-resize | Crop & Resize Video (incl. 9:16, 1:1 presets) | WebCodecs + Mediabunny | L | +social |
 | video-rotate | Rotate Video (metadata, no re-encode) | Mediabunny | S |  |
 | video-mute | Remove Audio from Video | Mediabunny stream copy | S |  |
-| extract-audio | Extract Audio from Video | Mediabunny; copy track or re-encode (MP3 via LAME, LGPL, approved ⚠L2) | M |  |
 | video-merge | Join Videos | Mediabunny; re-encode if parameters differ | L |  |
 | video-speed | Change Video Speed | WebCodecs re-encode | L |  |
 | video-add-audio | Add / Replace Audio Track | Mediabunny | M |  |
@@ -450,13 +449,13 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | Text | 28 |
 | Utilities | 36 |
 | Design | 29 |
-| Media | 35 |
+| Media | 34 |
 | Data | 23 |
 | Privacy | 13 |
 | Social | 9 |
 | Business | 19 |
 | Files | 14 |
-| **Total** | **352** |
+| **Total** | **351** |
 
 ## Not separate tools
 
