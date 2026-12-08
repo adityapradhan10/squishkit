@@ -12,10 +12,10 @@ import { compressError, totalBitrate, type CompressErrorCode, type Probe, type S
 /** What reading the picked file gave: its details, or why it can't be used. */
 export type Loaded = { readonly id: string } & ({ readonly probe: Probe; readonly error?: never } | { readonly error: CompressErrorCode; readonly probe?: never });
 
-/** "1280 × 720": always width first, so it is kept left to right. */
+/** "1280 × 720": always width first, so it is kept left to right, and on one line. */
 export function dimensions(s: Size, tag: string): string {
   const [w, h] = [s.width, s.height].map((n) => formatNumber(n, tag, { useGrouping: false }));
-  return `⁦${w} × ${h}⁩`;
+  return `\u2066${w}\u00a0×\u00a0${h}\u2069`;
 }
 
 function Facts({ t, tag, probe }: { t: Messages; tag: string; probe: Probe }) {
