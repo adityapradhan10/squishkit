@@ -28,7 +28,7 @@ other GPL/AGPL/LGPL/EPL package.
 | Component | License | Used by | How it ships |
 |---|---|---|---|
 | libheif (+ libde265 decoder) | LGPL-3.0 | HEIC tools | Own WASM file, loaded only on HEIC tool pages |
-| LAME MP3 encoder | LGPL-2.0+ | MP3 output in audio/video tools | Own WASM file, loaded only when MP3 output is chosen |
+| LAME MP3 encoder (via `@mediabunny/mp3-encoder` 1.66.5, MPL-2.0) | LGPL-2.0+ | MP3 output in audio/video tools (`extract-audio`) | Own file (a chunk of its own, WASM inlined), loaded only when MP3 output is chosen and the browser has no MP3 encoder |
 | Graphviz (via @viz-js/viz) | EPL-1.0 | `graphviz` | Own chunk, loaded only on that tool's page |
 
 Obligations we meet for each:
@@ -36,6 +36,14 @@ Obligations we meet for each:
 - Its license text is in `/licenses.txt` (generated at build) and listed on the About page.
 - The About page links to the exact upstream source version. Our build script for the WASM file lives in the repo.
 - Our own code stays MIT. Forks inherit these obligations only if they keep these files.
+
+LAME specifics (`extract-audio`): the wrapper is `@mediabunny/mp3-encoder`, MPL-2.0, unmodified. It
+embeds LAME 3.100 (unmodified source tarball, SHA-256 `ddfe36ca…da1e`) built with Emscripten 4.0.21,
+WASM SHA-256 `8cdb32ad…3f6f`; the package README has the exact build commands. We do not rebuild it
+ourselves: the prebuilt, provenance-attested npm package is used as published. `scripts/check-chunks.ts`
+fails the build if the LAME code shares a file with any other library or reaches any page's main
+thread. `scripts/check-licenses.ts` writes LAME's LGPL text, the source link, both hashes and the
+rebuild note into `/licenses/THIRD-PARTY.txt`; the About page and the MP3 option link to the LAME source.
 
 The specific npm wrapper for each (for example `libheif-js` and `wasm-media-encoders`) is chosen and its
 provenance checked when the tool is built. The wrapper's own license must be permissive.

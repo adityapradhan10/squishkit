@@ -35,6 +35,9 @@ importers:
       '@leeoniya/ufuzzy':
         specifier: 1.0.19
         version: 1.0.19
+      '@mediabunny/mp3-encoder':
+        specifier: 1.66.5
+        version: 1.66.5(mediabunny@1.66.5)
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
@@ -1017,6 +1020,11 @@ packages:
   '@lhci/utils@0.16.1':
     resolution: {integrity: sha512-+hiBITsPkxtMnHJLuL7K6I3DPzanfsfPoBobj24ThdcB/eqgkuqjyXU6PmujObPofx1fWNxMJFq2LdHabzgDAA==}
     engines: {node: '>=22.19.0'}
+
+  '@mediabunny/mp3-encoder@1.66.5':
+    resolution: {integrity: sha512-9WkQXc31cXhIrhViUZ259xW3IuGrgZ72mka9ilKYE2SnE5k0RYr8dg+HNSiZvkX7U/f5f/WvPwi/hoOnVpRpKw==}
+    peerDependencies:
+      mediabunny: ^1.0.0
 
   '@mixmark-io/domino@2.2.0':
     resolution: {integrity: sha512-Y28PR25bHXUg88kCV7nivXrP2Nj2RueZ3/l/jdx6J9f8J4nsEGcgX0Qe6lt7Pa+J79+kPiJU3LguR6O/6zrLOw==}
@@ -5737,6 +5745,10 @@ snapshots:
       - utf-8-validate
       - webpack
       - yauzl
+
+  '@mediabunny/mp3-encoder@1.66.5(mediabunny@1.66.5)':
+    dependencies:
+      mediabunny: 1.66.5
 
   '@mixmark-io/domino@2.2.0': {}
 

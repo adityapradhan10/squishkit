@@ -183,6 +183,8 @@ export const es = {
     licensesTitle: 'Licencias',
     licensesBody: 'Nuestro código tiene licencia MIT. Los componentes de terceros conservan sus propias licencias, recogidas en el archivo de licencias incluido en el sitio.',
     licensesLink: 'Licencias de terceros',
+    licensesLame: 'Los archivos MP3 se codifican con LAME, un codificador libre con licencia LGPL (versión 2 o posterior). Se usa sin modificar, se entrega como un archivo aparte y solo se carga cuando eliges la salida MP3.',
+    licensesLameLink: 'Código fuente de LAME 3.100',
     translationsTitle: 'Traducciones',
     translationsBody: 'El inglés es el idioma original. Los textos en hindi, español, árabe y chino se tradujeron automáticamente y aún no los ha revisado un hablante nativo. Las correcciones son muy bienvenidas.',
   },
