@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import { VideoPlayer } from '../../components/VideoPlayer';
+import { VideoStage, type Loaded } from '../../components/VideoStage';
 import { formatMessage } from '../../i18n/format';
 import { forFile } from '../../lib/for-file';
 import { formatBytes } from '../../lib/format';
-import { codecLabel } from '../../lib/media-labels';
+import { codecLabel, formatDimensions, VIDEO_FORMATS } from '../../lib/media-labels';
 import type { ToolIslandProps } from '../../lib/registry';
 import { createClient } from '../../lib/worker-rpc';
 import { FileShell } from '../../shells/FileShell';
+import { factsOf } from './facts';
 import type { Messages } from './i18n/en';
-import { compressError, CONTAINER_NAME, MIME, outputName } from './logic';
+import { compressError, CONTAINER_NAME, MIME, outputName, type CompressErrorCode, type Probe } from './logic';
 import manifest from './manifest';
 import { CompressPanel } from './panel';
 import { planFor, runKeyOf, type Plan, type Settings } from './plan';
-import { dimensions, Stage, type Loaded } from './stage';
 import type { api } from './worker';
 import './styles.css';
 
@@ -25,13 +26,13 @@ const DEFAULTS: Settings = { goal: 'balanced', target: 25_000_000, cap: 'keep', 
 
 /** "MP4 · H.264 · 1280 × 720", and whether the target size was missed. */
 function noteFor(t: Messages, tag: string, r: { plan: Plan; bytes: number }): string {
-  const parts = [CONTAINER_NAME[r.plan.container], codecLabel(r.plan.codec), dimensions(r.plan, tag)];
+  const parts = [CONTAINER_NAME[r.plan.container], codecLabel(r.plan.codec), formatDimensions(r.plan, tag)];
   if (r.plan.target && r.bytes > r.plan.target) parts.push(t.overTarget);
   return parts.join(' · ');
 }
 
 export default function VideoCompress({ t, ui, targets }: ToolIslandProps<Messages>) {
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [loaded, setLoaded] = useState<Loaded<Probe, CompressErrorCode> | null>(null);
   const [settings, setSettings] = useState(DEFAULTS);
   /** The file's details and what a run would do; null until it has been read. */
   const plannedFor = (id: string | undefined) => {
@@ -48,14 +49,25 @@ export default function VideoCompress({ t, ui, targets }: ToolIslandProps<Messag
       showSavings
       zipName="compressed-videos.zip"
       accept={manifest.accepts}
-      acceptLabels={['MP4', 'MOV', 'WebM', 'MKV']}
+      acceptLabels={VIDEO_FORMATS}
       maxFileBytes={manifest.maxFileBytes}
       addLabel={t.add}
       dropLabel={t.drop}
       runLabel={t.run}
       runKey={runKeyOf(plannedFor(loaded?.id)?.planned ?? null)}
       canStart={(files) => !!plannedFor(files[0]?.id)?.planned.plan}
-      stage={(files) => <Stage key={files[0]!.id} input={files[0]!} t={t} tag={ui.tag} loaded={forFile(loaded, files[0]!.id)} read={(args, opts) => reader.call('probe', args, opts)} onLoad={setLoaded} />}
+      stage={(files) => (
+        <VideoStage
+          key={files[0]!.id}
+          input={files[0]!}
+          t={{ loading: t.loading, noPreview: t.noPreview, errors: t.errors }}
+          loaded={forFile(loaded, files[0]!.id)}
+          facts={(probe) => factsOf(t, ui.tag, probe)}
+          read={(args, opts) => reader.call('probe', args, opts)}
+          codeOf={(err) => compressError(err)?.code ?? 'unreadable'}
+          onLoad={setLoaded}
+        />
+      )}
       options={(files) => {
         const now = plannedFor(files[0]?.id);
         return now && <CompressPanel t={t} tag={ui.tag} {...now} settings={settings} onChange={(c) => setSettings((s) => ({ ...s, ...c }))} />;

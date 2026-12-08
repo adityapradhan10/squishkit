@@ -4,7 +4,7 @@ import { KeyValues } from '../../components/KeyValues';
 import { formatMessage } from '../../i18n/format';
 import { formatNumber } from '../../lib/format';
 import { forFile } from '../../lib/for-file';
-import { codecLabel } from '../../lib/media-labels';
+import { codecLabel, VIDEO_FORMATS } from '../../lib/media-labels';
 import type { ToolIslandProps } from '../../lib/registry';
 import { formatTimecode } from '../../lib/timecode';
 import { useFileProbe } from '../../lib/use-file-probe';
@@ -101,7 +101,7 @@ export default function ExtractAudio({ t, ui, targets }: ToolIslandProps<Message
       dropLabel={t.drop}
       runLabel={t.run}
       accept={manifest.accepts}
-      acceptLabels={['MP4', 'MOV', 'WebM', 'MKV']}
+      acceptLabels={VIDEO_FORMATS}
       maxFileBytes={manifest.maxFileBytes}
       mode="each"
       multiple={false}
