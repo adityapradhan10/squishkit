@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { FileKind } from '../lib/tool';
-import { checkFile, fileProblem, hasWork } from './file-check';
+import { checkFile, fileProblem, hasWork, pickerTypes } from './file-check';
 
 describe('fileProblem', () => {
   const limits = { maxFileBytes: 100, accept: ['video/mp4', 'video/webm'] as const };
@@ -21,12 +21,19 @@ describe('checkFile', () => {
   it('names old video formats browsers can’t open', async () => {
     expect(await check('RIFF\0\0\0\0AVI LIST')).toMatchObject({ problem: 'errOldVideo', format: 'AVI' });
     expect(await check('FLV\x01\x05')).toMatchObject({ problem: 'errOldVideo', format: 'FLV' });
-    expect(await check('\x30\x26\xb2\x75\x8e\x66\xcf\x11\xa6\xd9')).toMatchObject({ problem: 'errOldVideo', format: 'WMV' });
+    expect(await check('\x30\x26\xb2\x75\x8e\x66\xcf\x11\xa6\xd9')).toMatchObject({ problem: 'errWindowsMedia' });
   });
   it('leaves other files to the usual checks', async () => {
     expect(await check('\0\0\0\x10ftypisom')).toEqual({ kind: 'video/mp4', problem: null, format: '' });
-    expect(await check('RIFF\0\0\0\0WAVEfmt ')).toMatchObject({ kind: null, problem: 'errType' });
+    expect(await check('RIFF\0\0\0\0WAVEfmt ')).toMatchObject({ kind: 'audio/wav', problem: 'errType' });
     expect(await check('')).toMatchObject({ problem: 'errEmpty' });
+  });
+});
+
+describe('pickerTypes', () => {
+  it('lists the types, with the file endings of audio', () => {
+    expect(pickerTypes(['video/mp4', 'image/png'])).toBe('video/mp4,image/png');
+    expect(pickerTypes(['audio/mp4', 'video/webm'])).toBe('audio/mp4,.m4a,.m4b,video/webm');
   });
 });
 

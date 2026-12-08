@@ -116,6 +116,7 @@ export const zh = {
     progress: '{done} / {total}',
     errType: '“{name}”不是此工具能打开的文件类型。',
     errOldVideo: '“{name}”是旧的 {format} 格式视频。浏览器无法打开这种格式，因此此工具也不能。',
+    errWindowsMedia: '“{name}”是 Windows Media 文件（WMV 或 WMA）。浏览器无法打开这种格式，因此此工具也不能。',
     errEmpty: '“{name}”是空文件（0 字节）。',
     errSize: '“{name}”超过了 {size}。',
     errRead: '无法读取“{name}”，文件可能已损坏。',

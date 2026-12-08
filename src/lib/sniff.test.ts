@@ -30,14 +30,22 @@ describe('sniffBytes', () => {
     ['video/quicktime', bytes([0, 0, 0, 8], 'wide')],
     ['video/webm', bytes([0x1a, 0x45, 0xdf, 0xa3, 0x9f, 0x42, 0x86, 0x81, 0x01, 0x42, 0x82, 0x84], 'webm')],
     ['video/x-matroska', bytes([0x1a, 0x45, 0xdf, 0xa3, 0xa3, 0x42, 0x86, 0x81, 0x01, 0x42, 0x82, 0x88], 'matroska')],
+    ['audio/mp4', ftyp('M4A ', 'M4A ', 'mp42', 'isom')],
+    ['audio/mp4', ftyp('M4B ', 'isom')],
+    // Phones' voice recorders write M4A files that call themselves MP4.
+    ['video/mp4', ftyp('mp42', 'isom', 'mp42')],
+    ['audio/flac', bytes('fLaC', [0, 0, 0, 34])],
+    ['audio/ogg', bytes('OggS', [0, 2])],
+    ['audio/wav', bytes('RIFF', [1, 2, 3, 4], 'WAVEfmt ')],
+    ['audio/wav', bytes('RF64', [255, 255, 255, 255], 'WAVEds64')],
+    ['audio/mpeg', bytes('ID3', [4, 0, 0, 0, 0, 0, 10])],
   ] as const)('detects %s', (kind, b) => {
     expect(sniffBytes(b)).toBe(kind);
   });
   it('ignores the file name and returns null for unknown data', () => {
     expect(sniffBytes(bytes('hello world'))).toBeNull();
     expect(sniffBytes(new Uint8Array())).toBeNull();
-    // Audio-only and still-image ISO files are not videos.
-    expect(sniffBytes(ftyp('M4A ', 'isom'))).toBeNull();
+    // A still-image ISO file is not a video.
     expect(sniffBytes(ftyp('mif1', 'miaf'))).toBeNull();
     // An EBML file that is neither WebM nor Matroska.
     expect(sniffBytes(bytes([0x1a, 0x45, 0xdf, 0xa3, 0x80]))).toBeNull();

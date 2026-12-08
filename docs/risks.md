@@ -28,7 +28,7 @@ other GPL/AGPL/LGPL/EPL package.
 | Component | License | Used by | How it ships |
 |---|---|---|---|
 | libheif (+ libde265 decoder) | LGPL-3.0 | HEIC tools | Own WASM file, loaded only on HEIC tool pages |
-| LAME MP3 encoder (via `@mediabunny/mp3-encoder` 1.66.5, MPL-2.0) | LGPL-2.0+ | MP3 output in audio/video tools (`extract-audio`) | Own file (a chunk of its own, WASM inlined), loaded only when MP3 output is chosen (used even where the browser has its own MP3 encoder) |
+| LAME MP3 encoder (via `@mediabunny/mp3-encoder` 1.66.5, MPL-2.0) | LGPL-2.0+ | MP3 output in audio/video tools (`extract-audio`, `audio-convert`) | Own file (a chunk of its own, WASM inlined), loaded only when MP3 output is chosen (used even where the browser has its own MP3 encoder) |
 | Graphviz (via @viz-js/viz) | EPL-1.0 | `graphviz` | Own chunk, loaded only on that tool's page |
 
 Obligations we meet for each:
@@ -37,7 +37,7 @@ Obligations we meet for each:
 - The About page links to the exact upstream source version. Our build script for the WASM file lives in the repo.
 - Our own code stays MIT. Forks inherit these obligations only if they keep these files.
 
-LAME specifics (`extract-audio`): the wrapper is `@mediabunny/mp3-encoder`, MPL-2.0, unmodified. It
+LAME specifics (`extract-audio`, `audio-convert`): the wrapper is `@mediabunny/mp3-encoder`, MPL-2.0, unmodified. It
 embeds LAME 3.100 (unmodified source tarball, SHA-256 `ddfe36ca…da1e`) built with Emscripten 4.0.21,
 WASM SHA-256 `8cdb32ad…3f6f`; the package README has the exact build commands. We do not rebuild it
 ourselves: the prebuilt, provenance-attested npm package is used as published. `scripts/check-chunks.ts`
@@ -48,7 +48,7 @@ rebuild note into `/licenses/THIRD-PARTY.txt`; the About page and the MP3 option
 The specific npm wrapper for each (for example `libheif-js` and `wasm-media-encoders`) is chosen and its
 provenance checked when the tool is built. The wrapper's own license must be permissive.
 
-Allowed but worth noting: Mediabunny, lightningcss, ical.js, axe-core and DOMPurify (as
+Allowed but worth noting: Mediabunny (and its `@mediabunny/flac-encoder`, which embeds BSD-3 libFLAC), lightningcss, ical.js, axe-core and DOMPurify (as
 Apache-2.0 option) are MPL-2.0 — file-level copyleft, fine for unmodified use in an MIT
 project as long as their license notices ship (we generate `/licenses.txt` at build).
 Fonts are OFL-1.1. The EFF diceware wordlist is CC BY 3.0 (attribution on the tool page).

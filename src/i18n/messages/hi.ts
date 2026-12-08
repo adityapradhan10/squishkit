@@ -117,6 +117,7 @@ export const hi = {
     progress: '{total} में से {done}',
     errType: '“{name}” ऐसी फ़ाइल नहीं है जिसे यह टूल खोल सके।',
     errOldVideo: '“{name}” पुराने {format} फ़ॉर्मेट का वीडियो है। ब्राउज़र यह फ़ॉर्मेट नहीं खोल सकते, इसलिए यह टूल भी नहीं खोल सकता।',
+    errWindowsMedia: '“{name}” एक Windows Media फ़ाइल (WMV या WMA) है। ब्राउज़र यह फ़ॉर्मेट नहीं खोल सकते, इसलिए यह टूल भी नहीं खोल सकता।',
     errEmpty: '“{name}” खाली है (0 बाइट)।',
     errSize: '“{name}” {size} से बड़ी है।',
     errRead: '“{name}” पढ़ी नहीं जा सकी। फ़ाइल ख़राब हो सकती है।',

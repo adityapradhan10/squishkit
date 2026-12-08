@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useObjectUrl } from '../../components/BlobImage';
+import { AudioPlayer } from '../../components/AudioPlayer';
 import { KeyValues } from '../../components/KeyValues';
 import { formatMessage } from '../../i18n/format';
 import { formatNumber } from '../../lib/format';
@@ -75,13 +75,6 @@ function Stage(p: { input: InputFile; t: Messages; tag: string; loaded: Loaded |
   );
 }
 
-function Listen(p: { blob: Blob; label: string; noPreview: string }) {
-  const url = useObjectUrl(p.blob);
-  const [broken, setBroken] = useState(false);
-  if (broken) return <p className="field-hint">{p.noPreview}</p>;
-  return <div className="xa-audio">{url && <audio src={url} controls preload="metadata" aria-label={p.label} onError={() => setBroken(true)} />}</div>;
-}
-
 export default function ExtractAudio({ t, ui, targets }: ToolIslandProps<Messages>) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [target, setTarget] = useState<Target>('copy');
@@ -144,7 +137,7 @@ export default function ExtractAudio({ t, ui, targets }: ToolIslandProps<Message
         const code = extractErrorCode(err);
         return code && formatMessage(ui.tag, t.errors[code]);
       }}
-      preview={(_input, output) => <Listen blob={output.blob} label={t.resultLabel} noPreview={t.noPreview} />}
+      preview={(_input, output) => <AudioPlayer file={output.blob} label={t.resultLabel} noPreview={t.noPreview} />}
     />
   );
 }
