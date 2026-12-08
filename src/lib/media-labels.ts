@@ -1,6 +1,9 @@
 /** How media tools write codecs and bitrates. No media library is needed here, so pages can use it. */
 import { formatNumber } from './format';
 
+/** The video files these tools open, as people write them. */
+export const VIDEO_FORMATS = ['MP4', 'MOV', 'WebM', 'MKV'] as const;
+
 const CODEC_NAMES: Readonly<Record<string, string>> = {
   avc: 'H.264',
   hevc: 'H.265',
@@ -36,4 +39,10 @@ export function formatBitrate(kbps: number, tag: string): string {
     unitDisplay: 'short',
     maximumFractionDigits: mega ? 1 : 0,
   });
+}
+
+/** "1280 × 720": always width first, so it is kept left to right, and on one line. */
+export function formatDimensions(s: { readonly width: number; readonly height: number }, tag: string): string {
+  const [w, h] = [s.width, s.height].map((n) => formatNumber(n, tag, { useGrouping: false }));
+  return `\u2066${w}\u00a0×\u00a0${h}\u2069`;
 }

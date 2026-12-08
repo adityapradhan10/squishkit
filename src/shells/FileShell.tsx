@@ -22,11 +22,10 @@ import { formatMessage } from '../i18n/format';
 import { saveBlob } from '../lib/download';
 import { formatBytes, formatList, formatNumber, formatPercent } from '../lib/format';
 import type { SendTarget } from '../lib/registry';
-import { sniffFile } from '../lib/sniff';
 import { overPixelLimit } from '../lib/image/dimensions';
 import type { FileKind, Kind } from '../lib/tool';
 import type { ShellStrings } from '../lib/shell-strings';
-import { fileProblem, hasWork } from './file-check';
+import { checkFile, hasWork } from './file-check';
 import { useToolInput } from './useToolInput';
 
 export interface InputFile {
@@ -139,10 +138,9 @@ export function FileShell(props: FileShellProps) {
       const bad: string[] = [];
       const first: Status = p.mode === 'each' && p.auto === true ? 'waiting' : 'idle';
       for (const file of list) {
-        const kind = await sniffFile(file);
-        const problem = fileProblem(file.size, kind, p);
+        const { kind, problem, format } = await checkFile(file, p);
         if (problem) {
-          bad.push(formatMessage(ui.tag, ui.file[problem], { name: file.name, size: formatBytes(p.maxFileBytes, ui.tag) }));
+          bad.push(formatMessage(ui.tag, ui.file[problem], { name: file.name, format, size: formatBytes(p.maxFileBytes, ui.tag) }));
           continue;
         }
         added.push({ id: newId(), file, kind: kind!, status: first, progress: 0, outputs: [], error: null });

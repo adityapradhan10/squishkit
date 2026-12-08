@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { WorkerError } from '../../lib/worker-rpc';
+import { factsOf } from './facts';
+import en from './i18n/en';
 import { capsFor, compressError, outputName, scaled, totalBitrate, videoBitrate, type AudioInfo, type Probe, type VideoCodec } from './logic';
 import { capFor, nextRate, planFor, runKeyOf, type Plan, type Planned, type Settings } from './plan';
 
@@ -24,6 +26,14 @@ const plan = (p: Planned): Plan => {
   if (!p.plan) throw new Error(`no plan: ${p.problem}`);
   return p.plan;
 };
+
+describe('factsOf', () => {
+  it('lists the details, and says when there is no sound or an unknown codec', () => {
+    expect(Object.fromEntries(factsOf(en, 'en', phone()))).toMatchObject({ Size: '120 MB', Video: 'H.265', Audio: 'AAC', Bitrate: '16 Mb/s' });
+    expect(Object.fromEntries(factsOf(en, 'en', phone({ codec: null, audio: null })))).toMatchObject({ Video: 'Unknown', Audio: 'None' });
+    expect(Object.fromEntries(factsOf(en, 'en', phone({ audio: { ...aac, codec: null } })))).toMatchObject({ Audio: 'Unknown' });
+  });
+});
 
 describe('sizes', () => {
   it('caps the shorter side, keeps the shape and gives even sides', () => {

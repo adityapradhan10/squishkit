@@ -1,0 +1,8 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .cv-outcome, .cv-group { display: grid; gap: var(--space-2); min-inline-size: 0; }
+  .cv-outcome p, .cv-outcome p.err-msg, .cv-group p { margin: 0; }
+  .cv-outcome .cv-summary { font-size: var(--text-md); color: var(--sk-ink); }
+}

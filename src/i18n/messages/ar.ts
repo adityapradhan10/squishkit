@@ -116,6 +116,7 @@ export const ar = {
     removeAll: 'أزل الكل',
     progress: '{done} من {total}',
     errType: '«{name}» ليس نوع ملف تستطيع هذه الأداة فتحه.',
+    errOldVideo: '«{name}» فيديو بصيغة {format} القديمة. لا تستطيع المتصفحات فتح هذه الصيغة، لذا لا تستطيع هذه الأداة ذلك أيضًا.',
     errEmpty: '«{name}» فارغ (0 بايت).',
     errSize: 'حجم «{name}» أكبر من {size}.',
     errRead: 'تعذّرت قراءة «{name}». قد يكون الملف تالفًا.',

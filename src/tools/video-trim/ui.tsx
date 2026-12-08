@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { VideoPlayer } from '../../components/VideoPlayer';
 import { formatMessage } from '../../i18n/format';
 import { forFile } from '../../lib/for-file';
+import { VIDEO_FORMATS } from '../../lib/media-labels';
 import type { ToolIslandProps } from '../../lib/registry';
 import { formatTimecode } from '../../lib/timecode';
 import { useFileProbe } from '../../lib/use-file-probe';
@@ -72,7 +73,7 @@ export default function VideoTrim({ t, ui, targets }: ToolIslandProps<Messages>)
       mode="each"
       multiple={false}
       accept={manifest.accepts}
-      acceptLabels={['MP4', 'MOV', 'WebM', 'MKV']}
+      acceptLabels={VIDEO_FORMATS}
       maxFileBytes={manifest.maxFileBytes}
       addLabel={t.add}
       dropLabel={t.drop}

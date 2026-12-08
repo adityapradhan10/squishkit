@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { codecLabel, formatBitrate } from './media-labels';
+import { codecLabel, formatBitrate, formatDimensions } from './media-labels';
 
 describe('media labels', () => {
   it('writes codecs as people do', () => {
@@ -14,5 +14,8 @@ describe('media labels', () => {
     expect(formatBitrate(192, 'en')).toBe('192 kb/s');
     expect(formatBitrate(4250, 'es')).toContain('4,3');
     expect(formatBitrate(320, 'ar')).toContain('كيلوبت');
+  });
+  it('writes a picture’s size width first, whatever the direction', () => {
+    expect(formatDimensions({ width: 1920, height: 1080 }, 'en')).toBe('\u20661920\u00a0×\u00a01080\u2069');
   });
 });
