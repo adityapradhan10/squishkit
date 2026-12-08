@@ -181,6 +181,8 @@ export const en = {
     licensesTitle: 'Licenses',
     licensesBody: 'Our code is MIT-licensed. Third-party components keep their own licenses, listed in the licenses file shipped with the site.',
     licensesLink: 'Third-party licenses',
+    licensesLame: 'MP3 files are encoded with LAME, a free encoder under the LGPL (version 2 or later). It is used unmodified, ships as a separate file, and loads only when you choose MP3 output.',
+    licensesLameLink: 'LAME 3.100 source code',
     translationsTitle: 'Translations',
     translationsBody: 'English is the source language. The Hindi, Spanish, Arabic and Chinese text was machine-translated and hasn’t been reviewed by a native speaker yet. Corrections are very welcome.',
   },

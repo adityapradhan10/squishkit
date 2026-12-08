@@ -1,12 +1,13 @@
 import { useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { formatMessage } from '../../i18n/format';
+import { forFile } from '../../lib/for-file';
 import type { ToolIslandProps } from '../../lib/registry';
 import { formatTimecode } from '../../lib/timecode';
 import { useWorkerTask } from '../../lib/use-worker-task';
 import { createClient } from '../../lib/worker-rpc';
 import { FileShell, type InputFile } from '../../shells/FileShell';
 import type { Messages } from './i18n/en';
-import { effectiveMode, exactOf, forFile, keyframeQuery, MIME, outputName, runKeyOf, trimErrorCode, type Mode, type TrimErrorCode } from './logic';
+import { effectiveMode, exactOf, keyframeQuery, MIME, outputName, runKeyOf, trimErrorCode, type Mode, type TrimErrorCode } from './logic';
 import manifest from './manifest';
 import type { Probe } from './media';
 import { TrimPanel } from './panel';

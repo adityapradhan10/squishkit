@@ -17,7 +17,7 @@ import { join } from 'node:path';
 
 const ALLOWED = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', '0BSD', 'BlueOak-1.0.0', 'CC0-1.0', 'Zlib', 'Unlicense', 'Python-2.0']);
 /** MPL-2.0 packages shipped unmodified (file-level copyleft; docs/risks.md §1). */
-const MPL_OK = new Set<string>(['mediabunny']);
+const MPL_OK = new Set<string>(['mediabunny', '@mediabunny/mp3-encoder']);
 /** Copyleft packages that are build/test tooling only (never shipped), with the reason. */
 const TOOLING_OK: Record<string, string> = {
   '@img/sharp-libvips-linux-x64': 'Native image library used by Astro’s build-time image service; never shipped.',
@@ -86,7 +86,7 @@ function nestedLicenses(dir: string, depth = 0, rel = ''): { rel: string; text: 
   if (depth > 3) return [];
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     if (e.isDirectory()) return e.name === 'node_modules' ? [] : nestedLicenses(join(dir, e.name), depth + 1, `${rel}${e.name}/`);
-    return depth > 0 && /^licen[cs]e/i.test(e.name) && !/quickjs/i.test(e.name) ? [{ rel: `${rel}${e.name}`, text: readFileSync(join(dir, e.name), 'utf8').trim() }] : [];
+    return depth > 0 && /^(licen[cs]e|copying)/i.test(e.name) && !/quickjs/i.test(e.name) ? [{ rel: `${rel}${e.name}`, text: readFileSync(join(dir, e.name), 'utf8').trim() }] : [];
   });
 }
 
@@ -112,6 +112,8 @@ for (const p of shipped) {
 }
 // Packages whose compiled native code ships without its upstream license file.
 const UPSTREAM: Record<string, string> = {
+  '@mediabunny/mp3-encoder':
+    'Contains LAME 3.100 (LGPL-2.0-or-later; full text above), unmodified, compiled to WebAssembly with Emscripten 4.0.21 and inlined in the encoder’s JavaScript file, which this site serves as a file of its own and loads only when MP3 output is chosen. Source: https://sourceforge.net/projects/lame/files/lame/3.100/ (lame-3.100.tar.gz, SHA-256 ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e). The WebAssembly binary has SHA-256 8cdb32adfc0fbf02bf530e1510c26d8f461d00ab763b76aa04e9df8db8563f6f; the commands that build it are in the package README (https://github.com/Vanilagy/mediabunny/tree/main/packages/mp3-encoder). To use a modified LAME, rebuild it that way and replace the file. LAME asks to be acknowledged: https://lame.sourceforge.io/',
   '@jsquash/avif': 'Contains libavif (BSD-2-Clause, https://github.com/AOMediaCodec/libavif/blob/main/LICENSE) and libaom (BSD-2-Clause with the AOMedia Patent License 1.0, https://aomedia.org/license/).',
 };
 for (const [name, note] of Object.entries(UPSTREAM)) if (shippedNames.has(name)) parts.push(`[${name}: upstream code]`, note, '');

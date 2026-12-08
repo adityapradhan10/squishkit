@@ -29,7 +29,11 @@ const MARKERS: Record<string, { re: RegExp; allowed: string[] }> = {
   'exifr (worker only)': { re: /Unknown file format/, allowed: [] },
   'qrcode-generator': { re: /code length overflow/, allowed: ['qr-generate'] },
   'mediabunny (worker only)': { re: /No "moov" box found/, allowed: [] },
+  'LAME MP3 encoder (worker only, own file)': { re: /MP3 encoder worker failed to load or crashed/, allowed: [] },
 };
+
+/** Copyleft code that must ship as a file of its own (docs/risks.md §1a): no other marker may match its file. */
+const OWN_FILE = ['LAME MP3 encoder (worker only, own file)'];
 
 const STATIC = /\b(?:from|import)\s*(["'`])([^"'`\s]+\.m?js)\1/g;
 const DYNAMIC = /\bimport\(\s*(["'`])([^"'`\s]+\.m?js)\1\s*\)/g;
@@ -86,8 +90,19 @@ for (const page of pages(dist)) {
 }
 
 // A marker that matches nothing would make the isolation check pass vacuously.
-const allJs = readdirSync(join(dist, '_astro')).filter((f) => /\.m?js$/.test(f)).map((f) => read(join(dist, '_astro', f)));
+const jsFiles = readdirSync(join(dist, '_astro')).filter((f) => /\.m?js$/.test(f));
+const jsByFile = jsFiles.map((f) => [f, read(join(dist, '_astro', f))] as const);
+const allJs = jsByFile.map(([, src]) => src);
 for (const [lib, { re }] of Object.entries(MARKERS)) if (!allJs.some((src) => re.test(src))) problems.push(`marker for ${lib} matches no built file; update MARKERS`);
+
+/** The other markers that match `src`, for a file that holds `lib`. */
+const sharing = (lib: string, src: string) => Object.entries(MARKERS).filter(([other, m]) => other !== lib && m.re.test(src)).map(([other]) => other);
+for (const lib of OWN_FILE) {
+  for (const [file, src] of jsByFile.filter(([, s]) => MARKERS[lib]!.re.test(s))) {
+    const mixed = sharing(lib, src);
+    if (mixed.length) problems.push(`${lib} is merged into ${file} with ${mixed.join(', ')}; it must be a file of its own`);
+  }
+}
 
 for (const [rel, bytes] of rows.sort((a, b) => b[1] - a[1])) console.log(`${(bytes / 1024).toFixed(1).padStart(7)} kB gz  ${rel}`);
 if (problems.length) {

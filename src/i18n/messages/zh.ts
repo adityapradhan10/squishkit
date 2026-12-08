@@ -182,6 +182,8 @@ export const zh = {
     licensesTitle: '许可证',
     licensesBody: '我们的代码采用 MIT 许可证。第三方组件保留各自的许可证，列在随网站提供的许可证文件中。',
     licensesLink: '第三方许可证',
+    licensesLame: 'MP3 文件由 LAME 编码，这是一个采用 LGPL（第 2 版或更高版本）的免费编码器。它未经修改，以单独文件的形式提供，只有在你选择输出 MP3 时才会加载。',
+    licensesLameLink: 'LAME 3.100 源代码',
     translationsTitle: '翻译',
     translationsBody: '英语是源语言。印地语、西班牙语、阿拉伯语和中文文本均为机器翻译，尚未经过母语者审校。非常欢迎指正。',
   },

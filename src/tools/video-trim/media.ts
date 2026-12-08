@@ -25,7 +25,7 @@ import {
   type InputVideoTrack,
   type OutputFormat,
 } from 'mediabunny';
-import { ChunkFile } from '../../lib/chunk-file';
+import { ChunkFile, chunkWriter } from '../../lib/chunk-file';
 import { checkRange } from '../../lib/timecode';
 import { codecOrder, MIME, TrimError, type Container, type ExactSupport, type Mode } from './logic';
 
@@ -148,10 +148,9 @@ export async function trim(args: TrimArgs, onProgress: (fraction: number) => voi
   const start = args.mode === 'fast' ? await keyframeAt(args.key, args.file, args.start) : args.start;
   const end = Math.min(args.end, duration);
   const out = new ChunkFile();
-  const writable = new WritableStream<{ data: Uint8Array; position: number }>({ write: (c) => out.write(c.data, c.position) });
   const conversion = await Conversion.init({
     input,
-    output: new Output({ format: outputFormat[container](), target: new StreamTarget(writable, { chunked: true }) }),
+    output: new Output({ format: outputFormat[container](), target: new StreamTarget(chunkWriter(out), { chunked: true }) }),
     trim: { start, end },
     video: await videoOptions(video, container, args.mode),
     // Fast: copy or fail, never a silent re-encode. Exact: the picture is re-encoded; the sound is
