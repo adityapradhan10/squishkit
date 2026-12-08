@@ -84,6 +84,14 @@ export interface CallOptions {
   transfer?: Transferable[];
 }
 
+/**
+ * Two independent clients on the same worker module: cancelling a call in one (a read that is no
+ * longer needed, say) never stops a run in the other.
+ */
+export function createClients<A extends Api>(start: () => Worker) {
+  return [createClient<A>(start), createClient<A>(start)] as const;
+}
+
 export function createClient<A extends Api>(factory: () => Worker) {
   let worker: Worker | null = null;
   let seq = 0;

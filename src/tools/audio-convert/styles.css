@@ -1,0 +1,60 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .ac-stage,
+  .ac-group {
+    display: grid;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+  .ac-stage {
+    gap: var(--space-4);
+  }
+  .ac-stage h2 {
+    overflow-wrap: anywhere;
+  }
+  .ac-group:empty {
+    display: none;
+  }
+  .ac-group p,
+  .ac-file p {
+    margin: 0;
+  }
+  .ac-files {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--space-5);
+  }
+  .ac-file {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    min-inline-size: 0;
+  }
+  .ac-file + .ac-file {
+    border-block-start: 1px solid var(--sk-rule);
+  }
+  .ac-name {
+    font-weight: 600;
+    color: var(--sk-ink);
+    overflow-wrap: anywhere;
+  }
+  .ac-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    color: var(--sk-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ac-facts li {
+    unicode-bidi: isolate;
+  }
+  .ac-outcome {
+    font-size: var(--text-md);
+  }
+}

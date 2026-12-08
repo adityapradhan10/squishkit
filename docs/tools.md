@@ -1,6 +1,6 @@
 # Planned tools
 
-The roadmap: tools that are **planned but not built yet**, 349 in all. Tools that already exist
+The roadmap: tools that are **planned but not built yet**, 348 in all. Tools that already exist
 live in `src/tools/<id>/` and are listed on the site; they are not repeated here. Public counts
 always come from the generated registry, never from this file.
 
@@ -296,7 +296,7 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | wave-blob | Wave & Blob SVG Generator | own | S |  |
 | mesh-gradient | Mesh Gradient Generator | own WebGL → PNG/CSS | M |  |
 
-## Media (32)
+## Media (31)
 
 | id | Tool | Approach · library (license) | D | Notes |
 |---|---|---|---|---|
@@ -315,7 +315,6 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | screen-record | Screen & Webcam Recorder | getDisplayMedia/getUserMedia + MediaRecorder | M |  |
 | audio-record | Voice Recorder | MediaRecorder | S |  |
 | audio-trim | Trim Audio (fade in/out) | Web Audio decode + own WAV/FLAC/Opus encode | M |  |
-| audio-convert | Convert Audio (WAV, FLAC, Opus, AAC, MP3) | WebCodecs + own WAV + libflac.js (BSD/MIT) + LAME WASM (LGPL, approved ⚠L2) | M |  |
 | audio-merge | Join Audio Files | Web Audio + encoders | M |  |
 | audio-volume | Volume & Normalize (peak / LUFS) | own loudness meter (EBU R128) | M |  |
 | audio-speed | Change Speed & Pitch | own WSOLA (soundtouch is LGPL ⚠L5) | M |  |
@@ -447,13 +446,13 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | Text | 28 |
 | Utilities | 36 |
 | Design | 29 |
-| Media | 32 |
+| Media | 31 |
 | Data | 23 |
 | Privacy | 13 |
 | Social | 9 |
 | Business | 19 |
 | Files | 14 |
-| **Total** | **349** |
+| **Total** | **348** |
 
 ## Not separate tools
 

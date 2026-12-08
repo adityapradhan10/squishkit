@@ -41,7 +41,6 @@
   "src/lib/image/strip.ts#stripWebp": [26.3],
   "src/lib/pdf/images.ts#prepareImage": [110],
   "src/lib/pdf/viewer.ts#openForView": [20],
-  "src/lib/sniff.ts#sniffBytes": [16],
   "src/lib/text-patterns.ts#trimUrl": [16.3],
   "src/lib/use-worker-task.ts#(anonymous)": [20],
   "src/lib/use-worker-task.ts#useWorkerTask": [30],
