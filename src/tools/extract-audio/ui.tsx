@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useObjectUrl } from '../../components/BlobImage';
+import { KeyValues } from '../../components/KeyValues';
 import { formatMessage } from '../../i18n/format';
 import { formatNumber } from '../../lib/format';
 import { forFile } from '../../lib/for-file';
@@ -49,16 +50,7 @@ function Facts(p: { t: Messages; tag: string; track: TrackInfo }) {
     [t.length, formatTimecode(track.duration, tag)],
   ];
   if (track.language) rows.push([t.language, languageLabel(track.language, tag)]);
-  return (
-    <dl className="kv">
-      {rows.map(([name, value]) => (
-        <div key={name}>
-          <dt>{name}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return <KeyValues rows={rows} />;
 }
 
 function Stage(p: { input: InputFile; t: Messages; tag: string; loaded: Loaded | null; picked: number; error: string | null; onLoad: (l: Loaded) => void }) {

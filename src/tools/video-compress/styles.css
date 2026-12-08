@@ -1,0 +1,9 @@
+/* Styles for this tool only, loaded with its page. Values come from src/styles/tokens.css. */
+@layer properties, theme, base, components, utilities;
+
+@layer components {
+  .vc-stage { display: grid; gap: var(--space-4); min-inline-size: 0; }
+  .vc-outcome { display: grid; gap: var(--space-2); }
+  .vc-outcome p { margin: 0; }
+  .vc-estimate { font-size: var(--text-md); color: var(--sk-ink); }
+}

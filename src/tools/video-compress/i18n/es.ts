@@ -1,0 +1,58 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Comprimir vídeo',
+  short: 'Haz un vídeo MP4, MOV, WebM o MKV lo bastante pequeño para enviarlo, por calidad o al tamaño que elijas',
+  description:
+    'Reduce un vídeo para que quepa en un correo, un chat o un límite de subida. Elige una calidad o escribe el tamaño que necesitas, como 25 MB, y mira el resultado estimado antes de empezar. También puedes bajar la resolución o quitar el sonido. Tu vídeo nunca sale de tu dispositivo.',
+  keywords: 'comprimir vídeo reducir tamaño de vídeo vídeo más pequeño compresor de vídeo comprimir mp4 25mb discord correo whatsapp 1080p 720p 480p mov webm mkv compress video',
+  underTheHood:
+    'Mediabunny lee el vídeo en un worker en segundo plano, por partes, y el codificador WebCodecs de tu navegador recodifica la imagen. Se usa H.264 en un MP4 cuando el navegador puede crearlo, y si no, VP9, VP8 o AV1 en un WebM. La pista de sonido principal se copia cuando ya es pequeña. Si el resultado sale demasiado grande, el vídeo se codifica de nuevo con una tasa de bits menor, hasta tres veces en total.',
+  add: 'Añadir un vídeo',
+  drop: 'Suelta un vídeo aquí',
+  run: 'Comprimir',
+  loading: 'Leyendo el vídeo…',
+  noPreview: 'Tu navegador no puede reproducir este vídeo, así que no hay vista previa.',
+  size: 'Tamaño',
+  length: 'Duración',
+  resolution: 'Resolución',
+  video: 'Vídeo',
+  audio: 'Audio',
+  bitrate: 'Tasa de bits',
+  none: 'Ninguno',
+  unknown: 'Desconocido',
+  goal: 'Objetivo',
+  goals: { small: 'Archivo más pequeño', balanced: 'Equilibrado', high: 'Más calidad', target: 'Tamaño concreto' },
+  target: 'Tamaño máximo',
+  targetHint: 'El resultado es aproximado y apunta un poco por debajo de este tamaño.',
+  keepSize: 'Original',
+  sound: 'Sonido',
+  keepSound: 'Conservar',
+  removeSound: 'Quitar',
+  estimate: 'Tamaño estimado:',
+  about: 'unos {size}',
+  savedAs: 'Se guarda como {container} con vídeo {video} y sonido {audio}.',
+  savedAsSilent: 'Se guarda como {container} con vídeo {video} y sin sonido.',
+  webm: 'Este navegador no puede guardar este vídeo como MP4 H.264, así que será un WebM. Algunos dispositivos y aplicaciones antiguos no reproducen WebM.',
+  warnings: {
+    blurry: 'Son muy pocos datos para esta resolución, así que la imagen puede verse borrosa. Se verá mejor con una resolución menor o un tamaño mayor.',
+    notSmaller: 'Este vídeo ya está comprimido casi al máximo, así que el resultado puede no ser más pequeño. Lo que más ayuda es bajar la resolución.',
+  },
+  problems: {
+    noWebCodecs: 'Para comprimir hace falta WebCodecs, que este navegador no tiene. Prueba con una versión actual de Chrome, Edge, Firefox o Safari.',
+    noDecoder: 'Este navegador no puede decodificar el formato de este vídeo, así que no puede comprimirlo. Puede que otro navegador sí.',
+    noEncoder: 'Este navegador no puede codificar vídeo a esta resolución. Prueba una resolución menor u otro navegador.',
+    audio: 'Este navegador no puede convertir el sonido de este vídeo. Quita el sonido para comprimir la imagen o prueba otro navegador.',
+    already: 'Este vídeo ocupa {size}, ya está dentro de ese tamaño. Escribe uno menor.',
+    tooSmall: 'Este vídeo es demasiado largo para ese tamaño a esta resolución. Escribe un tamaño mayor, elige una resolución menor o quita el sonido.',
+  },
+  overTarget: 'Supera el tamaño pedido: el codificador de este navegador no pudo bajar más a esta resolución',
+  resultLabel: 'Vídeo comprimido',
+  errors: {
+    unreadable: 'Este archivo no se pudo leer como vídeo. Puede estar dañado o incompleto.',
+    noVideo: 'Este archivo no tiene pista de vídeo, así que no hay nada que comprimir.',
+    encode: 'La compresión falló en este navegador. Puede que el vídeo esté dañado o que el codificador no lo admita. Prueba una resolución menor u otro navegador.',
+    notSmaller: 'El resultado ocuparía {size}, no menos que tu vídeo, así que es mejor tu original. Prueba «Archivo más pequeño», una resolución menor o quitar el sonido.',
+  },
+} as const satisfies Messages;

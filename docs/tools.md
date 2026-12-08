@@ -1,6 +1,6 @@
 # Planned tools
 
-The roadmap: tools that are **planned but not built yet**, 351 in all. Tools that already exist
+The roadmap: tools that are **planned but not built yet**, 350 in all. Tools that already exist
 live in `src/tools/<id>/` and are listed on the site; they are not repeated here. Public counts
 always come from the generated registry, never from this file.
 
@@ -296,11 +296,10 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | wave-blob | Wave & Blob SVG Generator | own | S |  |
 | mesh-gradient | Mesh Gradient Generator | own WebGL → PNG/CSS | M |  |
 
-## Media (34)
+## Media (33)
 
 | id | Tool | Approach · library (license) | D | Notes |
 |---|---|---|---|---|
-| video-compress | Compress Video | WebCodecs + Mediabunny ⚠ codec support varies (L1) | L |  |
 | video-convert | Convert Video (MP4, WebM, MOV, MKV; no AVI/WMV/FLV) | WebCodecs + Mediabunny ⚠L1 | L |  |
 | video-to-gif | Video → GIF | Mediabunny decode + gifenc (MIT) | M | +images |
 | video-frames | Extract Frames & Thumbnails | Mediabunny + canvas | M | +images |
@@ -449,13 +448,13 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | Text | 28 |
 | Utilities | 36 |
 | Design | 29 |
-| Media | 34 |
+| Media | 33 |
 | Data | 23 |
 | Privacy | 13 |
 | Social | 9 |
 | Business | 19 |
 | Files | 14 |
-| **Total** | **351** |
+| **Total** | **350** |
 
 ## Not separate tools
 

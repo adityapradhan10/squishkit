@@ -1,0 +1,58 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: '压缩视频',
+  short: '把 MP4、MOV、WebM 或 MKV 视频压缩到便于发送的大小，可按画质或指定大小压缩',
+  description:
+    '缩小视频，让它符合邮件、聊天或上传的大小限制。选择画质，或输入需要的大小（例如 25 MB），开始前就能看到预计结果。你还可以降低分辨率或去掉声音。视频始终不会离开你的设备。',
+  keywords: '压缩视频 视频压缩 减小视频大小 缩小视频 视频压缩器 mp4压缩 25mb discord 邮件 whatsapp 微信 1080p 720p 480p mov webm mkv compress video',
+  underTheHood:
+    'Mediabunny 在后台 Worker 中分段读取视频，由浏览器自带的 WebCodecs 编码器重新编码画面。浏览器支持时使用 MP4 中的 H.264，否则使用 WebM 中的 VP9、VP8 或 AV1。主音轨本身已经很小时会直接复制。如果结果太大，会以更低的码率重新编码，总共最多三次。',
+  add: '添加视频',
+  drop: '把视频拖到这里',
+  run: '压缩',
+  loading: '正在读取视频…',
+  noPreview: '你的浏览器无法播放此视频，因此没有预览。',
+  size: '大小',
+  length: '时长',
+  resolution: '分辨率',
+  video: '视频',
+  audio: '音频',
+  bitrate: '码率',
+  none: '无',
+  unknown: '未知',
+  goal: '目标',
+  goals: { small: '文件更小', balanced: '均衡', high: '画质更高', target: '指定大小' },
+  target: '最大大小',
+  targetHint: '结果是近似值，会略低于这个大小。',
+  keepSize: '原始',
+  sound: '声音',
+  keepSound: '保留',
+  removeSound: '去掉',
+  estimate: '预计大小：',
+  about: '约 {size}',
+  savedAs: '保存为 {container}，视频为 {video}，声音为 {audio}。',
+  savedAsSilent: '保存为 {container}，视频为 {video}，没有声音。',
+  webm: '此浏览器无法将该视频保存为 H.264 MP4，因此会保存为 WebM。一些较旧的设备和应用无法播放 WebM。',
+  warnings: {
+    blurry: '对这个分辨率来说数据量很少，画面可能会模糊。降低分辨率或增大文件大小效果会更好。',
+    notSmaller: '该视频已经压缩得差不多了，结果可能不会更小。降低分辨率最有效。',
+  },
+  problems: {
+    noWebCodecs: '压缩需要 WebCodecs，而此浏览器不支持。请使用最新版的 Chrome、Edge、Firefox 或 Safari。',
+    noDecoder: '此浏览器无法解码该视频的格式，因此无法压缩。其他浏览器也许可以。',
+    noEncoder: '此浏览器无法以该分辨率编码视频。请尝试更低的分辨率或其他浏览器。',
+    audio: '此浏览器无法转换该视频的声音。请去掉声音以压缩画面，或尝试其他浏览器。',
+    already: '该视频为 {size}，已经在这个大小以内。请输入更小的值。',
+    tooSmall: '以该分辨率，这个视频太长，无法压缩到这个大小。请输入更大的值、选择更低的分辨率或去掉声音。',
+  },
+  overTarget: '超出指定大小：此浏览器的编码器在该分辨率下无法再压缩',
+  resultLabel: '压缩后的视频',
+  errors: {
+    unreadable: '无法将此文件作为视频读取。它可能已损坏或不完整。',
+    noVideo: '此文件没有视频轨道，因此没有可压缩的内容。',
+    encode: '在此浏览器中压缩失败。视频可能已损坏，或编码器无法处理它。请尝试更低的分辨率或其他浏览器。',
+    notSmaller: '结果会是 {size}，并不比你的视频小，所以原文件更好。请尝试“文件更小”、更低的分辨率或去掉声音。',
+  },
+} as const satisfies Messages;

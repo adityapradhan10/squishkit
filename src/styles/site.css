@@ -117,6 +117,7 @@
   .kv div { display: flex; justify-content: space-between; gap: var(--space-4); border-block-end: 1px solid var(--sk-rule); padding-block-end: var(--space-1-5); }
   .kv dt { color: var(--sk-muted); }
   .kv dd { margin: 0; font-weight: 600; color: var(--sk-ink); }
+  .kv-facts dd { text-align: end; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
   .flank { position: absolute; z-index: 0; inset-block-start: 2.5rem; }
   .flank-s { inset-inline-end: calc(100% + 1.5rem); inline-size: 11.5rem; }
   .flank-e { inset-inline-start: calc(100% + 1.5rem); inline-size: 11rem; display: grid; gap: var(--space-2); justify-items: start; }
