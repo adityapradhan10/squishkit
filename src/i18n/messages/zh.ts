@@ -115,6 +115,7 @@ export const zh = {
     removeAll: '全部移除',
     progress: '{done} / {total}',
     errType: '“{name}”不是此工具能打开的文件类型。',
+    errEmpty: '“{name}”是空文件（0 字节）。',
     errSize: '“{name}”超过了 {size}。',
     errRead: '无法读取“{name}”，文件可能已损坏。',
     errMemory: '浏览器内存不足。请尝试更少或更小的文件。',

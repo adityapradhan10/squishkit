@@ -26,6 +26,7 @@ import { sniffFile } from '../lib/sniff';
 import { overPixelLimit } from '../lib/image/dimensions';
 import type { FileKind, Kind } from '../lib/tool';
 import type { ShellStrings } from '../lib/shell-strings';
+import { fileProblem } from './file-check';
 import { useToolInput } from './useToolInput';
 
 export interface InputFile {
@@ -136,16 +137,13 @@ export function FileShell(props: FileShellProps) {
       const bad: string[] = [];
       const first: Status = p.mode === 'each' && p.auto === true ? 'waiting' : 'idle';
       for (const file of list) {
-        if (file.size > p.maxFileBytes) {
-          bad.push(formatMessage(ui.tag, ui.file.errSize, { name: file.name, size: formatBytes(p.maxFileBytes, ui.tag) }));
-          continue;
-        }
         const kind = await sniffFile(file);
-        if (!kind || !p.accept.includes(kind)) {
-          bad.push(formatMessage(ui.tag, ui.file.errType, { name: file.name }));
+        const problem = fileProblem(file.size, kind, p);
+        if (problem) {
+          bad.push(formatMessage(ui.tag, ui.file[problem], { name: file.name, size: formatBytes(p.maxFileBytes, ui.tag) }));
           continue;
         }
-        added.push({ id: newId(), file, kind, status: first, progress: 0, outputs: [], error: null });
+        added.push({ id: newId(), file, kind: kind!, status: first, progress: 0, outputs: [], error: null });
       }
       setRejected(bad);
       if (added.length) {

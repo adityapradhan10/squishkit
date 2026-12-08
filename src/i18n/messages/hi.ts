@@ -116,6 +116,7 @@ export const hi = {
     removeAll: 'सब हटाएँ',
     progress: '{total} में से {done}',
     errType: '“{name}” ऐसी फ़ाइल नहीं है जिसे यह टूल खोल सके।',
+    errEmpty: '“{name}” खाली है (0 बाइट)।',
     errSize: '“{name}” {size} से बड़ी है।',
     errRead: '“{name}” पढ़ी नहीं जा सकी। फ़ाइल ख़राब हो सकती है।',
     errMemory: 'आपके ब्राउज़र की मेमोरी भर गई। कम या छोटी फ़ाइलें आज़माएँ।',

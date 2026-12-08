@@ -98,11 +98,6 @@
       "count": 1
     }
   },
-  "src/scripts/dropsheet.ts": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "src/scripts/side-restore.js": {
     "complexity": {
       "count": 1

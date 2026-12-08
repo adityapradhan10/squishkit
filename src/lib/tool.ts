@@ -36,7 +36,11 @@ export type FileKind =
   | 'image/heic'
   | 'image/svg+xml'
   | 'application/pdf'
-  | 'application/zip';
+  | 'application/zip'
+  | 'video/mp4'
+  | 'video/quicktime'
+  | 'video/webm'
+  | 'video/x-matroska';
 export type TextKind = 'text' | 'json' | 'jwt';
 /** `*` in `accepts`: any file at all, known type or not (hashing, encryption, archiving). */
 export type AnyFile = '*';
@@ -48,6 +52,15 @@ const textKinds: ReadonlySet<Kind> = new Set<TextKind>(['text', 'json', 'jwt']);
 export function acceptsKind(accepts: readonly Kind[], kind: Kind | null): boolean {
   if (kind !== null && accepts.includes(kind)) return true;
   return accepts.includes('*') && (kind === null || !textKinds.has(kind));
+}
+
+/** The category whose tools are listed first for a dropped file of this kind (image tools for an image…). */
+export function kindFamily(kind: Kind | undefined): Category | null {
+  if (!kind) return null;
+  if (kind.startsWith('image/')) return 'images';
+  if (kind.startsWith('video/')) return 'media';
+  if (kind === 'application/pdf') return 'pdf';
+  return kind === 'application/zip' ? 'files' : 'text';
 }
 
 export interface ToolManifest {

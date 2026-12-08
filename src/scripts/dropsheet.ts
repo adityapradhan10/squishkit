@@ -3,7 +3,7 @@ import { formatMessage } from '../i18n/format';
 import { putHandoff, type HandoffItem } from '../lib/handoff';
 import type { SearchItem } from '../lib/search-index';
 import { sniffFile, sniffText } from '../lib/sniff';
-import { acceptsKind, type Kind } from '../lib/tool';
+import { acceptsKind, kindFamily, type Kind } from '../lib/tool';
 import { loadIndex, strings } from './strings';
 
 let dialog: HTMLDialogElement | null = null;
@@ -60,7 +60,7 @@ export async function openDropSheet(input: { files: File[] } | { text: string })
         })();
 
   // Tools from the file's own family first (image tools for images…), then general ones like Base64.
-  const family = !kinds[0] ? null : kinds[0].startsWith('image/') ? 'images' : kinds[0] === 'application/pdf' ? 'pdf' : kinds[0] === 'application/zip' ? 'files' : 'text';
+  const family = kindFamily(kinds[0]);
   // Any-file tools (hash, encrypt, zip) come last.
   const rank = (t: SearchItem) => (t.category === family ? 0 : t.accepts.includes('*') ? 2 : 1);
   matches.sort((a, b) => rank(a) - rank(b));

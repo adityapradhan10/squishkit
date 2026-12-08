@@ -116,6 +116,7 @@ export const es = {
     removeAll: 'Quitar todo',
     progress: '{done} de {total}',
     errType: '«{name}» no es un tipo de archivo que esta herramienta pueda abrir.',
+    errEmpty: '«{name}» está vacío (0 bytes).',
     errSize: '«{name}» ocupa más de {size}.',
     errRead: 'No se pudo leer «{name}». Puede que el archivo esté dañado.',
     errMemory: 'Tu navegador se quedó sin memoria. Prueba con menos archivos o más pequeños.',
