@@ -114,6 +114,7 @@ export const en = {
     removeAll: 'Remove all',
     progress: '{done} of {total}',
     errType: '“{name}” isn’t a file type this tool can open.',
+    errEmpty: '“{name}” is empty (0 bytes).',
     errSize: '“{name}” is larger than {size}.',
     errRead: 'Couldn’t read “{name}”. The file may be damaged.',
     errMemory: 'Your browser ran out of memory. Try fewer or smaller files.',

@@ -56,7 +56,7 @@
   "src/scripts/site.ts#keepThisPage": [20],
   "src/scripts/strings.ts#strings": [20],
   "src/scripts/toolsearch.ts#rank": [56],
-  "src/shells/FileShell.tsx#(anonymous)": [110, 90, 56],
+  "src/shells/FileShell.tsx#(anonymous)": [110, 56, 56],
   "src/shells/FileShell.tsx#drop": [42],
   "src/shells/FileShell.tsx#FileRow": [600],
   "src/shells/FileShell.tsx#FileShell": [5550],

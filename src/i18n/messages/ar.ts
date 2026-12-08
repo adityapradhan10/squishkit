@@ -116,6 +116,7 @@ export const ar = {
     removeAll: 'أزل الكل',
     progress: '{done} من {total}',
     errType: '«{name}» ليس نوع ملف تستطيع هذه الأداة فتحه.',
+    errEmpty: '«{name}» فارغ (0 بايت).',
     errSize: 'حجم «{name}» أكبر من {size}.',
     errRead: 'تعذّرت قراءة «{name}». قد يكون الملف تالفًا.',
     errMemory: 'نفدت ذاكرة متصفحك. جرّب ملفات أقل أو أصغر.',
