@@ -42,3 +42,8 @@ export class ChunkFile {
     this.end += data.length;
   }
 }
+
+/** A stream that writes what a muxer sends (bytes and where they go) into `file`. */
+export function chunkWriter(file: ChunkFile) {
+  return new WritableStream<{ data: Uint8Array; position: number }>({ write: (c) => file.write(c.data, c.position) });
+}

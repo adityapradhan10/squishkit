@@ -99,11 +99,6 @@ export function modeNotes(mode: Mode, exact: ExactSupport, cut: { start: number;
   return { note, off: exact === 'ok' ? null : exact };
 }
 
-/** `x` when it belongs to the file with this id (state left over from a replaced file doesn't). */
-export function forFile<T extends { readonly id: string }>(x: T | null | undefined, id: string | undefined): T | null {
-  return x && x.id === id ? x : null;
-}
-
 /** The keyframe lookup a fast cut needs (none for an exact cut, or before the file is read). */
 export function keyframeQuery(clip: { id: string; start: number } | null, file: Blob | undefined, mode: Mode) {
   return clip && file && mode === 'fast' ? { key: clip.id, file, at: clip.start } : null;

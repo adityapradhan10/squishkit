@@ -69,6 +69,12 @@ export const kindExt: Record<FileKind, string> = {
   'video/quicktime': 'mov',
   'video/webm': 'webm',
   'video/x-matroska': 'mkv',
+  'audio/mpeg': 'mp3',
+  'audio/wav': 'wav',
+  'audio/mp4': 'm4a',
+  'audio/ogg': 'ogg',
+  'audio/flac': 'flac',
+  'audio/x-matroska': 'mka',
 };
 
 export async function sniffFile(file: Blob): Promise<FileKind | null> {

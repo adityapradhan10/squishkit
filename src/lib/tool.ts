@@ -40,7 +40,13 @@ export type FileKind =
   | 'video/mp4'
   | 'video/quicktime'
   | 'video/webm'
-  | 'video/x-matroska';
+  | 'video/x-matroska'
+  | 'audio/mpeg'
+  | 'audio/wav'
+  | 'audio/mp4'
+  | 'audio/ogg'
+  | 'audio/flac'
+  | 'audio/x-matroska';
 export type TextKind = 'text' | 'json' | 'jwt';
 /** `*` in `accepts`: any file at all, known type or not (hashing, encryption, archiving). */
 export type AnyFile = '*';
@@ -58,7 +64,7 @@ export function acceptsKind(accepts: readonly Kind[], kind: Kind | null): boolea
 export function kindFamily(kind: Kind | undefined): Category | null {
   if (!kind) return null;
   if (kind.startsWith('image/')) return 'images';
-  if (kind.startsWith('video/')) return 'media';
+  if (kind.startsWith('video/') || kind.startsWith('audio/')) return 'media';
   if (kind === 'application/pdf') return 'pdf';
   return kind === 'application/zip' ? 'files' : 'text';
 }

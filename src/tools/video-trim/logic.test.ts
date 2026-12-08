@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { sniffBytes } from '../../lib/sniff';
 import { WorkerError } from '../../lib/worker-rpc';
 import manifest from './manifest';
-import { codecOrder, effectiveMode, exactOf, fastNote, forFile, fromSlider, keyframeQuery, modeNotes, outputName, runKeyOf, sliderStep, snapsEarlier, trimErrorCode } from './logic';
+import { codecOrder, effectiveMode, exactOf, fastNote, fromSlider, keyframeQuery, modeNotes, outputName, runKeyOf, sliderStep, snapsEarlier, trimErrorCode } from './logic';
 
 const fixture = (name: string) => new Uint8Array(readFileSync(new URL(`./fixtures/${name}`, import.meta.url)));
 
@@ -96,13 +96,6 @@ describe('modeNotes', () => {
 });
 
 describe('state helpers', () => {
-  it('keeps state only for its own file', () => {
-    const c = { id: 'f1', start: 1 };
-    expect(forFile(c, 'f1')).toBe(c);
-    expect(forFile(c, 'f2')).toBeNull();
-    expect(forFile(null, 'f1')).toBeNull();
-    expect(forFile(c, undefined)).toBeNull();
-  });
   it('asks for a keyframe only for a fast cut of a read file', () => {
     const file = new Blob(['x']);
     expect(keyframeQuery({ id: 'f1', start: 2 }, file, 'fast')).toEqual({ key: 'f1', file, at: 2 });
