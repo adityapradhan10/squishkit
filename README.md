@@ -2,7 +2,7 @@
 
 Free, open-source tools for images, PDFs, text, code, data and everyday tasks. Everything runs in your browser, so your files never leave your device.
 
-**[squishkit.site](https://squishkit.site)** · 53 tools · 5 languages · MIT licensed
+**[squishkit.site](https://squishkit.site)** · 54 tools · 5 languages · MIT licensed
 
 ## Your files stay on your device
 
@@ -86,6 +86,7 @@ that tool's code.
 
 - [Extract audio from video](https://squishkit.site/en/extract-audio/): Save the sound of an MP4, MOV, WebM or MKV video as its own file, unchanged or as MP3, WAV, AAC or Opus
 - [Compress video](https://squishkit.site/en/video-compress/): Make an MP4, MOV, WebM or MKV video small enough to send, by quality or to a size you choose
+- [Convert video](https://squishkit.site/en/video-convert/): Turn a MOV, MKV, WebM or MP4 video into MP4, WebM, MOV or MKV, without quality loss where possible
 - [Trim video](https://squishkit.site/en/video-trim/): Cut a clip out of an MP4, MOV, WebM or MKV video, fast or to the exact frame
 
 ### Data
@@ -109,7 +110,7 @@ that tool's code.
 - [Margin & markup calculator](https://squishkit.site/en/margin/): Profit margin, markup and selling price from cost
 - [VAT, GST & sales tax calculator](https://squishkit.site/en/vat/): Add tax to a price or take it out, at the rate you enter
 
-350 more tools are planned; see [docs/tools.md](docs/tools.md). Ideas and help are
+349 more tools are planned; see [docs/tools.md](docs/tools.md). Ideas and help are
 welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Languages
