@@ -24,13 +24,23 @@ describe('sniffBytes', () => {
     ['application/zip', bytes([0x50, 0x4b, 0x03, 0x04])],
     ['image/svg+xml', bytes('<?xml version="1.0"?>\n<!-- c -->\n<svg xmlns="x">')],
     ['image/svg+xml', bytes('<svg viewBox="0 0 1 1"></svg>')],
+    ['video/mp4', ftyp('isom', 'iso2', 'avc1', 'mp41')],
+    ['video/mp4', ftyp('mp42', 'isom')],
+    ['video/quicktime', ftyp('qt  ', 'qt  ')],
+    ['video/quicktime', bytes([0, 0, 0, 8], 'wide')],
+    ['video/webm', bytes([0x1a, 0x45, 0xdf, 0xa3, 0x9f, 0x42, 0x86, 0x81, 0x01, 0x42, 0x82, 0x84], 'webm')],
+    ['video/x-matroska', bytes([0x1a, 0x45, 0xdf, 0xa3, 0xa3, 0x42, 0x86, 0x81, 0x01, 0x42, 0x82, 0x88], 'matroska')],
   ] as const)('detects %s', (kind, b) => {
     expect(sniffBytes(b)).toBe(kind);
   });
   it('ignores the file name and returns null for unknown data', () => {
     expect(sniffBytes(bytes('hello world'))).toBeNull();
     expect(sniffBytes(new Uint8Array())).toBeNull();
-    expect(sniffBytes(ftyp('isom', 'mp41'))).toBeNull();
+    // Audio-only and still-image ISO files are not videos.
+    expect(sniffBytes(ftyp('M4A ', 'isom'))).toBeNull();
+    expect(sniffBytes(ftyp('mif1', 'miaf'))).toBeNull();
+    // An EBML file that is neither WebM nor Matroska.
+    expect(sniffBytes(bytes([0x1a, 0x45, 0xdf, 0xa3, 0x80]))).toBeNull();
   });
 });
 

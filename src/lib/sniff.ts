@@ -7,6 +7,29 @@ const ascii = (b: Uint8Array, at: number, len: number) => String.fromCharCode(..
 const startsWith = (b: Uint8Array, sig: readonly number[], at = 0) => sig.every((v, i) => b[at + i] === v);
 
 const HEIF_BRANDS = new Set(['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs']);
+/** ISO media brands that are not video: still images (HEIF) and audio-only files (M4A and friends). */
+const NOT_VIDEO_BRANDS = new Set(['mif1', 'msf1', 'M4A ', 'M4B ', 'M4P ', 'F4A ', 'F4B ']);
+const OLD_QT_BOXES = new Set(['moov', 'mdat', 'wide']);
+const EBML = [0x1a, 0x45, 0xdf, 0xa3];
+
+/** An ISO base media file (it starts with an ftyp box): AVIF, HEIC, MP4 or QuickTime. */
+function isoKind(b: Uint8Array): FileKind | null {
+  const size = b.length >= 4 ? new DataView(b.buffer, b.byteOffset, b.length).getUint32(0) : 0;
+  const major = ascii(b, 8, 4);
+  const brands = [major];
+  for (let i = 16; i + 4 <= Math.min(size, b.length); i += 4) brands.push(ascii(b, i, 4));
+  if (brands.some((x) => x === 'avif' || x === 'avis')) return 'image/avif';
+  if (brands.some((x) => HEIF_BRANDS.has(x))) return 'image/heic';
+  if (major === 'qt  ') return 'video/quicktime';
+  return NOT_VIDEO_BRANDS.has(major) ? null : 'video/mp4';
+}
+
+/** A Matroska file: its EBML header names the flavour (WebM is a subset of Matroska). */
+function ebmlKind(b: Uint8Array): FileKind | null {
+  const head = ascii(b, 0, 64);
+  if (head.includes('webm')) return 'video/webm';
+  return head.includes('matroska') ? 'video/x-matroska' : null;
+}
 
 /**
  * Detects a file's real type from its first bytes. File names and browser-reported MIME types are
@@ -17,14 +40,10 @@ export function sniffBytes(b: Uint8Array): FileKind | null {
   if (startsWith(b, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return 'image/png';
   if (ascii(b, 0, 6) === 'GIF87a' || ascii(b, 0, 6) === 'GIF89a') return 'image/gif';
   if (ascii(b, 0, 4) === 'RIFF' && ascii(b, 8, 4) === 'WEBP') return 'image/webp';
-  if (ascii(b, 4, 4) === 'ftyp') {
-    const size = ((b[0] ?? 0) << 24) | ((b[1] ?? 0) << 16) | ((b[2] ?? 0) << 8) | (b[3] ?? 0);
-    const brands = [ascii(b, 8, 4)];
-    for (let i = 16; i + 4 <= Math.min(size, b.length); i += 4) brands.push(ascii(b, i, 4));
-    if (brands.includes('avif') || brands.includes('avis')) return 'image/avif';
-    if (brands.some((x) => HEIF_BRANDS.has(x))) return 'image/heic';
-    return null;
-  }
+  if (ascii(b, 4, 4) === 'ftyp') return isoKind(b);
+  // QuickTime files from before the ftyp box start straight with one of these.
+  if (OLD_QT_BOXES.has(ascii(b, 4, 4))) return 'video/quicktime';
+  if (startsWith(b, EBML)) return ebmlKind(b);
   if (ascii(b, 0, 2) === 'BM' && b.length >= 14) return 'image/bmp';
   if (startsWith(b, [0x50, 0x4b, 0x03, 0x04]) || startsWith(b, [0x50, 0x4b, 0x05, 0x06])) return 'application/zip';
   const head = new TextDecoder('utf-8', { fatal: false }).decode(b.subarray(0, SNIFF_BYTES));
@@ -46,6 +65,10 @@ export const kindExt: Record<FileKind, string> = {
   'image/svg+xml': 'svg',
   'application/pdf': 'pdf',
   'application/zip': 'zip',
+  'video/mp4': 'mp4',
+  'video/quicktime': 'mov',
+  'video/webm': 'webm',
+  'video/x-matroska': 'mkv',
 };
 
 export async function sniffFile(file: Blob): Promise<FileKind | null> {
