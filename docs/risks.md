@@ -28,7 +28,7 @@ other GPL/AGPL/LGPL/EPL package.
 | Component | License | Used by | How it ships |
 |---|---|---|---|
 | libheif (+ libde265 decoder) | LGPL-3.0 | HEIC tools | Own WASM file, loaded only on HEIC tool pages |
-| LAME MP3 encoder (via `@mediabunny/mp3-encoder` 1.66.5, MPL-2.0) | LGPL-2.0+ | MP3 output in audio/video tools (`extract-audio`) | Own file (a chunk of its own, WASM inlined), loaded only when MP3 output is chosen and the browser has no MP3 encoder |
+| LAME MP3 encoder (via `@mediabunny/mp3-encoder` 1.66.5, MPL-2.0) | LGPL-2.0+ | MP3 output in audio/video tools (`extract-audio`) | Own file (a chunk of its own, WASM inlined), loaded only when MP3 output is chosen (used even where the browser has its own MP3 encoder) |
 | Graphviz (via @viz-js/viz) | EPL-1.0 | `graphviz` | Own chunk, loaded only on that tool's page |
 
 Obligations we meet for each:
