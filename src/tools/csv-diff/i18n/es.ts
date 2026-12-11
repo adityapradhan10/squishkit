@@ -1,0 +1,45 @@
+import type { Messages } from './en';
+
+/** Machine-translated. */
+export default {
+  title: 'Comparar dos archivos CSV',
+  short: 'Empareja filas por una clave y detecta registros añadidos, eliminados o modificados',
+  description:
+    'Compara dos archivos CSV mediante una columna clave compartida, como el ID de un pedido. Consulta qué registros y columnas se añadieron o eliminaron y qué celdas cambiaron, desde tu navegador.',
+  keywords: 'diferencias CSV, comparar CSV, reconciliar exportaciones, diferencias en filas, celdas modificadas, clave primaria',
+  underTheHood:
+    'Cada archivo necesita encabezados y una clave única y no vacía. Los encabezados se emparejan por nombre tras quitar espacios en los extremos, por lo que el orden de filas y columnas no importa. Las claves y los valores se comparan como texto exacto. Las columnas añadidas o eliminadas se muestran por separado. Para las filas emparejadas solo se comparan las columnas presentes en ambos archivos. Los totales abarcan toda la comparación. La vista previa acorta los valores largos y las listas extensas.',
+  original: 'CSV original',
+  updated: 'CSV actualizado',
+  placeholder: 'Pega el CSV o elige un archivo…',
+  results: 'Resultados de la comparación',
+  enterBoth: 'Añade los dos CSV con una fila de encabezados para compararlos.',
+  keyColumn: 'Emparejar filas por',
+  keyHint: 'Elige una columna que identifique cada fila de forma única en ambos archivos.',
+  selectKey: 'Elige una columna clave',
+  noCommon: 'Estos archivos no tienen nombres de columna en común.',
+  failed: 'No se pudo completar la comparación. Prueba con archivos más pequeños.',
+  cancelled: 'Comparación cancelada.',
+  retry: 'Reanudar comparación',
+  added: 'Filas añadidas',
+  removed: 'Filas eliminadas',
+  changed: 'Filas modificadas',
+  unchanged: 'Filas sin cambios',
+  columnsAdded: 'Columnas añadidas',
+  columnsRemoved: 'Columnas eliminadas',
+  stat: '{label}: {count}',
+  before: 'Antes:',
+  after: 'Después:',
+  blank: '(celda vacía)',
+  omitted: '{count} más sin mostrar',
+  errors: {
+    size: '{file} supera el límite de {limit} MB.',
+    header: '{file} no tiene fila de encabezados.',
+    blankHeader: '{file} tiene un encabezado vacío en la columna {column}.',
+    duplicateHeader: '{file} repite un encabezado en la columna {column}.',
+    quotes: '{file} contiene comillas incorrectas cerca de la fila {row} del CSV.',
+    fieldCount: '{file} tiene un número incorrecto de campos en la fila {row} del CSV.',
+    blankKey: '{file} contiene una clave vacía en el registro {row}.',
+    duplicateKey: '{file} repite una clave en el registro {row}. Elige una clave única o corrige el archivo.',
+  },
+} as const satisfies Messages;

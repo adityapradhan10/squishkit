@@ -1,0 +1,15 @@
+@layer components {
+  .csv-diff {
+    overflow-wrap: anywhere;
+  }
+  .csv-diff-list {
+    list-style-type: disc;
+    padding-inline-start: var(--space-5);
+  }
+  .csv-diff-values {
+    margin-inline-start: var(--space-3);
+  }
+  .csv-diff-values dd {
+    white-space: pre-wrap;
+  }
+}

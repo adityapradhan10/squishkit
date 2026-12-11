@@ -20,9 +20,39 @@ export interface ParsedCsv {
 
 export const MAX_WARNINGS = 20;
 
-/** Parses CSV text; blank lines are skipped. `header` decides which row sets the expected width. */
-export function parseCsv(text: string, delimiter: Delimiter, header: boolean): ParsedCsv {
-  const parsed = Papa.parse<string[]>(text, { delimiter: delimiter === 'auto' ? '' : delimiter, skipEmptyLines: 'greedy' });
+type HeaderMode = boolean | 'preserveBlankRecords';
+
+function isBlankLine(input: string, start: number, { cursor, linebreak }: Papa.ParseMeta): boolean {
+  return cursor === start || (cursor - start === linebreak.length && input.startsWith(linebreak, start));
+}
+
+/** Retains explicit records (including `""`) and uses Papa's cursor to skip only empty lines. */
+function parseExplicitRecords(text: string, delimiter: string): Papa.ParseResult<string[]> {
+  const preview = Papa.parse<string[]>(text, { delimiter, preview: 10, skipEmptyLines: true });
+  const input = text.replace(/^\uFEFF/u, ''); // Papa removes the BOM before counting offsets.
+  const data: string[][] = [];
+  const errors = preview.errors.filter((error) => error.code === 'UndetectableDelimiter');
+  let start = 0;
+  Papa.parse<string[]>(text, {
+    delimiter: preview.meta.delimiter,
+    step({ data: row, errors: currentErrors, meta }) {
+      for (const error of currentErrors.slice(0, MAX_WARNINGS - errors.length)) errors.push({ ...error, row: data.length });
+      if (!isBlankLine(input, start, meta)) data.push(row);
+      start = meta.cursor;
+    },
+  });
+  return { data, errors, meta: preview.meta };
+}
+
+function readRecords(text: string, delimiter: string, header: HeaderMode): Papa.ParseResult<string[]> {
+  return header === 'preserveBlankRecords'
+    ? parseExplicitRecords(text, delimiter)
+    : Papa.parse<string[]>(text, { delimiter, skipEmptyLines: 'greedy' });
+}
+
+/** Parses CSV text. Header mode uses the first row for width and can retain records such as `,,`. */
+export function parseCsv(text: string, delimiter: Delimiter, header: HeaderMode): ParsedCsv {
+  const parsed = readRecords(text, delimiter === 'auto' ? '' : delimiter, header);
   const rows = parsed.data;
   const warnings: CsvWarning[] = [];
   for (const e of parsed.errors) {
