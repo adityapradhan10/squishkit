@@ -2,7 +2,7 @@
 
 Free, open-source tools for images, PDFs, text, code, data and everyday tasks. Everything runs in your browser, so your files never leave your device.
 
-**[squishkit.site](https://squishkit.site)** · 50 tools · 5 languages · MIT licensed
+**[squishkit.site](https://squishkit.site)** · 51 tools · 5 languages · MIT licensed
 
 ## Your files stay on your device
 
@@ -84,6 +84,7 @@ that tool's code.
 
 ### Data
 
+- [Compare two CSVs](https://squishkit.site/en/csv-diff/): Match rows by a key and find added, removed and changed records
 - [CSV ⇄ JSON converter](https://squishkit.site/en/csv-json/): Turn CSV into JSON and JSON into CSV, with nested objects flattened and rebuilt
 - [CSV to SQL converter](https://squishkit.site/en/csv-sql/): Turn a CSV file into CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite or SQL Server
 
@@ -103,7 +104,7 @@ that tool's code.
 - [Margin & markup calculator](https://squishkit.site/en/margin/): Profit margin, markup and selling price from cost
 - [VAT, GST & sales tax calculator](https://squishkit.site/en/vat/): Add tax to a price or take it out, at the rate you enter
 
-353 more tools are planned; see [docs/tools.md](docs/tools.md). Ideas and help are
+352 more tools are planned; see [docs/tools.md](docs/tools.md). Ideas and help are
 welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Languages

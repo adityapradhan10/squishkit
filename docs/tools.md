@@ -1,6 +1,6 @@
 # Planned tools
 
-The roadmap: tools that are **planned but not built yet**, 353 in all. Tools that already exist
+The roadmap: tools that are **planned but not built yet**, 352 in all. Tools that already exist
 live in `src/tools/<id>/` and are listed on the site; they are not repeated here. Public counts
 always come from the generated registry, never from this file.
 
@@ -337,7 +337,7 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | subtitle-edit | Subtitle Editor (shift, sync, edit) | own | M | +text |
 | speech-to-text | Speech to Text (on-device Whisper) | @huggingface/transformers (Apache-2.0) + whisper-tiny/base (MIT) ⚠ large download | XL | +text |
 
-## Data (23)
+## Data (22)
 
 | id | Tool | Approach · library (license) | D | Notes |
 |---|---|---|---|---|
@@ -357,7 +357,6 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | xml-csv | XML → CSV | fast-xml-parser (MIT) | S |  |
 | parquet-view | Parquet Viewer → CSV | hyparquet (MIT) | M |  |
 | mock-data | Mock Data Generator (CSV/JSON/SQL) | @faker-js/faker (MIT), locale-aware | M | +developer |
-| csv-diff | Compare Two CSVs | own keyed diff | M |  |
 | geo-view | GeoJSON / GPX / KML Viewer & Converter | @tmcw/togeojson (BSD-2); no basemap ⚠ | M |  |
 | html-table-csv | HTML Table → CSV | native DOMParser | S |  |
 | ics-view | Calendar (.ics) Viewer & Converter | ical.js (MPL-2.0) | S |  |
@@ -452,12 +451,12 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | Utilities | 36 |
 | Design | 29 |
 | Media | 36 |
-| Data | 23 |
+| Data | 22 |
 | Privacy | 13 |
 | Social | 9 |
 | Business | 19 |
 | Files | 14 |
-| **Total** | **353** |
+| **Total** | **352** |
 
 ## Not separate tools
 

@@ -8,11 +8,10 @@ import { maxOf } from './array';
 
 export * from './csv-options';
 
-
 export interface ParsedCsv {
   readonly rows: string[][];
   readonly delimiter: string;
-  /** At most MAX_WARNINGS, rows numbered from 1 as a spreadsheet shows them. */
+  /** At most MAX_WARNINGS, rows numbered from 1 as a spreadsheet shows them (lines with `preserveBlankRecords`). */
   readonly warnings: CsvWarning[];
   /** Cells in the first row (with a header) or the widest row (without). */
   readonly width: number;
@@ -20,21 +19,80 @@ export interface ParsedCsv {
 
 export const MAX_WARNINGS = 20;
 
-/** Parses CSV text; blank lines are skipped. `header` decides which row sets the expected width. */
-export function parseCsv(text: string, delimiter: Delimiter, header: boolean): ParsedCsv {
-  const parsed = Papa.parse<string[]>(text, { delimiter: delimiter === 'auto' ? '' : delimiter, skipEmptyLines: 'greedy' });
+type HeaderMode = boolean | 'preserveBlankRecords';
+
+/**
+ * A physical line holding nothing but spaces or tabs (other than the delimiter), as
+ * `skipEmptyLines: 'greedy'` would drop. Records such as `""`, `,,` or a TSV line of tabs are kept.
+ */
+function isBlankLine(input: string, start: number, { cursor, linebreak, delimiter }: Papa.ParseMeta): boolean {
+  const end = input.startsWith(linebreak, cursor - linebreak.length) ? cursor - linebreak.length : cursor;
+  const line = input.slice(start, Math.max(start, end));
+  return /^[ \t]*$/u.test(line) && !line.includes(delimiter);
+}
+
+function countLines(text: string, linebreak: string): number {
+  const mark = linebreak === '\r' ? '\r' : '\n';
+  let count = 0;
+  for (let at = text.indexOf(mark); at !== -1; at = text.indexOf(mark, at + 1)) count++;
+  return count;
+}
+
+interface Records {
+  readonly parsed: Papa.ParseResult<string[]>;
+  /** The physical line (from 1) each record starts on, when blank lines were skipped. */
+  readonly lines?: readonly number[];
+}
+
+/** Retains explicit records (including `""`) and uses Papa's cursor to skip only blank lines. */
+function parseExplicitRecords(text: string, delimiter: string): Records {
+  const preview = Papa.parse<string[]>(text, { delimiter, preview: 10, skipEmptyLines: true });
+  const input = text.replace(/^\uFEFF/u, ''); // Papa removes the BOM before counting offsets.
+  const data: string[][] = [];
+  const lines: number[] = [];
+  const errors = preview.errors.filter((error) => error.code === 'UndetectableDelimiter');
+  let start = 0;
+  let line = 1;
+  Papa.parse<string[]>(text, {
+    delimiter: preview.meta.delimiter,
+    step({ data: row, errors: currentErrors, meta }) {
+      for (const error of currentErrors.slice(0, MAX_WARNINGS - errors.length)) errors.push({ ...error, row: data.length });
+      if (!isBlankLine(input, start, meta)) {
+        data.push(row);
+        lines.push(line);
+      }
+      line += countLines(input.slice(start, meta.cursor), meta.linebreak);
+      start = meta.cursor;
+    },
+  });
+  return { parsed: { data, errors, meta: preview.meta }, lines };
+}
+
+function readRecords(text: string, delimiter: string, header: HeaderMode): Records {
+  return header === 'preserveBlankRecords'
+    ? parseExplicitRecords(text, delimiter)
+    : { parsed: Papa.parse<string[]>(text, { delimiter, skipEmptyLines: 'greedy' }) };
+}
+
+/**
+ * Parses CSV text. Header mode uses the first row for width. `preserveBlankRecords` also retains
+ * records such as `,,` and numbers warnings by the physical line the record starts on.
+ */
+export function parseCsv(text: string, delimiter: Delimiter, header: HeaderMode): ParsedCsv {
+  const { parsed, lines } = readRecords(text, delimiter === 'auto' ? '' : delimiter, header);
+  const rowNumber = (index: number) => lines?.[index] ?? index + 1;
   const rows = parsed.data;
   const warnings: CsvWarning[] = [];
   for (const e of parsed.errors) {
     if (warnings.length >= MAX_WARNINGS) break;
     if (e.code === 'UndetectableDelimiter') {
       if (!rows.some((r) => r.length > 1)) warnings.push({ code: 'delimiter' });
-    } else if (e.code === 'MissingQuotes' || e.code === 'InvalidQuotes') warnings.push({ code: 'quotes', row: (e.row ?? 0) + 1 });
+    } else if (e.code === 'MissingQuotes' || e.code === 'InvalidQuotes') warnings.push({ code: 'quotes', row: rowNumber(e.row ?? 0) });
   }
   const width = !rows.length ? 0 : header ? rows[0]!.length : maxOf(rows, (r) => r.length);
   for (const [i, r] of rows.entries()) {
     if (warnings.length >= MAX_WARNINGS) break;
-    if (i > 0 && r.length !== width) warnings.push({ code: 'fieldCount', row: i + 1, expected: width, found: r.length });
+    if (i > 0 && r.length !== width) warnings.push({ code: 'fieldCount', row: rowNumber(i), expected: width, found: r.length });
   }
   return { rows, delimiter: parsed.meta.delimiter, warnings, width };
 }

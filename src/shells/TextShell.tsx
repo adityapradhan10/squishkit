@@ -10,6 +10,7 @@ import { Button, FileTrigger } from 'react-aria-components';
 import { Icon } from '../components/Icon';
 import { PanelSection, Workspace } from '../components/Workspace';
 import { formatMessage } from '../i18n/format';
+import { formatBytes } from '../lib/format';
 import type { ShellStrings } from '../lib/shell-strings';
 import { useToolInput } from './useToolInput';
 
@@ -21,6 +22,8 @@ export interface TextInputSpec {
   /** e.g. "application/json,.json,.txt" */
   readonly accept?: string;
   readonly rows?: number;
+  /** Files larger than this are refused before they are read. Default and upper bound: 50 MB. */
+  readonly maxBytes?: number;
 }
 
 export interface TextShellProps {
@@ -36,6 +39,12 @@ export interface TextShellProps {
 }
 
 const MAX_TEXT_BYTES = 50_000_000;
+
+/** The size limit a file of `size` bytes exceeds for this input, or null when it fits. */
+function exceededLimit(size: number, spec?: TextInputSpec): number | null {
+  const max = Math.min(spec?.maxBytes ?? MAX_TEXT_BYTES, MAX_TEXT_BYTES);
+  return size > max ? max : null;
+}
 
 /** Characters as people count them (code points: an emoji is one, not two UTF-16 units). */
 function codePoints(s: string): number {
@@ -72,8 +81,9 @@ export function TextShell({ ui, inputs, options, children, outputLabel, onFile }
       setError(null);
       return;
     }
-    if (file.size > MAX_TEXT_BYTES) {
-      setError(formatMessage(ui.tag, ui.file.errSize, { name: file.name, size: '50 MB' }));
+    const limit = exceededLimit(file.size, inputs[i]);
+    if (limit !== null) {
+      setError(formatMessage(ui.tag, ui.file.errSize, { name: file.name, size: formatBytes(limit, ui.tag) }));
       return;
     }
     try {
