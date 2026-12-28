@@ -1,6 +1,6 @@
 # Planned tools
 
-The roadmap: tools that are **planned but not built yet**, 352 in all. Tools that already exist
+The roadmap: tools that are **planned but not built yet**, 351 in all. Tools that already exist
 live in `src/tools/<id>/` and are listed on the site; they are not repeated here. Public counts
 always come from the generated registry, never from this file.
 
@@ -27,7 +27,7 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 
 ---
 
-## Developer (73)
+## Developer (72)
 
 | id | Tool | Approach · library (license) | D | Notes |
 |---|---|---|---|---|
@@ -43,7 +43,6 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | jq | jq Playground | jq-web (ISC; jq MIT) WASM | M |  |
 | json-repair | JSON Repair | jsonrepair (ISC) | S |  |
 | json-viewer | JSON Tree Viewer (large files) | own virtualized tree, worker parse | M | +data |
-| xml-format | XML Formatter & Validator | native DOMParser + own printer | S |  |
 | xpath | XPath Tester | native `document.evaluate` | S |  |
 | html-format | HTML Formatter | prettier standalone (MIT) | M |  |
 | css-format | CSS Beautify & Minify | prettier (MIT) + csso (MIT) | S | +design |
@@ -444,7 +443,7 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 
 | Category | Planned |
 |---|---|
-| Developer | 73 |
+| Developer | 72 |
 | Images | 40 |
 | PDF | 33 |
 | Text | 28 |
@@ -456,7 +455,7 @@ culori (MIT); uPlot (MIT); SheetJS CE (Apache-2.0, vendored tarball); ORT = onnx
 | Social | 9 |
 | Business | 19 |
 | Files | 14 |
-| **Total** | **352** |
+| **Total** | **351** |
 
 ## Not separate tools
 

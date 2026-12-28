@@ -2,7 +2,7 @@
 
 Free, open-source tools for images, PDFs, text, code, data and everyday tasks. Everything runs in your browser, so your files never leave your device.
 
-**[squishkit.site](https://squishkit.site)** · 51 tools · 5 languages · MIT licensed
+**[squishkit.site](https://squishkit.site)** · 52 tools · 5 languages · MIT licensed
 
 ## Your files stay on your device
 
@@ -58,6 +58,7 @@ that tool's code.
 - [URL encode & decode](https://squishkit.site/en/url-encode/): Percent-encode text for URLs, or decode %20-style text
 - [URL parser & query editor](https://squishkit.site/en/url-parse/): Split a URL into its parts, decode it, and edit or clean its query parameters
 - [UUID & ULID generator](https://squishkit.site/en/uuid-generator/): Random UUID v4, time-ordered UUID v7 and ULID
+- [XML formatter & validator](https://squishkit.site/en/xml-format/): Indent XML and check for syntax errors
 - [YAML validator & formatter](https://squishkit.site/en/yaml-format/): Check YAML for mistakes and tidy its indentation, keeping comments and anchors
 
 ### Text
@@ -104,7 +105,7 @@ that tool's code.
 - [Margin & markup calculator](https://squishkit.site/en/margin/): Profit margin, markup and selling price from cost
 - [VAT, GST & sales tax calculator](https://squishkit.site/en/vat/): Add tax to a price or take it out, at the rate you enter
 
-352 more tools are planned; see [docs/tools.md](docs/tools.md). Ideas and help are
+351 more tools are planned; see [docs/tools.md](docs/tools.md). Ideas and help are
 welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Languages
