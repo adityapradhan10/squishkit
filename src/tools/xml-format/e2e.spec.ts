@@ -52,3 +52,15 @@ test('xml-format: decodes Latin-1 files and produces UTF-8 XML', async ({ page }
   await (await file).setFiles({ name: 'test.xml', mimeType: 'application/xml', buffer: Buffer.from(xml, 'latin1') });
   await expect(page.locator('textarea[readonly]')).toHaveValue('<?xml version="1.0" encoding="UTF-8"?>\n<a>café</a>');
 });
+
+test.describe('namespace validation', () => {
+  test.use({ allowErrors: [/XML Parsing Error: duplicate attribute/] });
+  test('xml-format: rejects duplicate expanded names even when the namespace contains parsererror', async ({ page }) => {
+    await page.goto('/en/xml-format/');
+    await page
+      .getByRole('textbox', { name: 'XML', exact: true })
+      .fill('<r xmlns:a="urn:parsererror" xmlns:b="urn:parsererro&#114;" a:x="1" b:x="2"/>');
+    await expect(page.getByRole('alert')).toContainText('Malformed XML');
+    await expect(page.locator('textarea[readonly]')).toHaveCount(0);
+  });
+});

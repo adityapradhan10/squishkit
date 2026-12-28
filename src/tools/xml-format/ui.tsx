@@ -16,16 +16,25 @@ function processXml(input: string, t: Messages) {
 function validate(input: string): 'limit' | 'doctype' | 'invalid' | undefined {
   if (input.length > maxLength) return 'limit';
   if (hasDoctype(input)) return 'doctype';
-  // Reserve the diagnostic element name in the validation copy. Escaping
-  // every occurrence also keeps parsererror and parsererror_ distinct.
-  const probe = input.replaceAll('parsererror', 'parsererror_');
-  const doc = new DOMParser().parseFromString(probe, 'application/xml');
-  if (
-    doc.getElementsByTagNameNS('http://www.mozilla.org/newlayout/xml/parsererror.xml', 'parsererror').length ||
-    doc.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'parsererror').length
-  )
-    return 'invalid';
-  return undefined;
+  return isMalformed(input) ? 'invalid' : undefined;
+}
+
+function isMalformed(input: string): boolean {
+  if (!hasParseError(input)) return false;
+  // Browsers insert a parsererror element for malformed input, but users
+  // can also write that element. Disambiguate only element names, never
+  // namespace declarations or attribute values. Escape matching prefixes
+  // too so parsererror and parsererror_ remain distinct.
+  const probe = input.replace(/(<\/?(?:[^\s<>/:]+:)?parsererror)/g, '$1_');
+  return probe === input || hasParseError(probe);
+}
+
+function hasParseError(input: string): boolean {
+  const doc = new DOMParser().parseFromString(input, 'application/xml');
+  return (
+    doc.getElementsByTagNameNS('http://www.mozilla.org/newlayout/xml/parsererror.xml', 'parsererror').length > 0 ||
+    doc.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'parsererror').length > 0
+  );
 }
 
 export default function XmlFormat({ t, ui }: ToolIslandProps<Messages>) {
