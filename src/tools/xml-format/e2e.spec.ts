@@ -64,3 +64,14 @@ test.describe('namespace validation', () => {
     await expect(page.locator('textarea[readonly]')).toHaveCount(0);
   });
 });
+
+test.describe('namespace prefixes', () => {
+  test.use({ allowErrors: [/XML Parsing Error: prefix not bound to a namespace/] });
+  test('xml-format: rejects undeclared parsererror prefixes', async ({ page }) => {
+    await page.goto('/en/xml-format/');
+    const input = page.getByRole('textbox', { name: 'XML', exact: true });
+    await input.fill('<r xmlns:parsererror_="urn:x"><parsererror:a/></r>');
+    await expect(page.getByRole('alert')).toContainText('Malformed XML');
+    await expect(page.locator('textarea[readonly]')).toHaveCount(0);
+  });
+});

@@ -23,9 +23,9 @@ function isMalformed(input: string): boolean {
   if (!hasParseError(input)) return false;
   // Browsers insert a parsererror element for malformed input, but users
   // can also write that element. Disambiguate only element names, never
-  // namespace declarations or attribute values. Escape matching prefixes
-  // too so parsererror and parsererror_ remain distinct.
-  const probe = input.replace(/(<\/?(?:[^\s<>/:]+:)?parsererror)/g, '$1_');
+  // namespace declarations or attribute values. Only shift complete local names
+  // in the parsererror, parsererror_, ... sequence to avoid collisions.
+  const probe = input.replace(/(<\/?(?:[^\s<>/:]+:)?parsererror_*)(?=[\s/>])/g, '$1_');
   return probe === input || hasParseError(probe);
 }
 
