@@ -61,6 +61,10 @@ function codePoints(s: string): number {
   return n;
 }
 
+function readText(file: File, spec?: TextInputSpec) {
+  return spec?.readText ? spec.readText(file) : file.text();
+}
+
 export function TextShell({ ui, inputs, options, children, outputLabel, onFile }: TextShellProps) {
   const [values, setValues] = useState<string[]>(() => inputs.map(() => ''));
   const deferred = useDeferredValue(values);
@@ -89,7 +93,7 @@ export function TextShell({ ui, inputs, options, children, outputLabel, onFile }
       return;
     }
     try {
-      set(i, await (inputs[i]?.readText?.(file) ?? file.text()));
+      set(i, await readText(file, inputs[i]));
       setError(null);
     } catch {
       setError(formatMessage(ui.tag, ui.file.errRead, { name: file.name }));
