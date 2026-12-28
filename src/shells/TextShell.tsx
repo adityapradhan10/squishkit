@@ -24,6 +24,8 @@ export interface TextInputSpec {
   readonly rows?: number;
   /** Files larger than this are refused before they are read. Default and upper bound: 50 MB. */
   readonly maxBytes?: number;
+  /** Decode formats with their own character encoding after the size check. */
+  readonly readText?: (file: File) => Promise<string>;
 }
 
 export interface TextShellProps {
@@ -87,7 +89,7 @@ export function TextShell({ ui, inputs, options, children, outputLabel, onFile }
       return;
     }
     try {
-      set(i, await file.text());
+      set(i, await (inputs[i]?.readText?.(file) ?? file.text()));
       setError(null);
     } catch {
       setError(formatMessage(ui.tag, ui.file.errRead, { name: file.name }));

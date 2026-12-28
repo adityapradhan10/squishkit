@@ -2,7 +2,7 @@ import { OutputText } from '../../components/OutputText';
 import type { ToolIslandProps } from '../../lib/registry';
 import { TextShell } from '../../shells/TextShell';
 import type { Messages } from './i18n/en';
-import { formatXml, maxLength } from './logic';
+import { decodeXml, formatXml, hasDoctype, maxLength } from './logic';
 
 const example = '<?xml version="1.0"?>\n<books><book id="1"><title>星の旅</title><price>12</price></book></books>';
 
@@ -15,8 +15,11 @@ function processXml(input: string, t: Messages) {
 
 function validate(input: string): 'limit' | 'doctype' | 'invalid' | undefined {
   if (input.length > maxLength) return 'limit';
-  if (/<!DOCTYPE\s/.test(input)) return 'doctype';
-  const doc = new DOMParser().parseFromString(input, 'application/xml');
+  if (hasDoctype(input)) return 'doctype';
+  // Reserve the diagnostic element name in the validation copy. Escaping
+  // every occurrence also keeps parsererror and parsererror_ distinct.
+  const probe = input.replaceAll('parsererror', 'parsererror_');
+  const doc = new DOMParser().parseFromString(probe, 'application/xml');
   if (
     doc.getElementsByTagNameNS('http://www.mozilla.org/newlayout/xml/parsererror.xml', 'parsererror').length ||
     doc.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'parsererror').length
@@ -37,6 +40,7 @@ export default function XmlFormat({ t, ui }: ToolIslandProps<Messages>) {
           accept: 'application/xml,text/xml,.xml,.txt',
           rows: 12,
           maxBytes: maxLength,
+          readText: async (file) => decodeXml(new Uint8Array(await file.arrayBuffer())),
         },
       ]}
     >

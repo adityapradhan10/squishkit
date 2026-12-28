@@ -105,7 +105,7 @@ that tool's code.
 - [Margin & markup calculator](https://squishkit.site/en/margin/): Profit margin, markup and selling price from cost
 - [VAT, GST & sales tax calculator](https://squishkit.site/en/vat/): Add tax to a price or take it out, at the rate you enter
 
-352 more tools are planned; see [docs/tools.md](docs/tools.md). Ideas and help are
+351 more tools are planned; see [docs/tools.md](docs/tools.md). Ideas and help are
 welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Languages

@@ -40,5 +40,29 @@ export function formatXml(source: string): string | undefined {
     }
     lines.push(indent + token);
   }
-  return lines.join('\n');
+  return lines.join('\n').replace(declaration, '$1UTF-8');
+}
+
+// Ignore literal markup in comments, processing instructions and CDATA.
+export function hasDoctype(source: string): boolean {
+  const markup = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<!DOCTYPE\s/g;
+  for (const match of source.matchAll(markup)) {
+    if (match[0].startsWith('<!DOCTYPE')) return true;
+  }
+  return false;
+}
+
+const declaration = /^(<\?xml\s+[^?]*?\sencoding\s*=\s*["'])([a-zA-Z][\w.-]*)/;
+
+function encoding(bytes: Uint8Array) {
+  const prefix = bytes.length < 2 ? 0 : new DataView(bytes.buffer, bytes.byteOffset, 2).getUint16(0);
+  if (prefix === 0xfffe || prefix === 0x3c00) return 'utf-16le';
+  if (prefix === 0xfeff || prefix === 0x003c) return 'utf-16be';
+  // The encoding declaration itself is ASCII in ASCII-compatible formats.
+  const header = new TextDecoder().decode(bytes);
+  return declaration.exec(header)?.[2] ?? 'utf-8';
+}
+
+export function decodeXml(bytes: Uint8Array): string {
+  return new TextDecoder(encoding(bytes), { fatal: true }).decode(bytes);
 }

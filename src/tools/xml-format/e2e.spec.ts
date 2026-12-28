@@ -29,3 +29,26 @@ test('xml-format: keyboard input at 360px in Arabic @mobile', async ({ page }) =
   await expect(page.locator('textarea[readonly]')).toHaveValue('<a>\n  <b>مرحبا</b>\n</a>');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test('xml-format: permits literal markup and user-defined parsererror elements', async ({ page }) => {
+  await page.goto('/en/xml-format/');
+  const input = page.getByRole('textbox', { name: 'XML', exact: true });
+  const output = page.getByRole('textbox', { name: 'Output' });
+  const xml = '<a><![CDATA[<!DOCTYPE html>]]></a>';
+  await input.fill(xml);
+  await expect(output).toHaveValue(xml);
+  const child = '<parsererror xmlns="http://www.w3.org/1999/xhtml">note</parsererror>';
+  await input.fill('<root>' + child + '</root>');
+  await expect(output).toHaveValue('<root>\n  ' + child + '\n</root>');
+  await input.fill('<?xml version="1.0" encoding="UTF-16"?><a/>');
+  await expect(output).toHaveValue('<?xml version="1.0" encoding="UTF-8"?>\n<a/>');
+});
+
+test('xml-format: decodes Latin-1 files and produces UTF-8 XML', async ({ page }) => {
+  await page.goto('/en/xml-format/');
+  const file = page.waitForEvent('filechooser');
+  await page.getByText('Choose a file', { exact: true }).click();
+  const xml = '<?xml version="1.0" encoding="ISO-8859-1"?><a>café</a>';
+  await (await file).setFiles({ name: 'test.xml', mimeType: 'application/xml', buffer: Buffer.from(xml, 'latin1') });
+  await expect(page.locator('textarea[readonly]')).toHaveValue('<?xml version="1.0" encoding="UTF-8"?>\n<a>café</a>');
+});
